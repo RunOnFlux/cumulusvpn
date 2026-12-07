@@ -89,7 +89,10 @@ defaults:
   # 194.242.2.2, Mullvad's DNS, which Mullvad shuts down by 2026-11-02.
   # 0.4.5 (2026-10-30): premium bursts to 200 Mbit/s for ~1 min, then 50;
   # at most 256 TCP + 256 UDP flows per peer (CVPN_MAX_PEER_FLOWS).
-  repotag: 'ghcr.io/runonflux/cumulusvpn-gateway:0.4.5'
+  # 0.4.6 (2026-12-07): free keys lose their slot after 48 h without a
+  # handshake (was 30 days; CVPN_FREE_IDLE_HOURS), handshakes counted on every
+  # transport, /v1/info.peers activity counts, /v1/status.enrolled.
+  repotag: 'ghcr.io/runonflux/cumulusvpn-gateway:0.4.6'
   # nodes: []                         # optional: pin to specific enterprise node txhash:idx for hard geo control
 
 countries:

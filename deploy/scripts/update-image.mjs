@@ -75,6 +75,7 @@ import {
   readPriceConfig,
   scheduleFromEnv,
 } from './price.mjs';
+import { readEnterprise, writeEnterprise } from './enterprise.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FLUX_API = process.env.FLUX_API ?? 'https://api.runonflux.io';
@@ -332,14 +333,44 @@ async function main() {
   console.log(`Target image:  ${image ?? '(unchanged — --price-only)'}`);
   console.log(`Owned env:     ${ownedEnv.join('  ')}\n`);
 
+  // The owner key is needed up front only to READ a private app (its compose
+  // is encrypted; see enterprise.mjs). Public apps need it just to broadcast.
+  const key =
+    process.env.CVPN_ZELID_KEY ??
+    (flag('key-file') && readFileSync(flag('key-file'), 'utf8').trim());
+  let session = null;
+  const ownerSession = async (owner) => {
+    const { signMessage, deriveZelId } = await import('./zelid-sign.mjs');
+    if (deriveZelId(key) !== owner) {
+      throw new Error(`the key derives ${deriveZelId(key)}, not the owner ${owner}`);
+    }
+    session ??= { owner, zelidauth: await login(owner, key, signMessage) };
+    return session;
+  };
+
   const ready = [];
   const skipped = [];
   for (const name of names) {
     let live;
+    let isPrivate = false;
     try {
       const { status, data } = await getJson(`${FLUX_API}/apps/appspecifications/${name}`);
-      if (status !== 'success' || !data?.compose?.length) throw new Error('no compose in response');
-      live = data;
+      if (status !== 'success' || !data) throw new Error('no spec in response');
+      if (!data.compose?.length && typeof data.enterprise === 'string' && data.enterprise) {
+        // Private app: the public view has no components. Read them as owner.
+        if (!key) {
+          skipped.push([name, 'private app — pass --key-file (or $CVPN_ZELID_KEY) to read it']);
+          continue;
+        }
+        const { zelidauth } = await ownerSession(data.owner);
+        const plain = await readEnterprise(FLUX_API, name, data.owner, zelidauth);
+        live = { ...data, compose: plain.compose, contacts: plain.contacts };
+        isPrivate = true;
+      } else if (!data.compose?.length) {
+        throw new Error('no compose in response');
+      } else {
+        live = data;
+      }
     } catch (e) {
       skipped.push([name, `not registered / unreadable (${e.message})`]);
       continue;
@@ -403,10 +434,16 @@ async function main() {
       continue;
     }
 
-    writeFileSync(join(outDir, `${name}.json`), `${JSON.stringify(next, null, 2)}\n`);
+    // For a private app this is the DECRYPTED spec (what will be encrypted and
+    // sent) — specs/update/ is gitignored, and the file is owner-only.
+    writeFileSync(join(outDir, `${name}.json`), `${JSON.stringify(next, null, 2)}\n`, {
+      mode: 0o600,
+    });
     ready.push({
       name,
       next,
+      isPrivate,
+      registeredAt,
       from: current.compose[0].repotag,
       changed,
       expiresAt,
@@ -416,7 +453,10 @@ async function main() {
   }
 
   for (const { name, from, next, changed, expiresAt, wasExpire, liveEnv } of ready) {
-    if (image) console.log(`✓ ${name.padEnd(18)} ${from} → ${image}`);
+    if (image)
+      console.log(
+        `✓ ${name.padEnd(18)} ${from} → ${image}${ready.find((r) => r.name === name).isPrivate ? '  (private)' : ''}`,
+      );
     else {
       const was = formatSchedule(scheduleFromEnv(liveEnv));
       console.log(`✓ ${name.padEnd(18)} price ${was} → ${formatSchedule(schedule)}  (${from})`);
@@ -440,9 +480,6 @@ async function main() {
   }
   if (!ready.length) return;
 
-  const key =
-    process.env.CVPN_ZELID_KEY ??
-    (flag('key-file') && readFileSync(flag('key-file'), 'utf8').trim());
   if (!key) {
     console.error('\n--broadcast needs the owner key: set $CVPN_ZELID_KEY or pass --key-file.');
     process.exit(1);
@@ -456,7 +493,7 @@ async function main() {
     console.error(`\nThis key derives ${derived} but the apps are owned by ${owner}. Refusing.`);
     process.exit(1);
   }
-  const zelidauth = await login(owner, key, signMessage);
+  const { zelidauth } = await ownerSession(owner);
   console.log(`\nAuthenticated as ${owner}.\n`);
 
   // Broadcast in small batches, waiting for each to be paid before sending the
@@ -481,11 +518,7 @@ async function main() {
     const sent = await broadcastBatch(batch, nowHeight, { key, zelidauth, signMessage });
     broadcast.push(...sent);
     if (!sent.length) continue;
-    const pending = await waitForLive(
-      sent.map((s) => s.name),
-      image,
-      ownedEnv,
-    );
+    const pending = await waitForLive(sent, image, ownedEnv);
     stuck.push(...pending);
   }
 
@@ -503,14 +536,24 @@ async function main() {
 async function broadcastBatch(batch, nowHeight, { key, zelidauth, signMessage }) {
   const sent = [];
   for (const item of batch) {
-    const { name, next, expiresAt } = item;
+    const { name, next, expiresAt, isPrivate, registeredAt } = item;
     next.expire = expiresAt - nowHeight - EXTEND_MARGIN;
     try {
+      // A private app goes out the way it is stored: components and contacts
+      // encrypted into `enterprise`, both public arrays empty.
+      const outgoing = isPrivate
+        ? {
+            ...next,
+            compose: [],
+            contacts: [],
+            enterprise: await writeEnterprise(FLUX_API, name, next.owner, next, zelidauth),
+          }
+        : next;
       // Ask the node to format the spec exactly as it will when verifying our
       // signature. Signing our own JSON instead would break the moment FluxOS
       // reorders a key or coerces a type.
       const formatted = unwrap(
-        await postFlux('/apps/verifyappupdatespecifications', next),
+        await postFlux('/apps/verifyappupdatespecifications', outgoing),
         `${name} verify`,
       );
 
@@ -543,7 +586,7 @@ async function broadcastBatch(batch, nowHeight, { key, zelidauth, signMessage })
         `${name} update`,
       );
       console.log(`→ ${name.padEnd(18)} broadcast, message ${hash}`);
-      sent.push({ name, hash });
+      sent.push({ name, hash, isPrivate, registeredAt });
     } catch (e) {
       console.log(`✗ ${name.padEnd(18)} ${e.message}`);
     }
@@ -561,17 +604,25 @@ async function broadcastBatch(batch, nowHeight, { key, zelidauth, signMessage })
  * landed. A batch that never confirms is reported, not retried here — re-running
  * the tool re-signs at a fresh height, which is the correct retry.
  */
-async function waitForLive(names, image, env, minutes = 15) {
-  const pending = new Set(names);
+async function waitForLive(sent, image, env, minutes = 15) {
+  const byName = new Map(sent.map((s) => [s.name, s]));
+  const pending = new Set(byName.keys());
   const deadline = Date.now() + minutes * 60 * 1000;
   const landed = (c) =>
     (!image || c.repotag === image) && env.every((e) => c.environmentParameters?.includes(e));
+  // A private app's public view has no components to compare, so its update
+  // counts as landed once the on-chain spec moves past the height it was read
+  // at — only a permanent update message moves it.
+  const isLive = (name, data) =>
+    byName.get(name).isPrivate
+      ? Number(data?.height) > byName.get(name).registeredAt
+      : data?.compose?.length && data.compose.every(landed);
   while (pending.size && Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, 30_000));
     for (const name of [...pending]) {
       try {
         const { data } = await getJson(`${FLUX_API}/apps/appspecifications/${name}`);
-        if (data?.compose?.length && data.compose.every(landed)) {
+        if (isLive(name, data)) {
           console.log(`✓ ${name.padEnd(18)} live${image ? ` on ${image}` : ''}`);
           pending.delete(name);
         }
