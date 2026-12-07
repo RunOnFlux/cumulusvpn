@@ -4,9 +4,9 @@
 # stage: beta | ga | scale  (generate/register only stages <= the --stage passed to generate.mjs)
 #
 # Specs are generated as the OPEN v8 variant (public image + env inlined on-chain, no
-# encryption) — encrypt.mjs is a stub, and an accidental enterprise registration
-# (cumulusvpntlsde, 2026-08-04) proved unfillable: empty public compose + no pinned nodes
-# = zero placements. Register OPEN. See ../docs/02-flux-deployment.md.
+# encryption). Register OPEN. See ../docs/02-flux-deployment.md. cumulusvpntlsde was
+# registered private (enterprise) by accident on 2026-08-04 and converted to an open
+# spec on 2026-12-08 (free update, peers kept), so every app is now public.
 
 owner: 196GJWyLxzAw3MirTT7Bqs2iGpUQio29GH # enterprise app-owner ZelID (must be on the enterprise whitelist)
 
