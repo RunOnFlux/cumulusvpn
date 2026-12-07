@@ -50,6 +50,12 @@ type Device struct {
 	// re-enrolls, so an enroll-driven clock would evict exactly the users the
 	// peer cache exists to protect, while they were actively connected.
 	seen map[string]time.Time
+	// handshaked records whether a peer has EVER completed a handshake on any
+	// of this gateway's transports. It outlives the device's own handshake clock
+	// (wireguard-go forgets everything at restart) because it is persisted with
+	// the peer cache. A key that enrolled and never connected is the signature of
+	// scripted enrollment, so /v1/info counts these apart from real users.
+	handshaked map[string]bool
 
 	// cachePath, when set, persists the peer table across restarts
 	// (peercache.go). Only ONE device should own it — the allocation authority,
@@ -201,6 +207,8 @@ func newDevice(listenPort int, priv [32]byte, extraUAPI string) (*Device, error)
 		byKey:  make(map[string]netip.Addr),
 		byAddr: make(map[netip.Addr]string),
 		seen:   make(map[string]time.Time),
+
+		handshaked: make(map[string]bool),
 	}
 	curve25519.ScalarBaseMult(&d.pub, &d.priv)
 	return d, nil
@@ -256,6 +264,9 @@ func (d *Device) AddPeer(pubkey string, allowedIP netip.Addr) error {
 		// still ages out; handshakes refresh it from here on.
 		d.seen[pubkey] = time.Now()
 	}
+	if _, known := d.handshaked[pubkey]; !known {
+		d.handshaked[pubkey] = false
+	}
 	d.mu.Unlock()
 	// A re-enroll of an unchanged peer is the common case (every app reconnect
 	// hits enroll), and it changes nothing on disk — skip the whole-file rewrite
@@ -283,6 +294,7 @@ func (d *Device) RemovePeer(pubkey string) error {
 		delete(d.byKey, pubkey)
 	}
 	delete(d.seen, pubkey)
+	delete(d.handshaked, pubkey)
 	d.mu.Unlock()
 	if existed {
 		d.persist()
@@ -341,11 +353,12 @@ func (d *Device) RestorePeers(recs []PeerRecord) int {
 		}
 		// Carry the stamp forward, or the first eviction sweep would treat every
 		// restored peer as freshly seen and never age any of them out.
+		d.mu.Lock()
 		if !r.Seen.IsZero() {
-			d.mu.Lock()
 			d.seen[r.PubKey] = r.Seen
-			d.mu.Unlock()
 		}
+		d.handshaked[r.PubKey] = r.Handshaked
+		d.mu.Unlock()
 		n++
 	}
 	return n
@@ -365,17 +378,41 @@ func (d *Device) SetPeerCache(path string) {
 	d.mu.Unlock()
 }
 
-// TouchFromHandshakes refreshes each peer's last-seen stamp from the device's
-// own handshake clock and persists the result. This is what keeps an ACTIVE peer
-// from being evicted: enrollment is a one-time event for a web-issued .conf, but
-// handshakes continue for as long as the tunnel is used.
+// TouchFromHandshakes refreshes each peer's last-seen stamp from the handshake
+// clocks of this device AND every other device serving the same peers (the
+// AmneziaWG listener, a premium-gated wg-tls device), then persists the result.
+// This is what keeps an ACTIVE peer from being evicted: enrollment is a
+// one-time event for a web-issued .conf, but handshakes continue for as long as
+// the tunnel is used.
 //
-// Returns the number of peers whose stamp advanced.
-func (d *Device) TouchFromHandshakes() int {
+// The other devices matter: a client on Stealth handshakes ONLY on the
+// obfuscated device, so reading this device alone would make a daily Stealth
+// user look idle — reaped after the free idle window while connected daily, and
+// counted as a key that never connected at all. Nil entries are skipped (a wg-tls transport relays to
+// this device and has none of its own).
+//
+// Returns the number of peers whose stamp advanced or that handshaked for the
+// first time.
+func (d *Device) TouchFromHandshakes(others ...*Device) int {
 	hs, err := d.LastHandshakes()
 	if err != nil {
 		log.Printf("wg: could not read handshake times: %v", err)
 		return 0
+	}
+	for _, o := range others {
+		if o == nil || o == d {
+			continue
+		}
+		ohs, err := o.LastHandshakes()
+		if err != nil {
+			log.Printf("wg: could not read handshake times from a transport device: %v", err)
+			continue
+		}
+		for pk, t := range ohs {
+			if t.After(hs[pk]) {
+				hs[pk] = t
+			}
+		}
 	}
 	n := 0
 	d.mu.Lock()
@@ -383,8 +420,16 @@ func (d *Device) TouchFromHandshakes() int {
 		if _, enrolled := d.byKey[pk]; !enrolled {
 			continue
 		}
+		changed := false
+		if !d.handshaked[pk] {
+			d.handshaked[pk] = true
+			changed = true
+		}
 		if t.After(d.seen[pk]) {
 			d.seen[pk] = t
+			changed = true
+		}
+		if changed {
 			n++
 		}
 	}
@@ -393,6 +438,42 @@ func (d *Device) TouchFromHandshakes() int {
 		d.persist()
 	}
 	return n
+}
+
+// PeerStats is an aggregate view of the peer table for /v1/info: counts only,
+// never keys, so publishing it reveals nothing about any one user.
+type PeerStats struct {
+	// Enrolled is every key in the table.
+	Enrolled int `json:"enrolled"`
+	// NeverConnected is keys that enrolled but have not completed a single
+	// handshake. A large share is the tell of scripted enrollment.
+	NeverConnected int `json:"never_connected"`
+	// Active24h / Active7d are keys whose last handshake falls in the window.
+	Active24h int `json:"active_24h"`
+	Active7d  int `json:"active_7d"`
+}
+
+// Stats counts the peer table as of the last TouchFromHandshakes. It does not
+// read the device itself: /v1/info is polled by every client, and an IpcGet
+// over a full table on each poll would be the most expensive thing the API did.
+func (d *Device) Stats(now time.Time) PeerStats {
+	d.mu.RLock()
+	defer d.mu.RUnlock()
+	st := PeerStats{Enrolled: len(d.byKey)}
+	for pk := range d.byKey {
+		if !d.handshaked[pk] {
+			st.NeverConnected++
+			continue
+		}
+		age := now.Sub(d.seen[pk])
+		if age < 24*time.Hour {
+			st.Active24h++
+		}
+		if age < 7*24*time.Hour {
+			st.Active7d++
+		}
+	}
+	return st
 }
 
 // PeerRecords snapshots the peer table with last-seen stamps, for callers that
@@ -407,7 +488,7 @@ func (d *Device) PeerRecords() []PeerRecord {
 func (d *Device) snapshotLocked() []PeerRecord {
 	out := make([]PeerRecord, 0, len(d.byKey))
 	for pk, addr := range d.byKey {
-		out = append(out, PeerRecord{PubKey: pk, Addr: addr, Seen: d.seen[pk]})
+		out = append(out, PeerRecord{PubKey: pk, Addr: addr, Seen: d.seen[pk], Handshaked: d.handshaked[pk]})
 	}
 	return out
 }

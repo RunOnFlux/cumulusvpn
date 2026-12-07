@@ -82,8 +82,12 @@ Errors: `bad_pubkey`, `bad_pow`, `rate_limited` (429, 1 enroll/IP/2s), `at_capac
 ### GET /v1/status/{pubkey}
 `pubkey` is the base64 WG pubkey, URL-path-escaped. Response `data`:
 ```json
-{ "tier": "free" | "premium", "paid_until": "<RFC3339>", "bytes_used": 0 }
+{ "tier": "free" | "premium", "paid_until": "<RFC3339>", "bytes_used": 0, "enrolled": true }
 ```
+`enrolled` (gateway 0.4.6+) — whether this key currently holds a slot on this gateway. Absent on
+older gateways: read missing as *unknown*. A web-issued `.conf` cannot re-enroll, so this is how a
+page tells an evicted key (a free tunnel left off longer than `CVPN_FREE_IDLE_HOURS`, default 48)
+from a healthy one.
 
 ### GET /v1/info
 Response `data`:
@@ -96,7 +100,8 @@ Response `data`:
   "peers_persisted": true,
   "server_pubkey": "<wg pub base64>", "sign_pubkey": "<ed25519 pub base64>",
   "transports": [{ "type": "wg", "port": 51820 }],
-  "dns": { "mode": "doh", "encrypted": 1042, "fallbacks": 0, "failed": 0 }
+  "dns": { "mode": "doh", "encrypted": 1042, "fallbacks": 0, "failed": 0 },
+  "peers": { "enrolled": 182, "never_connected": 3, "active_24h": 41, "active_7d": 97 }
 }
 ```
 
@@ -118,6 +123,15 @@ registers is lost at the next restart. Nothing else distinguishes such a node fr
 outside: it keeps enrolling clients and advertising capacity. It matters most for a
 statically-issued `.conf`, which cannot re-enroll. **Absent** on gateways older than the
 persistence release — treat missing as *unknown*, never as `false`.
+
+**`peers`** (gateway 0.4.6+) — how the peer table is used, as counts only (no keys).
+`enrolled` is every key holding a slot; `never_connected` is keys that enrolled and have not
+completed a single handshake on any transport; `active_24h` / `active_7d` are keys whose last
+handshake falls in that window. Capacity alone cannot tell a node full of people from one full
+of keys that enrolled and never connected — a large `never_connected` share is the signature of
+scripted enrollment. Refreshed by the eviction sweep, so up to 15 minutes stale, and a key
+carried over from a pre-0.4.6 cache counts as connected (nothing recorded whether it was).
+Absent on older gateways.
 
 **`dns`** (gateway 0.4.2+) — how this gateway handles its peers' DNS (docs/03-gateway.md "DNS").
 `mode: "doh"`: lookups to known public resolvers are answered by the gateway and sent on as DNS

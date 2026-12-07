@@ -44,11 +44,13 @@ const (
 )
 
 // PeerRecord is one persisted enrollment: a client pubkey, the tunnel address it
-// was assigned, and when it last completed a handshake.
+// was assigned, when it was last seen (its last handshake, or its enrollment if
+// it never connected), and whether it has ever completed a handshake.
 type PeerRecord struct {
-	PubKey string
-	Addr   netip.Addr
-	Seen   time.Time
+	PubKey     string
+	Addr       netip.Addr
+	Seen       time.Time
+	Handshaked bool
 }
 
 // LoadPeerCache reads persisted enrollments from path.
@@ -128,8 +130,19 @@ func LoadPeerCache(path string, max int) (recs []PeerRecord, clean bool) {
 				stamp = time.Unix(secs, 0)
 			}
 		}
+		// The handshaked flag is an optional fourth column, added without a
+		// format bump: older builds read the first three fields and ignore the
+		// rest, so a rollback keeps every enrollment. A row WITHOUT the column
+		// was written before the flag existed, and nothing says whether it ever
+		// connected — so it counts as connected. Eviction does not read the
+		// flag (it runs on Seen), so this only decides which bucket of the
+		// /v1/info counts an old key lands in.
+		handshaked := true
+		if len(fields) >= 4 {
+			handshaked = fields[3] != "0"
+		}
 		seen[pk] = struct{}{}
-		recs = append(recs, PeerRecord{PubKey: pk, Addr: addr, Seen: stamp})
+		recs = append(recs, PeerRecord{PubKey: pk, Addr: addr, Seen: stamp, Handshaked: handshaked})
 		if max > 0 && len(recs) >= max {
 			log.Printf("wg: peer cache %s holds more than the %d-peer ceiling; registering the first %d and "+
 				"NOT persisting this run so the rest stay on disk", path, max, max)
@@ -195,7 +208,11 @@ func savePeerCache(path string, recs []PeerRecord) error {
 		if r.Seen.IsZero() {
 			seen = 0
 		}
-		if _, err := fmt.Fprintf(w, "%s %s %d\n", r.PubKey, r.Addr, seen); err != nil {
+		hs := 0
+		if r.Handshaked {
+			hs = 1
+		}
+		if _, err := fmt.Fprintf(w, "%s %s %d %d\n", r.PubKey, r.Addr, seen, hs); err != nil {
 			_ = tmp.Close()
 			return err
 		}

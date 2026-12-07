@@ -31,7 +31,7 @@ import (
 // Version is the gateway build version, surfaced in /v1/info. Keep it in step
 // with the released image tag by hand: it is a CONST, so the Dockerfile's
 // -ldflags -X cannot stamp it (the Go linker only patches string *variables*).
-const Version = "0.4.5"
+const Version = "0.4.6"
 
 // MinClientVersion is the oldest client the gateway will happily serve.
 //
@@ -99,6 +99,12 @@ type Info struct {
 	// "DNS"). Additive: a pre-0.4.2 gateway omits it and relays DNS in plain
 	// text.
 	DNS *DNSInfo `json:"dns,omitempty"`
+	// Peers is how the peer table is being used — counts only, never keys
+	// (docs/03-gateway.md "Peer management"). Capacity alone cannot tell a node
+	// full of people from one full of keys that enrolled and never connected.
+	// Refreshed by the eviction sweep, so up to one sweep stale. Additive: a
+	// pre-0.4.6 gateway omits it.
+	Peers *wg.PeerStats `json:"peers,omitempty"`
 }
 
 // DNSInfo is /v1/info's view of the DNS proxy.
@@ -387,6 +393,12 @@ type statusResponse struct {
 	Tier      string    `json:"tier"` // "free" | "premium"
 	PaidUntil time.Time `json:"paid_until"`
 	BytesUsed uint64    `json:"bytes_used"`
+	// Enrolled reports whether this key currently holds a slot on this
+	// gateway (0.4.6+; absent before, which a client must read as unknown).
+	// A web-issued .conf cannot re-enroll, so this is how the web page tells
+	// a config whose key was evicted — a free tunnel left off longer than
+	// CVPN_FREE_IDLE_HOURS — from one that is fine.
+	Enrolled bool `json:"enrolled"`
 }
 
 func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
@@ -410,6 +422,7 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 		PaidUntil: paidUntil,
 		BytesUsed: s.lim.BytesOf(pubkey),
 	}
+	_, resp.Enrolled = s.dev.PeerAddr(pubkey)
 	s.writeSigned(w, resp)
 }
 
@@ -437,6 +450,8 @@ func (s *Server) handleInfo(w http.ResponseWriter, _ *http.Request) {
 	// Read live rather than from the cached struct: persistence health flips at
 	// runtime the moment /data stops accepting writes.
 	info.PeersPersisted = s.dev.PersistHealthy()
+	st := s.dev.Stats(time.Now())
+	info.Peers = &st
 	if s.dns != nil {
 		st := s.dns.Stats()
 		info.DNS = &DNSInfo{Mode: "doh", Stats: &st}
