@@ -97,12 +97,27 @@ netstack PoC hits its gate, skip v0; if it slips, v0 buys time in market.
   web UI says this and offers a one-click reissue on the same keypair.
 - Address plan: `10.8.0.0/16` per gateway (no cross-gateway coordination needed — tunnels are
   point-to-point per gateway). IPv6 ULA later.
-- Idle eviction: free peers evicted after 30 days idle, premium after paid_until + 35 days. Idleness
-  is measured by **last handshake**, never by last enrollment — a web-issued `.conf` enrolls exactly
-  once and then handshakes for as long as it is used, so an enroll-driven clock would reap precisely
-  the users persistence exists to protect. The hourly sweep refreshes stamps from the WireGuard
-  device before deciding. Eviction is not optional once the table persists: a restart used to be an
-  accidental garbage collector, so without it `MAX_PEERS_FREE` would become a *lifetime* cap.
+- Idle eviction: free peers are evicted after `CVPN_FREE_IDLE_HOURS` (default **48 hours**) without
+  a handshake, premium never while paid and not until paid_until + 35 days after. Idleness is measured
+  by **last handshake**, never by last enrollment — a web-issued `.conf` enrolls exactly once and then
+  handshakes for as long as it is used, so an enroll-driven clock would reap precisely the users
+  persistence exists to protect. Every config sets `PersistentKeepalive = 25`, so a tunnel that is up
+  handshakes about every 2 minutes and never ages out; only switched-off tunnels and keys that never
+  connected do. The apps re-enroll on every connect, so for them eviction is invisible. A free web
+  `.conf` left unused for 2 days stops working and has to be regenerated (same keypair, one click;
+  `/v1/status.enrolled` lets the page detect it). Until 0.4.6 the window was 30 days, which let idle
+  and scripted keys hold a node's free slots for a month — in December 2026 the fleet showed ~180
+  keys on every instance in every country, new instances filling within days, against almost no DNS
+  traffic, and RU's only instance was full.
+- The 15-minute sweep refreshes stamps from **every** transport device (vanilla, AmneziaWG, premium
+  wg-tls) before deciding — a Stealth-only client handshakes only on the obfuscated device, and before
+  0.4.6 such a user aged out on the idle clock however much they used it. Eviction is not optional
+  once the table persists: a restart used to be an accidental garbage collector, so without it
+  `MAX_PEERS_FREE` would become a *lifetime* cap.
+- Whether a key has ever connected is persisted with the peer cache (a fourth column on the same v2
+  format, so a rollback still reads it) and published, with recent activity, as counts in
+  `/v1/info.peers` — a large `never_connected` share is the signature of scripted enrollment. A row
+  from before the flag existed counts as connected.
 - Health is observable: `/v1/info.peers_persisted` reports whether this node is actually
   persisting. It is `false` both when a write failed and when persistence was never enabled, since
   from a client's point of view those are the same condition — enrollments will not survive.

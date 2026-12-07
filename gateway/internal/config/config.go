@@ -76,6 +76,14 @@ type Config struct {
 	MaxPeersFree int
 	// MaxPeersTotal caps total enrolled peers (free + premium).
 	MaxPeersTotal int
+	// FreeIdleHours is how long a free key keeps its slot without a handshake
+	// (default 48). A connected tunnel handshakes every ~2 minutes (every config
+	// sets PersistentKeepalive 25), so only switched-off tunnels and keys that
+	// never connected age out. The apps re-enroll on every connect, so for them
+	// eviction is invisible; a web-issued .conf left unused this long has to be
+	// regenerated. It used to be 30 days, which let idle and scripted keys hold
+	// a node's free slots for a month. <= 0 falls back to 48.
+	FreeIdleHours int
 	// CapacityMbps is the node's aggregate egress capacity in megabits/s — the
 	// denominator for the throughput component of the /v1/info load figure.
 	// Datacenter default 1000 (1 Gbit/s uplink).
@@ -187,6 +195,7 @@ func Load() (*Config, error) {
 		MaxPeerFlows:       envInt("CVPN_MAX_PEER_FLOWS", 256),
 		MaxPeersFree:       envInt("CVPN_MAX_PEERS_FREE", 500),
 		MaxPeersTotal:      envInt("CVPN_MAX_PEERS_TOTAL", 2000),
+		FreeIdleHours:      envInt("CVPN_FREE_IDLE_HOURS", 48),
 		CapacityMbps:       envInt("CVPN_CAPACITY_MBPS", 1000),
 		NodeHostIP:         os.Getenv("FLUX_NODE_HOST_IP"),
 		AppName:            os.Getenv("FLUX_APP_NAME"),
@@ -227,6 +236,10 @@ func Load() (*Config, error) {
 	}
 	// POC: validate PaymentAddress is a well-formed transparent FLUX address
 	// (base58check, t1/t3 prefix) so a typo in the app spec fails loudly.
+
+	if cfg.FreeIdleHours <= 0 {
+		cfg.FreeIdleHours = 48
+	}
 
 	if cfg.MaxPeersFree > cfg.MaxPeersTotal {
 		return nil, fmt.Errorf("config: CVPN_MAX_PEERS_FREE (%d) > CVPN_MAX_PEERS_TOTAL (%d)", cfg.MaxPeersFree, cfg.MaxPeersTotal)

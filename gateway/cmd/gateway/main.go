@@ -297,7 +297,7 @@ func run() error {
 	// transport device (a peer that pays after enrolling must be added; an
 	// expired one removed).
 	go syncTiers(ctx, dev, ent, lim, srv)
-	go reapIdlePeers(ctx, dev, ent, lim, srv, obfsTransports)
+	go reapIdlePeers(ctx, dev, ent, lim, srv, obfsTransports, time.Duration(cfg.FreeIdleHours)*time.Hour)
 	httpSrv := &http.Server{
 		Addr:              addr(config.APIPort),
 		Handler:           srv.Handler(),
@@ -373,38 +373,29 @@ func reapIdlePeers(
 	lim *limiter.Manager,
 	srv *api.Server,
 	extra []api.ExtraTransport,
+	freeIdle time.Duration,
 ) {
-	const (
-		sweepEvery   = time.Hour
-		freeIdle     = 30 * 24 * time.Hour // docs/03: free peers after 30d idle
-		premiumGrace = 35 * 24 * time.Hour // …premium after paid_until + 35d
-	)
+	// Every 15 minutes: the sweep also refreshes the activity counts /v1/info
+	// serves, and one IpcGet per transport plus a cache write only when
+	// something changed is cheap at that rate.
+	const sweepEvery = 15 * time.Minute
+	// Handshakes happen on whichever transport the client dialed, so all of
+	// them feed the last-seen stamps (a Stealth-only user is otherwise idle).
+	devs := make([]*wg.Device, 0, len(extra))
+	for _, e := range extra {
+		devs = append(devs, e.Device)
+	}
 	t := time.NewTicker(sweepEvery)
 	defer t.Stop()
 	for {
 		// Refresh stamps first so a peer that is actively handshaking is never a
-		// candidate, then evict. Both are cheap relative to the hourly period.
-		dev.TouchFromHandshakes()
+		// candidate, then evict. Both are cheap relative to the sweep period.
+		dev.TouchFromHandshakes(devs...)
 
 		now := time.Now()
 		for _, rec := range dev.PeerRecords() {
 			premium, paidUntil := ent.Tier(rec.PubKey)
-			if premium {
-				continue
-			}
-			cutoff := freeIdle
-			// A key that ever paid keeps its address through the longer grace,
-			// measured from expiry rather than from last use.
-			if !paidUntil.IsZero() {
-				if now.Sub(paidUntil) < premiumGrace {
-					continue
-				}
-				cutoff = premiumGrace
-			}
-			// A zero stamp means "never handshaked and never restored with one";
-			// RestorePeers and enroll both stamp, so this is a fresh enroll that
-			// has yet to connect — leave it alone until it ages normally.
-			if rec.Seen.IsZero() || now.Sub(rec.Seen) < cutoff {
+			if !shouldReap(rec, premium, paidUntil, now, freeIdle) {
 				continue
 			}
 			if err := dev.RemovePeer(rec.PubKey); err != nil {
@@ -427,6 +418,35 @@ func reapIdlePeers(
 		case <-t.C:
 		}
 	}
+}
+
+// premiumGrace keeps a key that ever paid through this long after paid_until
+// (docs/03), so a lapsed subscriber who renews doesn't lose their address.
+const premiumGrace = 35 * 24 * time.Hour
+
+// shouldReap is the eviction rule for one peer, kept pure so it can be tested
+// without a device or a chain.
+//
+//   - entitled premium: never.
+//   - ever paid: kept until premiumGrace after paid_until, then reaped once it
+//     has also been idle that long.
+//   - free: reaped after freeIdle without a handshake (Seen is the last
+//     handshake, or the enrollment for a key that never connected).
+//
+// A zero Seen is left alone: RestorePeers and enroll both stamp, so it can only
+// be a peer mid-registration.
+func shouldReap(rec wg.PeerRecord, premium bool, paidUntil, now time.Time, freeIdle time.Duration) bool {
+	if premium {
+		return false
+	}
+	cutoff := freeIdle
+	if !paidUntil.IsZero() {
+		if now.Sub(paidUntil) < premiumGrace {
+			return false
+		}
+		cutoff = premiumGrace
+	}
+	return !rec.Seen.IsZero() && now.Sub(rec.Seen) >= cutoff
 }
 
 func addr(port int) string {

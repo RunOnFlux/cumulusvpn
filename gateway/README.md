@@ -82,6 +82,7 @@ chain-anchored source of truth all gateways share).
 | `CVPN_MAX_PEER_FLOWS` | no | `256` | Max concurrent forwarded flows per peer, per protocol (TCP, UDP), across all transports; keeps one peer (e.g. a torrent client) from taking the gateway-wide 1024. `0` = gateway-wide cap only |
 | `CVPN_MAX_PEERS_FREE` | no | `500` | Max enrolled free peers |
 | `CVPN_MAX_PEERS_TOTAL` | no | `2000` | Max enrolled peers total |
+| `CVPN_FREE_IDLE_HOURS` | no | `48` | A free key with no handshake for this long loses its slot (apps re-enroll on connect; a web `.conf` must be regenerated) |
 | `CVPN_EGRESS_ALLOW_PORTS` | no | (all) | Comma list; empty = allow-all minus SMTP |
 | `CVPN_KEY_FILE` | no | `/data/server.key` | Server WG key persistence |
 | `CVPN_BIND` | no | `:51821` | Override control-API bind addr (dev) |
