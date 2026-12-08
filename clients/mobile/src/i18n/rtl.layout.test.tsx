@@ -6,7 +6,7 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { I18nManager, StyleSheet, Text, View } from 'react-native';
 import type { GatewayInfo } from '@cumulusvpn/core';
-import { arrowFor, chevronFor } from './rtl';
+import { arrowFor, backChevronFor, chevronFor } from './rtl';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { DisclosureScreen } from '../screens/DisclosureScreen';
 import { CountryPickerScreen } from '../screens/CountryPickerScreen';
@@ -147,7 +147,13 @@ const flat = (style: unknown): Record<string, unknown> =>
 describe('direction-aware glyph helpers', () => {
   it('chevronFor points toward the end of a row', () => {
     expect(chevronFor(false)).toBe('›');
-    expect(chevronFor(true)).toBe('‹');
+    // Led by U+200E so a right-to-left paragraph does not mirror the glyph.
+    expect(chevronFor(true)).toBe('\u200E‹');
+  });
+
+  it('backChevronFor points toward the start of a row', () => {
+    expect(backChevronFor(false)).toBe('‹');
+    expect(backChevronFor(true)).toBe('\u200E›');
   });
 
   it('arrowFor points from the start toward the end of a row', () => {
@@ -160,7 +166,7 @@ describe('directional glyphs follow the live layout direction', () => {
   it('Settings rows render ‹ under ar when the layout is RTL', () => {
     liveRtl(true);
     const lines = texts(settings('ar'));
-    expect(lines).toContain('‹');
+    expect(lines).toContain('\u200E‹');
     expect(lines).not.toContain('›');
   });
 
@@ -174,7 +180,7 @@ describe('directional glyphs follow the live layout direction', () => {
   it('the Disclosure privacy link flips its chevron', () => {
     liveRtl(true);
     const lines = texts(mount(withI18n(<DisclosureScreen />, 'ar')));
-    expect(lines).toContain('‹');
+    expect(lines).toContain('\u200E‹');
     expect(lines).not.toContain('›');
   });
 
@@ -192,7 +198,7 @@ describe('directional glyphs follow the live layout direction', () => {
         'ar',
       ),
     );
-    expect(texts(r)).toContain('‹');
+    expect(texts(r)).toContain('\u200E‹');
     expect(texts(r)).not.toContain('›');
   });
 
@@ -252,7 +258,7 @@ describe('directional glyphs follow the live layout direction', () => {
     const berlin = { ...country, id: 'DE:Berlin', city: 'Berlin' };
     for (const [rtl, forward, back] of [
       [false, '›', '‹'],
-      [true, '‹', '›'],
+      [true, '\u200E‹', '\u200E›'],
     ] as const) {
       liveRtl(rtl);
       const r = mount(

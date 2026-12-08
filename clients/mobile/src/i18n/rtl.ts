@@ -21,11 +21,25 @@ export function syncLayoutDirection(locale: Locale): boolean {
 }
 
 /**
+ * U+200E LEFT-TO-RIGHT MARK before a chevron in a mirrored layout. ‹ and › are
+ * Bidi_Mirrored: a lone chevron in a right-to-left paragraph (Android lays
+ * a mirrored screen's text out that way) is drawn as its mirror image, so "‹"
+ * showed as "›". The mark makes the chevron's paragraph left to right, so it is
+ * drawn as written on iOS and Android alike. Left-to-right layouts get no mark.
+ */
+const LRM = '\u200E';
+
+/**
  * The chevron that points toward the end of a row (›, or ‹ when the layout runs
- * right to left). A back glyph points the other way: `chevronFor(!isRtl)`.
+ * right to left).
  */
 export function chevronFor(isRtl: boolean): string {
-  return isRtl ? '‹' : '›';
+  return isRtl ? `${LRM}‹` : '›';
+}
+
+/** The back chevron, pointing toward the start of a row (‹, or › when right to left). */
+export function backChevronFor(isRtl: boolean): string {
+  return isRtl ? `${LRM}›` : '‹';
 }
 
 /** The arrow that reads from the start of a line toward its end (→, or ← when right to left). */

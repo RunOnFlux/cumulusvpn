@@ -16,7 +16,7 @@ import type { Country } from '../lib/gateways';
 import { compareNames, countryName, foldForSearch, matchesCountryQuery } from '../i18n/countries';
 import { formatNumber } from '../i18n/format';
 import { useI18n } from '../i18n/I18nProvider';
-import { chevronFor } from '../i18n/rtl';
+import { backChevronFor, chevronFor } from '../i18n/rtl';
 import { qualityKey } from '../i18n/quality';
 import { color, font, radius, space } from '../theme/tokens';
 
@@ -161,7 +161,7 @@ export function CountryPickerScreen({
             hitSlop={12}
             style={styles.backBtn}
           >
-            <Text style={styles.back}>{chevronFor(!isRtl)}</Text>
+            <Text style={styles.back}>{backChevronFor(isRtl)}</Text>
             <Text
               style={styles.title}
               numberOfLines={2}
