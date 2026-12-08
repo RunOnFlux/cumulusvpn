@@ -1,0 +1,30 @@
+/** Locales whose catalog is still a copy of English. Translation tasks remove codes. */
+import type { Locale } from '@cumulusvpn/core';
+
+export const STUB_LOCALES: readonly Locale[] = [
+  'es',
+  'pt',
+  'fr',
+  'de',
+  'it',
+  'nl',
+  'pl',
+  'el',
+  'uk',
+  'ru',
+  'tr',
+  'sv',
+  'da',
+  'nb',
+  'fi',
+  'ar',
+  'fa',
+  'sw',
+  'hi',
+  'id',
+  'th',
+  'vi',
+  'zh',
+  'ja',
+  'ko',
+];

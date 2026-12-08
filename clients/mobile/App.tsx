@@ -22,11 +22,13 @@ import { UpgradeScreen } from './src/screens/UpgradeScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { DisclosureScreen } from './src/screens/DisclosureScreen';
 import { loadDisclosureAck, saveDisclosureAck } from './src/state/storage';
+import { useI18n } from './src/i18n/I18nProvider';
 import { color } from './src/theme/tokens';
 
 type Route = 'connect' | 'countries' | 'upgrade' | 'entry' | 'exit' | 'settings' | 'privacy';
 
 function App(): React.JSX.Element {
+  const { t } = useI18n();
   const vpn = useVpn();
   const flags = useFlags();
   // Any purchase surface on = the upgrade route exists. The IAP hook only
@@ -113,7 +115,7 @@ function App(): React.JSX.Element {
             <View style={styles.boot}>
               <View style={styles.bootCenter}>
                 <ActivityIndicator color={color.cyan} />
-                <Text style={styles.bootText}>Connecting to the decentralized Flux network…</Text>
+                <Text style={styles.bootText}>{t('boot_connecting')}</Text>
               </View>
               <View style={styles.bootFooter}>
                 <PoweredByFlux />
