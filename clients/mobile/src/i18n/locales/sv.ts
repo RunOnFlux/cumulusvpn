@@ -30,7 +30,7 @@ export const sv: Catalog = {
   error_route_balanced_mismatch:
     'Balanserad håller båda hoppen i ett land, men ingång och utgång är inställda på olika länder. Välj samma land, eller sätt ett av dem till Auto.',
   error_route_cross_same:
-    'Mellan jurisdiktioner kräver två olika länder, men ingång och utgång ligger i samma land. Ändra ett av dem, eller sätt det till Auto.',
+    'Läget Mellan jurisdiktioner kräver två olika länder, men ingång och utgång ligger i samma land. Ändra ett av dem, eller sätt det till Auto.',
   error_route_no_city_route_diverse:
     'Det finns ingen rutt mellan de städerna. Välj en annan stad, välj hela landet i stället eller stäng av Nodmångfald i Inställningar.',
   error_route_no_city_route:
@@ -49,8 +49,8 @@ export const sv: Catalog = {
   error_store_unavailable: 'Butiken är inte tillgänglig just nu. Försök igen senare.',
   error_activation_snag:
     'Aktiveringen stötte på problem – vi försöker igen automatiskt, och Premium dyker upp inom kort.',
-  error_no_subscription: 'Inget abonnemang hittades på det här butikskontot.',
-  error_transfer_failed: 'Abonnemanget kunde inte flyttas. Försök igen senare.',
+  error_no_subscription: 'Ingen prenumeration hittades på det här butikskontot.',
+  error_transfer_failed: 'Prenumerationen kunde inte flyttas. Försök igen senare.',
   error_transfer_recent: 'Den här prenumerationen flyttades nyligen. Den kan flyttas igen {date}.',
   common_node_count: {
     one: '{n} nod',
@@ -70,7 +70,7 @@ export const sv: Catalog = {
   orb_tap_to_connect: 'Tryck för att ansluta',
   tier_premium: 'PREMIUM',
   tier_free: 'GRATIS · 100 KB/s',
-  connect_tier_view_plan: 'Visa ditt abonnemang',
+  connect_tier_view_plan: 'Visa din prenumeration',
   connect_tier_upgrade: 'Uppgradera till Premium',
   connect_route_entry: 'Ingång {city} · {ip}',
   connect_route_exit: 'Utgång {city} · {ip}',
@@ -138,7 +138,7 @@ export const sv: Catalog = {
   picker_row_multi: '{cities} · {nodes}',
   picker_row_single: '{nodes} · {city}',
   picker_quality_sub: '{ping} ms · {load} % belastning',
-  upgrade_title_plan: 'Ditt abonnemang',
+  upgrade_title_plan: 'Din prenumeration',
   upgrade_title_upgrade: 'Uppgradera till Premium',
   upgrade_done: 'Klar',
   upgrade_current_tier: 'Nuvarande nivå',
@@ -157,11 +157,11 @@ export const sv: Catalog = {
   upgrade_paid_once_add_time:
     'Engångsbetalning — du kan när som helst lägga till tid nedan; den läggs på ditt slutdatum.',
   upgrade_paid_once: 'Engångsbetalning — gäller till datumet ovan.',
-  upgrade_iap_checking: 'Kontrollerar ditt abonnemang…',
+  upgrade_iap_checking: 'Kontrollerar din prenumeration…',
   upgrade_iap_renews: 'Förnyas automatiskt',
-  upgrade_iap_cancelled_until: 'Avslutat — Premium gäller till {date}',
+  upgrade_iap_cancelled_until: 'Avslutad — Premium gäller till {date}',
   upgrade_iap_cancelled_until_period_end:
-    'Avslutat — Premium gäller till slutet av den betalda perioden',
+    'Avslutad — Premium gäller till slutet av den betalda perioden',
   upgrade_iap_manage: 'Hantera',
   upgrade_iap_resubscribe: 'Prenumerera igen',
   upgrade_iap_done:
@@ -170,7 +170,7 @@ export const sv: Catalog = {
   upgrade_iap_section_subscribe: 'Prenumerera',
   upgrade_iap_renew_note:
     'Ditt Premium betalades en gång. Prenumerera för att det ska fortsätta automatiskt — varje betalning läggs till efter ditt nuvarande slutdatum, så inget du redan har betalat går förlorat.',
-  upgrade_iap_loading: 'Läser in abonnemang…',
+  upgrade_iap_loading: 'Läser in prenumerationer…',
   upgrade_iap_activating:
     'Aktiveras i det decentraliserade nätverket… den här enheten får full hastighet på alla servrar inom en minut. Du kan lämna den här skärmen.',
   upgrade_iap_pending_store:
@@ -185,14 +185,14 @@ export const sv: Catalog = {
   upgrade_iap_note:
     'Förnyas automatiskt tills du avslutar – avsluta när som helst i ditt butikskonto. Betalningen hanteras av butiken, så vi ser aldrig ditt kort. Ditt Premium hör till den här enhetens nyckel, inte till en viss enhet: spara din återställningsnyckel (Inställningar) för att återställa det på valfri telefon, surfplatta eller dator. Det fungerar bäst på en enhet i taget.',
   upgrade_iap_restore: 'Återställ köp',
-  upgrade_iap_manage_subscription: 'Hantera abonnemang',
+  upgrade_iap_manage_subscription: 'Hantera prenumeration',
   upgrade_iap_privacy: 'Integritetspolicy',
   upgrade_iap_terms: 'Användarvillkor',
   upgrade_iap_transfer_copy:
-    'Ditt butikskonto har ett CumulusVPN-abonnemang som hör till en annan identitet — den här enheten innan appen installerades om, eller en annan telefon. Vill du flytta det till den här enheten?',
+    'Ditt butikskonto har en CumulusVPN-prenumeration som hör till en annan identitet — den här enheten innan appen installerades om, eller en annan telefon. Vill du flytta den till den här enheten?',
   upgrade_iap_transfer_note:
-    'Resten av den aktuella perioden och alla förnyelser låser då upp den här enheten. Den andra identiteten behåller Premium tills dess aktuella period tar slut. Ett abonnemang kan flyttas en gång var 30:e dag.',
-  upgrade_iap_transfer_btn: 'Flytta hit det',
+    'Resten av den aktuella perioden och alla förnyelser låser då upp den här enheten. Den andra identiteten behåller Premium tills dess aktuella period tar slut. En prenumeration kan flyttas en gång var 30:e dag.',
+  upgrade_iap_transfer_btn: 'Flytta hit den',
   upgrade_iap_transfer_dismiss: 'Inte nu',
   upgrade_iap_offer_ios: 'Har du en erbjudandekod från App Store?',
   upgrade_iap_offer_android: 'Har du en kampanjkod för Google Play?',
@@ -257,8 +257,8 @@ export const sv: Catalog = {
   transfer_notice_dismiss: 'Inte nu',
   settings_title: 'Inställningar',
   settings_done: 'Klar',
-  settings_section_plan: 'Abonnemang',
-  settings_plan_manage_label: 'Hantera ditt Premium-abonnemang',
+  settings_section_plan: 'Prenumeration',
+  settings_plan_manage_label: 'Hantera din Premium-prenumeration',
   settings_plan_upgrade_label: 'Uppgradera till Premium',
   settings_plan_limited_upgrade: 'Begränsad till 100 KB/s — tryck för att uppgradera',
   settings_plan_limited: 'Begränsad till 100 KB/s',
@@ -410,9 +410,9 @@ export const sv: Catalog = {
   disclosure_device_1:
     'Ditt WireGuard-nyckelpar skapas på den här enheten. Den privata nyckeln skickas aldrig till oss eller till någon gateway.',
   disclosure_device_backup_ios:
-    'En kopia av nyckeln sparas i den här iPhonens nyckelring, så om du raderar och installerar om appen behåller du din identitet och ditt abonnemang. Du kan stänga av detta i Inställningar.',
+    'En kopia av nyckeln sparas i den här iPhonens nyckelring, så om du raderar och installerar om appen behåller du din identitet och din prenumeration. Du kan stänga av detta i Inställningar.',
   disclosure_device_backup_android:
-    'En kopia av nyckeln säkerhetskopieras med Googles Block Store — end-to-end-krypterad med ditt skärmlås, så att varken Google eller vi kan läsa den — så om du installerar om appen eller byter till en ny telefon behåller du din identitet och ditt abonnemang. Du kan stänga av detta i Inställningar.',
+    'En kopia av nyckeln säkerhetskopieras med Googles Block Store — end-to-end-krypterad med ditt skärmlås, så att varken Google eller vi kan läsa den — så om du installerar om appen eller byter till en ny telefon behåller du din identitet och din prenumeration. Du kan stänga av detta i Inställningar.',
   disclosure_device_3:
     'Dina inställningar, favoritländer och en cachad gatewaylista lagras bara lokalt.',
   disclosure_gateway_title: 'Vad en gateway nödvändigtvis ser',
@@ -421,11 +421,11 @@ export const sv: Catalog = {
   disclosure_gateway_2:
     'Uppgifterna används bara för att föra din session och sparas inte efter att sessionen har avslutats.',
   disclosure_gateway_3: 'Gateways drivs av oberoende Flux-nodoperatörer, inte av oss.',
-  disclosure_plan_title: 'Ditt abonnemang',
+  disclosure_plan_title: 'Din prenumeration',
   disclosure_plan_1:
     'Premium är valfritt. Om du prenumererar i appen hanteras betalningen helt av din appbutik — vi ser aldrig ditt kort eller din identitet, bara bekräftelsen som låser upp Premium.',
   disclosure_plan_2:
-    'Ditt abonnemang kontrolleras enbart med din publika nyckel — inget konto, ingen e-post, inga personuppgifter lagras.',
+    'Din prenumeration kontrolleras enbart med din publika nyckel — inget konto, ingen e-post, inga personuppgifter lagras.',
   disclosure_privacy_link: 'Läs hela integritetspolicyn',
   disclosure_continue: 'Fortsätt',
   disclosure_continue_label: 'Fortsätt till CumulusVPN',

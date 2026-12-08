@@ -29,7 +29,7 @@ export const nb: Catalog = {
   error_route_balanced_mismatch:
     'Balansert holder begge hoppene i ett land, men inngang og utgang er satt til ulike land. Velg samme land, eller sett ett av dem til Auto.',
   error_route_cross_same:
-    'På tvers av jurisdiksjoner krever to ulike land, men inngang og utgang er i samme land. Endre ett av dem, eller sett det til Auto.',
+    'Modusen På tvers av jurisdiksjoner krever to ulike land, men inngang og utgang er i samme land. Endre ett av dem, eller sett det til Auto.',
   error_route_no_city_route_diverse:
     'Det finnes ingen rute mellom de byene. Velg en annen by, velg hele landet i stedet, eller slå av Nodemangfold i Innstillinger.',
   error_route_no_city_route:
@@ -59,7 +59,7 @@ export const nb: Catalog = {
   quality_excellent: 'Utmerket',
   quality_good: 'God',
   quality_fair: 'Grei',
-  quality_busy: 'Travel',
+  quality_busy: 'Belastet',
   quality_untested: 'Ikke testet',
   orb_connected: 'Tilkoblet',
   orb_connecting: 'Kobler til…',

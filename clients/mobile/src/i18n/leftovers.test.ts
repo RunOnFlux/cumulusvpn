@@ -255,7 +255,6 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
       "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
     settings_killswitch_title:
       "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
-    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
   },
   pl: {
     tier_premium:

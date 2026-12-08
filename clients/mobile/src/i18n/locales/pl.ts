@@ -65,7 +65,7 @@ export const pl: Catalog = {
   quality_excellent: 'Świetnie',
   quality_good: 'Dobrze',
   quality_fair: 'Średnio',
-  quality_busy: 'Tłoczno',
+  quality_busy: 'Duże obciążenie',
   quality_untested: 'Bez testu',
   orb_connected: 'Połączono',
   orb_connecting: 'Łączenie…',
@@ -359,7 +359,7 @@ export const pl: Catalog = {
   identity_welcome_back: 'Witaj ponownie — tę tożsamość przywrócono z kopii zapasowej.',
   identity_title: 'Kopia zapasowa tożsamości',
   identity_backup_off:
-    'Wyłączona. Usunięcie aplikacji usunie tę tożsamość, chyba że zapiszesz klucz odzyskiwania.',
+    'Wyłączona. Usunięcie aplikacji usunie tę tożsamość, chyba że masz zapisany klucz odzyskiwania.',
   identity_backup_cloud:
     'Kopia zapasowa w Google, zaszyfrowana end-to-end blokadą ekranu. Ponowna instalacja lub konfiguracja nowego telefonu ją przywraca.',
   identity_backup_keychain:
@@ -391,7 +391,7 @@ export const pl: Catalog = {
   identity_cancel: 'Anuluj',
   identity_off_title: 'Wyłączyć kopię zapasową?',
   identity_off_body:
-    'Spowoduje to usunięcie kopii zapasowej. Jeśli potem usuniesz aplikację, tej tożsamości — ani przypisanego do niej Premium — nie da się odzyskać, chyba że zapiszesz klucz odzyskiwania.',
+    'Spowoduje to usunięcie kopii zapasowej. Jeśli potem usuniesz aplikację, tej tożsamości — ani przypisanego do niej Premium — nie da się odzyskać, chyba że masz zapisany klucz odzyskiwania.',
   identity_off_action: 'Wyłącz',
   identity_restore_title: 'Przywrócić tę tożsamość?',
   identity_restore_body: 'To urządzenie przełączy się na tożsamość {next}, a VPN się rozłączy.',
@@ -407,7 +407,7 @@ export const pl: Catalog = {
   identity_switched_ok: 'Przełączono. Premium tej tożsamości pojawi się w ciągu minuty.',
   identity_replace_title: 'Zastąpić kopię zapasową?',
   identity_replace_body:
-    'Tożsamość {other} z kopii zapasowej przestanie być w niej przechowywana. Jej Premium przepadnie, jeśli nie masz jej klucza odzyskiwania.',
+    'Tożsamość {other} z kopii zapasowej przestanie być w niej przechowywana. Ewentualne Premium tej tożsamości przepadnie, jeśli nie masz jej klucza odzyskiwania.',
   identity_replace_action: 'Zastąp',
   identity_replaced_ok: 'Ta tożsamość jest teraz w kopii zapasowej.',
   disclosure_title: 'Zanim się połączysz',

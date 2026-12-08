@@ -29,7 +29,7 @@ export const da: Catalog = {
   error_route_balanced_mismatch:
     'Afbalanceret holder begge hop i ét land, men indgang og udgang er sat til forskellige lande. Vælg det samme land, eller sæt et af dem til Auto.',
   error_route_cross_same:
-    'På tværs af jurisdiktioner kræver to forskellige lande, men indgang og udgang er i samme land. Skift et af dem, eller sæt det til Auto.',
+    'Tilstanden På tværs af jurisdiktioner kræver to forskellige lande, men indgang og udgang er i samme land. Skift et af dem, eller sæt det til Auto.',
   error_route_no_city_route_diverse:
     'Der er ingen rute mellem de byer. Vælg en anden by, vælg hele landet i stedet, eller slå Nodediversitet fra i Indstillinger.',
   error_route_no_city_route:
@@ -59,7 +59,7 @@ export const da: Catalog = {
   quality_excellent: 'Fremragende',
   quality_good: 'God',
   quality_fair: 'Rimelig',
-  quality_busy: 'Travl',
+  quality_busy: 'Belastet',
   quality_untested: 'Ikke testet',
   orb_connected: 'Forbundet',
   orb_connecting: 'Forbinder…',
@@ -131,8 +131,8 @@ export const da: Catalog = {
     one: '{n} by',
     other: '{n} byer',
   },
-  picker_any_city: 'Vilkårlig by',
-  picker_any_city_in: 'Vilkårlig by i {country}',
+  picker_any_city: 'Hvilken som helst by',
+  picker_any_city_in: 'Hvilken som helst by i {country}',
   picker_whole_country: 'Hele landet · bedste af {nodes}',
   picker_row_multi: '{cities} · {nodes}',
   picker_row_single: '{nodes} · {city}',

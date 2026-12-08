@@ -22,15 +22,15 @@ export const fi: Catalog = {
   error_split_invalid: 'Ei kelvollinen IP-osoite tai CIDR-alue.',
   error_killswitch_blocked:
     'Kill switch on päällä: kaikki internetliikenne on estetty, kunnes VPN yhdistää uudelleen. Katkaise yhteys poistaaksesi sen käytöstä.',
-  error_connect_timeout: 'Yhteys aikakatkaistiin. Kokeile toista sijaintia.',
+  error_connect_timeout: 'Yhteyden aikakatkaisu. Kokeile toista sijaintia.',
   error_vpn_permission: 'Yhdistäminen vaatii VPN-luvan.',
   error_no_gateways: 'Yhdyskäytäviä ei tavoiteta',
   error_chain_none_connected:
-    'Kokeiltiin: {chain} — mikään ei yhdistänyt. Kokeile toista sijaintia.',
+    'Kokeiltiin: {chain} — yhteyttä ei saatu mihinkään. Kokeile toista sijaintia.',
   error_route_balanced_mismatch:
-    'Tasapainoinen pitää molemmat hypyt samassa maassa, mutta sisääntulo ja uloskäynti on asetettu eri maihin. Valitse sama maa tai aseta toinen arvoon Auto.',
+    'Tasapainoinen pitää molemmat hypyt samassa maassa, mutta sisääntulo ja uloskäynti on asetettu eri maihin. Valitse sama maa tai aseta toinen arvoon Autom.',
   error_route_cross_same:
-    'Lainkäyttöalueiden välillä vaatii kaksi eri maata, mutta sisääntulo ja uloskäynti ovat samassa maassa. Vaihda toinen niistä tai aseta se arvoon Auto.',
+    'Tila Lainkäyttöalueiden välillä vaatii kaksi eri maata, mutta sisääntulo ja uloskäynti ovat samassa maassa. Vaihda toinen niistä tai aseta se arvoon Autom.',
   error_route_no_city_route_diverse:
     'Näiden kaupunkien välillä ei ole reittiä. Valitse toinen kaupunki, valitse sen sijaan koko maa tai poista Solmujen monimuotoisuus käytöstä asetuksista.',
   error_route_no_city_route:
@@ -103,7 +103,7 @@ export const fi: Catalog = {
   connect_mh_max_sub: 'Kaksi maata, kaksi operaattoria · suurin ping',
   connect_hop_entry: 'Sisääntulo · näkee IP:si',
   connect_hop_exit: 'Uloskäynti · näkee kohteesi',
-  connect_hop_auto: 'Auto',
+  connect_hop_auto: 'Autom.',
   connect_mh_tradeoff:
     'Hitaampi — odota noin kaksinkertaista pingiä ja pienempää huippunopeutta. Vastineeksi mikään yksittäinen palvelin ei näe sekä sitä, kuka olet, että sitä, minne olet menossa.',
   connect_ks_title: 'Kill switch',
@@ -167,7 +167,7 @@ export const fi: Catalog = {
   upgrade_iap_resubscribe: 'Tilaa uudelleen',
   upgrade_iap_done:
     'Tilattu — tällä laitteella on nyt täysi nopeus kaikilla palvelimilla. Hallinnoi tai peru milloin tahansa kauppatililläsi.',
-  upgrade_iap_section_renew: 'Uusi automaattisesti',
+  upgrade_iap_section_renew: 'Automaattinen uusiminen',
   upgrade_iap_section_subscribe: 'Tilaa',
   upgrade_iap_renew_note:
     'Premiumisi maksettiin kerran. Tilaa, niin se jatkuu automaattisesti — jokainen maksu lisää aikansa nykyisen päättymispäiväsi päälle, joten jo maksamasi aika ei mene hukkaan.',
@@ -410,7 +410,7 @@ export const fi: Catalog = {
   disclosure_device_backup_ios:
     'Avaimesta säilytetään kopio tämän iPhonen avainnipussa, joten identiteettisi ja tilauksesi säilyvät, vaikka poistaisit sovelluksen ja asentaisit sen uudelleen. Voit poistaa tämän käytöstä asetuksista.',
   disclosure_device_backup_android:
-    'Avaimesta varmuuskopioidaan kopio Googlen Block Storeen — päästä päähän salattuna näytön lukituksellasi, joten Google tai me emme voi lukea sitä — joten identiteettisi ja tilauksesi säilyvät, kun asennat sovelluksen uudelleen tai siirryt uuteen puhelimeen. Voit poistaa tämän käytöstä asetuksista.',
+    'Avaimesta varmuuskopioidaan kopio Googlen Block Storeen — päästä päähän salattuna näytön lukituksellasi, joten Google ja me emme kumpikaan voi lukea sitä. Näin identiteettisi ja tilauksesi säilyvät, kun asennat sovelluksen uudelleen tai siirryt uuteen puhelimeen. Voit poistaa tämän käytöstä asetuksista.',
   disclosure_device_3:
     'Asetuksesi, suosikkimaasi ja välimuistissa oleva yhdyskäytäväluettelo tallennetaan vain paikallisesti.',
   disclosure_gateway_title: 'Mitä yhdyskäytävä väistämättä näkee',
@@ -425,7 +425,7 @@ export const fi: Catalog = {
     'Premium on vapaaehtoinen. Jos tilaat sovelluksessa, maksun hoitaa kokonaan sovelluskauppasi — emme koskaan näe korttiasi tai henkilöllisyyttäsi, vain vahvistuksen, joka avaa Premiumin.',
   disclosure_plan_2:
     'Tilauksesi tarkistetaan pelkän julkisen avaimesi perusteella — ei tiliä, ei sähköpostia, ei tallennettuja henkilötietoja.',
-  disclosure_privacy_link: 'Lue koko tietosuojakäytäntö',
+  disclosure_privacy_link: 'Lue koko tietosuojaseloste',
   disclosure_continue: 'Jatka',
   disclosure_continue_label: 'Jatka CumulusVPN:ään',
 };
