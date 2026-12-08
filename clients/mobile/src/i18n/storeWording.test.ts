@@ -238,12 +238,23 @@ export const IOS_ALLOWED_PREFIXES: readonly string[] = [
   'upgrade_web_', // webPayLink: pay on the website
 ];
 
+/** Why an Android-only row may use any word: it can never render on iOS. */
+const ANDROID_ONLY = 'Android-only row (Platform.OS gate); never renders on iOS';
+
 /**
- * Exact keys allowed to trip a pattern, with the reason. Only pre-existing,
- * approved English copy belongs here (the translation of it is then allowed
- * too). Empty today: no ungated English string mentions any banned word.
+ * Exact keys allowed to trip a pattern, with the reason. Pre-existing, approved
+ * English copy belongs here (its translations are then allowed too); today no
+ * ungated English string mentions a banned word. The `*_android` rows are the
+ * strings behind a `Platform.OS` check that picks the iOS row on iOS, so Apple
+ * never sees them (UpgradeScreen `StoreOfferCodeRow`, ConnectScreen kill-switch
+ * subtitle, IdentitySection, DisclosureScreen). Allowed in every locale.
  */
-export const IOS_ALLOWED_KEYS: Readonly<Record<string, string>> = {};
+export const IOS_ALLOWED_KEYS: Readonly<Record<string, string>> = {
+  upgrade_iap_offer_android: ANDROID_ONLY,
+  connect_ks_sub_on_android: ANDROID_ONLY,
+  identity_backup_device_android: ANDROID_ONLY,
+  disclosure_device_backup_android: ANDROID_ONLY,
+};
 
 /** One violation per key and banned pattern: names the locale, key and the match. */
 export function wordingViolations(
@@ -287,6 +298,27 @@ describe('iOS store wording (Apple 3.1.1)', () => {
     // The scan has something to catch: the gated sections do use the words.
     expect(carriers.length).toBeGreaterThan(5);
   });
+
+  it('allowlists every Android-only (*_android) row, and nothing else', () => {
+    const androidKeys = Object.keys(en).filter((key) => key.endsWith('_android'));
+    expect(androidKeys).toContain('upgrade_iap_offer_android');
+    expect(Object.keys(IOS_ALLOWED_KEYS).sort()).toEqual(androidKeys.sort());
+    for (const key of androidKeys) expect(IOS_ALLOWED_KEYS[key]).toBe(ANDROID_ONLY);
+  });
+
+  it.each(SUPPORTED_LOCALES)(
+    '%s: the store promo-code row on Android may say promo code / coupon',
+    (locale) => {
+      const planted = { upgrade_iap_offer_android: 'Voucher, coupon, wallet, crypto, FLUX?' };
+      expect(wordingViolations(locale, planted)).toEqual([]);
+      // The iOS row of the same sentence is not exempt.
+      expect(
+        wordingViolations(locale, {
+          upgrade_iap_offer_ios: 'Voucher, coupon, wallet, crypto, FLUX?',
+        }).length,
+      ).toBeGreaterThan(0);
+    },
+  );
 
   it('keeps each allowlist entry real and explained', () => {
     for (const [key, reason] of Object.entries(IOS_ALLOWED_KEYS)) {
