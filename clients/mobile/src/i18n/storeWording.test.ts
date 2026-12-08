@@ -30,8 +30,8 @@ const word = (...stems: string[]): RegExp =>
  */
 const run = (...stems: string[]): RegExp => new RegExp(`(?:${stems.join('|')})`, 'iu');
 
-/** The coin ticker; case-sensitive so the brand `Flux` stays allowed. */
-const FLUX_TICKER = /\bFLUX\b/;
+/** The coin ticker; case-sensitive so the brand `Flux` stays allowed, and "5FLUX" or "用FLUX币" still hit. */
+const FLUX_TICKER = /(?<![A-Za-z])FLUX(?![A-Za-z])/;
 
 /** `[crypto, wallet, voucher, blockchain]` patterns of one language, plus the ticker. */
 const lang = (
@@ -69,7 +69,7 @@ export const IOS_BANNED: Record<Locale, readonly RegExp[]> = {
   de: lang(
     word('krypto(?!graf|graph)'),
     word('wallet', 'geldbörse', 'portemonnaie'),
-    word('voucher', 'gutschein'),
+    word('voucher', 'gutschein', 'coupon'),
     word('blockchain'),
   ),
   it: lang(
@@ -97,15 +97,15 @@ export const IOS_BANNED: Record<Locale, readonly RegExp[]> = {
     word('μπλοκτσέιν', 'μπλοκτσεϊν', 'blockchain', 'αλυσίδα μπλοκ'),
   ),
   uk: lang(
-    word('крипто(?!граф)'),
+    word('крипто(?!граф)', 'цифров\\p{L}* валют'),
     word('гаманець', 'гаманц', 'wallet'),
-    word('ваучер', 'voucher'),
+    word('ваучер', 'voucher', 'купон', 'промокод'),
     word('блокчейн', 'blockchain'),
   ),
   ru: lang(
-    word('крипто(?!граф)'),
+    word('крипто(?!граф)', 'цифров\\p{L}* валют'),
     word('кошел[её]к', 'кошельк', 'wallet'),
-    word('ваучер', 'voucher'),
+    word('ваучер', 'voucher', 'купон', 'промокод'),
     word('блокчейн', 'blockchain'),
   ),
   tr: lang(
@@ -139,10 +139,17 @@ export const IOS_BANNED: Record<Locale, readonly RegExp[]> = {
     word('blockchain', 'lohkoketju'),
   ),
   ar: lang(
-    run('كريبتو', 'عمل(?:ة|ات) (?:مشف\\p{M}*ر|رقمي|مشفرة)'),
+    // Matched anywhere, so the article ال and glued prefixes (و ب ل) never hide a stem;
+    // after "currency" an optional ال is allowed before the adjective.
+    run(
+      'كريبتو',
+      'عمل(?:ة|ات)\\s+(?:ال)?(?:مشف\\p{M}*ر|رقمي|افتراضي)',
+      'أصول\\s+(?:ال)?رقمي',
+      'اصول\\s+(?:ال)?رقمي',
+    ),
     run('محفظة', 'wallet'),
-    run('قسيمة', 'قسائم', 'فاوتشر', 'voucher'),
-    run('بلوك ?تشين', 'سلسلة الكتل', 'blockchain'),
+    run('قسيم', 'قسائم', 'كوبون', 'فاوتشر', 'voucher'),
+    run('بلوك ?ت?شين', 'سلسلة\\s+(?:ال)?كتل', 'blockchain'),
   ),
   fa: lang(
     run('[کك]ریپتو', 'رمزارز', 'ارز دیجیتال'),
@@ -190,15 +197,30 @@ export const IOS_BANNED: Record<Locale, readonly RegExp[]> = {
       '数字货币',
       '數位貨幣',
       '加密资产',
+      '数字资产',
+      '代币',
+      '虚拟币',
+      '密码货币',
     ),
     run('钱包', '錢包', 'wallet'),
-    run('代金券', '礼券', '禮券', '优惠券', '優惠券', '兑换券', '兌換券', 'voucher'),
+    run(
+      '代金券',
+      '礼券',
+      '禮券',
+      '优惠券',
+      '優惠券',
+      '兑换券',
+      '兌換券',
+      '兑换码',
+      '礼品卡',
+      'voucher',
+    ),
     run('区块链', '區塊鏈', 'blockchain'),
   ),
   ja: lang(
-    run('暗号資産', '暗号通貨', '仮想通貨', 'クリプト'),
+    run('暗号資産', '暗号通貨', '仮想通貨', 'クリプト', 'デジタル通貨', 'デジタル資産', 'トークン'),
     run('ウォレット', 'ウォレト', '財布', 'wallet'),
-    run('バウチャー', 'ヴァウチャー', 'クーポン', 'voucher'),
+    run('バウチャー', 'ヴァウチャー', 'クーポン', 'ギフトコード', '引換券', 'voucher'),
     run('ブロックチェーン', 'blockchain'),
   ),
   ko: lang(
@@ -339,6 +361,7 @@ describe('iOS store wording (Apple 3.1.1)', () => {
       de: 'Verschlüsselte Sicherung mit Kryptografie.',
       vi: 'Ví dụ: một vì sao, vì vậy.',
       es: 'La copia cifrada usa criptografía.',
+      ar: 'النسخة الاحتياطية مشفرة ومحمية بالتشفير، والمفتاح يبقى على هذا الجهاز.',
       ru: 'Резервная копия защищена криптографией.',
     };
 
@@ -389,6 +412,50 @@ describe('iOS store wording (Apple 3.1.1)', () => {
       const left = wordingViolations('en', planted, IOS_ALLOWED_PREFIXES, allowed);
       expect(left).toHaveLength(1);
       expect(left[0]).toContain('common_loading');
+    });
+
+    /** Extra renderings of the four words: definite article, glued prefixes, synonyms, a digit before FLUX. */
+    const SYNONYMS: ReadonlyArray<readonly [Locale, string]> = [
+      ['ar', 'العملات الرقمية'],
+      ['ar', 'العملة المشفرة'],
+      ['ar', 'العملات المشفرة'],
+      ['ar', 'والعملات الرقمية'],
+      ['ar', 'بالعملة الافتراضية'],
+      ['ar', 'أصول رقمية'],
+      ['ar', 'كوبون'],
+      ['ar', 'للكوبونات'],
+      ['ar', 'بلوكشين'],
+      ['ar', 'بالبلوكتشين'],
+      ['ar', 'والمحفظة'],
+      ['ar', 'للقسيمة'],
+      ['ar', 'سلسلة الكتل'],
+      ['ru', 'Введите купон'],
+      ['ru', 'Введите промокод'],
+      ['ru', 'Оплата цифровой валютой'],
+      ['uk', 'Введіть купон'],
+      ['uk', 'Введіть промокод'],
+      ['uk', 'Оплата цифровою валютою'],
+      ['de', 'Coupon einlösen'],
+      ['ja', 'デジタル通貨で支払う'],
+      ['ja', 'デジタル資産'],
+      ['ja', 'ギフトコード'],
+      ['ja', '引換券'],
+      ['ja', 'トークン'],
+      ['zh', '数字资产'],
+      ['zh', '代币'],
+      ['zh', '虚拟币'],
+      ['zh', '密码货币'],
+      ['zh', '兑换码'],
+      ['zh', '礼品卡'],
+      ['en', 'Pay 5FLUX'],
+      ['de', 'Zahle 5FLUX'],
+      ['zh', '用FLUX币'],
+    ];
+
+    it.each(SYNONYMS)('%s: "%s" is caught in an ordinary key', (locale, text) => {
+      expect(
+        wordingViolations(locale, swapIn(locale, 'common_loading', text)).length,
+      ).toBeGreaterThan(0);
     });
 
     it.each(Object.keys(NEUTRAL) as Locale[])(

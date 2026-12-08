@@ -87,9 +87,32 @@ const isEnglish = (translated: Message, english: Message): boolean => {
   return forms(translated).every((form) => source.includes(form));
 };
 
+/** True when the text has letters left after params, tags, brands and units. */
+const hasWords = (text: string): boolean => translatableText(text).length > 0;
+
+/**
+ * The forms of a translation that are still the English text, as `[category, text]`
+ * (`['string', text]` for a plain string). A plural form is compared with the English
+ * form of the same category; a category English lacks (ru `few`, `many`) is a leftover
+ * when it equals any English form. Forms with nothing to translate are never leftovers.
+ */
+export function englishForms(translated: Message, english: Message): [string, string][] {
+  const source = forms(english);
+  const entries: [string, string][] =
+    typeof translated === 'string' ? [['string', translated]] : Object.entries(translated);
+  return entries.filter(([category, text]) => {
+    if (!hasWords(text)) return false;
+    const sameCategory =
+      typeof translated !== 'string' && typeof english !== 'string'
+        ? english[category as 'other']
+        : undefined;
+    return sameCategory !== undefined ? text === sameCategory : source.includes(text);
+  });
+}
+
 /** What a translator would still have to translate: letters left after params, tags, brands, units. */
-export function translatableText(message: Message): string {
-  return forms(message)
+export function translatableText(message: Message | string): string {
+  return (typeof message === 'string' ? [message] : forms(message))
     .join(' ')
     .replace(/\{\w+\}|<\/?\w+\s*\/?>/g, ' ')
     .replace(/CumulusVPN|WireGuard|Flux|FLUX|CVPN|X{3,}|\bms\b|KB\/s|\bDNS\b/g, ' ')
@@ -108,11 +131,19 @@ export function leftoverViolations(
   for (const [key, english] of Object.entries(en) as [string, Message][]) {
     const mine = catalog[key];
     if (mine === undefined) continue;
-    const same = isEnglish(mine, english);
-    if (sentinels.includes(key) && same) {
+    const left = englishForms(mine, english);
+    if (left.length === 0) continue;
+    if (sentinels.includes(key)) {
       problems.push(`${locale}.${key}: sentinel sentence is still English`);
-    } else if (same && !globalOk.has(key) && !(key in localOk)) {
-      problems.push(`${locale}.${key}: still English ("${forms(mine)[0]}")`);
+    } else if (!globalOk.has(key) && !(key in localOk)) {
+      const shown = left.map(([category, text]) =>
+        category === 'string' ? `"${text}"` : `${category}: "${text}"`,
+      );
+      problems.push(
+        left[0]![0] === 'string'
+          ? `${locale}.${key}: still English (${shown[0]})`
+          : `${locale}.${key}: still English in plural form ${left.map(([c]) => c).join(', ')} (${shown.join('; ')})`,
+      );
     }
   }
   return problems;
@@ -198,6 +229,65 @@ describe('leftover English', () => {
       expect(leftoverViolations('de', whole)).toHaveLength(1);
       const reduced = { ...translated(), picker_city_count: { other: en.picker_city_count.other } };
       expect(leftoverViolations('ja', reduced)).toHaveLength(1);
+    });
+
+    it('flags a partly translated plural: one form left in English among translated ones', () => {
+      const ru = (many: string): Record<string, Message> => ({
+        ...translated(),
+        picker_city_count: {
+          one: '{n} город',
+          few: '{n} города',
+          many,
+          other: '{n} города',
+        },
+      });
+      expect(leftoverViolations('ru', ru('{n} городов'))).toEqual([]);
+      // `many` has no English form of its own: it is a leftover when it equals any English form.
+      expect(leftoverViolations('ru', ru('{n} cities'))).toEqual([
+        'ru.picker_city_count: still English in plural form many (many: "{n} cities")',
+      ]);
+      expect(leftoverViolations('ru', ru('{n} city'))).toHaveLength(1);
+    });
+
+    it('flags a plural form equal to the English form of its own category', () => {
+      const de = {
+        ...translated(),
+        picker_city_count: { one: '{n} city', other: '{n} Städte' },
+      };
+      const problems = leftoverViolations('de', de);
+      expect(problems).toHaveLength(1);
+      expect(problems[0]).toContain('de.picker_city_count');
+      expect(problems[0]).toContain('one');
+      const other = {
+        ...translated(),
+        picker_city_count: { one: '{n} Stadt', other: '{n} cities' },
+      };
+      expect(leftoverViolations('de', other)).toHaveLength(1);
+    });
+
+    it('flags a partly translated plural for a locale without `one` (ja keeps only `other`)', () => {
+      const ja = { ...translated(), upgrade_days_left: { other: en.upgrade_days_left.other } };
+      expect(leftoverViolations('ja', ja)).toHaveLength(1);
+      expect(
+        leftoverViolations('ja', { ...translated(), upgrade_days_left: { other: '残り日数' } }),
+      ).toEqual([]);
+    });
+
+    it('lets an allowlisted plural through, and ignores a form with nothing to translate', () => {
+      const ru = {
+        ...translated(),
+        picker_city_count: {
+          one: '{n} город',
+          few: '{n} города',
+          many: '{n} cities',
+          other: '{n} города',
+        },
+      };
+      expect(
+        leftoverViolations('ru', ru, SAME_AS_EN_OK, { picker_city_count: 'x'.repeat(12) }),
+      ).toEqual([]);
+      const unitOnly = { ...translated(), common_ping_ms: { other: '{n} ms' } };
+      expect(leftoverViolations('ru', unitOnly)).toEqual([]);
     });
 
     it('flags a sentinel left in English even when the key is allowlisted', () => {
