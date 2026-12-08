@@ -22,12 +22,6 @@ type Catalog = Readonly<Record<string, Message>>;
  * batch here and from `STUB_LOCALES`; the last one leaves this `[]`.
  */
 export const EXPECTED_STUBS: readonly Locale[] = [
-  'es',
-  'pt',
-  'fr',
-  'de',
-  'it',
-  'nl',
   'pl',
   'el',
   'uk',
@@ -74,8 +68,126 @@ export const SAME_AS_EN_OK: ReadonlySet<string> = new Set([
 ]);
 
 /** Same-as-English values one language really uses, key by key, each with its reason. */
-export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<string, string>>>> =
-  {};
+export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<string, string>>>> = {
+  es: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    settings_section_plan: "'Plan': Spanish writes the word the same",
+  },
+  pt: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    connect_stat_download:
+      "'Download': the word speed tests in this language use for the download readout",
+    connect_stat_upload:
+      "'Upload': the word speed tests in this language use for the upload readout",
+  },
+  fr: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    settings_version: "'Version': the word is spelled the same in this language",
+    quality_excellent: "'Excellent': French writes the word the same",
+  },
+  it: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    connect_stat_download:
+      "'Download': the word speed tests in this language use for the download readout",
+    connect_stat_upload:
+      "'Upload': the word speed tests in this language use for the upload readout",
+  },
+  de: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_stat_download:
+      "'Download': the word speed tests in this language use for the download readout",
+    connect_stat_upload:
+      "'Upload': the word speed tests in this language use for the upload readout",
+    settings_version: "'Version': the word is spelled the same in this language",
+  },
+  nl: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    connect_stat_download:
+      "'Download': the word speed tests in this language use for the download readout",
+    connect_stat_upload:
+      "'Upload': the word speed tests in this language use for the upload readout",
+    common_node_count:
+      "'{n} node(s)': the web nl catalog's own wording, reused verbatim (webReuse)",
+    connect_route_entry:
+      "'Entry': the web nl catalog keeps Entry/Exit as loanwords (multihop_entry_label)",
+    connect_route_exit:
+      "'Exit': the web nl catalog keeps Entry/Exit as loanwords (multihop_exit_label)",
+  },
+};
 
 /** Every text form of a message. */
 const forms = (message: Message): string[] =>
@@ -298,7 +410,8 @@ describe('leftover English', () => {
     });
 
     it('flags every key of a catalog that is a copy of English', () => {
-      const problems = leftoverViolations('de', { ...en });
+      // No per-locale allowlist here: every non-global key of a copy of English must be flagged.
+      const problems = leftoverViolations('de', { ...en }, SAME_AS_EN_OK, {});
       expect(problems.length).toBe(Object.keys(en).length - SAME_AS_EN_OK.size);
     });
 
