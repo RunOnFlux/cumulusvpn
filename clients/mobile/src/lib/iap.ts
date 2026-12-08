@@ -10,6 +10,7 @@
  * verify can't strand a paid user.
  */
 import { Platform } from 'react-native';
+import { UserFacingError } from '../i18n/errors';
 import {
   fetchProducts,
   finishTransaction,
@@ -142,7 +143,11 @@ export interface IapCallbacks {
   readonly onPending: () => void;
   /** The user closed the store sheet without buying — not an error, but the UI must reset. */
   readonly onCancelled: () => void;
-  readonly onError: (message: string) => void;
+  /**
+   * A raw store message (string), or a `UserFacingError` where this wrapper
+   * knows the sentence (its `message` is the English text).
+   */
+  readonly onError: (error: string | UserFacingError) => void;
 }
 
 /**
@@ -226,12 +231,12 @@ export async function startIapSession(code: string, cb: IapCallbacks): Promise<I
           // Another identity's subscription (e.g. a renewal StoreKit replays
           // for the Apple ID). Not an error: Restore Purchases offers the move.
         } else {
-          cb.onError('Purchase could not be verified. It will be retried automatically.');
+          cb.onError(new UserFacingError('error_purchase_unverified'));
         }
       } catch {
         // Bridge unreachable: leave the transaction unfinished — reconcile()
         // retries on next launch, and the store keeps prompting us.
-        cb.onError('Could not reach the activation service. Your purchase is safe; we will retry.');
+        cb.onError(new UserFacingError('error_activation_unreachable'));
       }
     })();
   });

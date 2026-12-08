@@ -47,6 +47,9 @@ export const en = {
   error_key_invalid: 'That doesn’t look like a CumulusVPN recovery key.',
   error_identity_same: 'That is already this device’s identity.',
   // In-app purchase
+  error_purchase_unverified: 'Purchase could not be verified. It will be retried automatically.',
+  error_activation_unreachable:
+    'Could not reach the activation service. Your purchase is safe; we will retry.',
   error_store_unavailable: 'Store unavailable right now. Please try again later.',
   error_activation_snag:
     'Activation hit a snag — we retry automatically; premium will appear shortly.',

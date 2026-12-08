@@ -135,10 +135,11 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
               setPhase((p) => (p === 'purchasing' || p === 'verifying' ? 'idle' : p));
             }
           },
-          onError: (message) => {
+          onError: (error) => {
             if (alive) {
-              // lib/iap reports raw English; show it as the detail of the sentence.
-              setError(toUiError(message, 'error_purchase_failed'));
+              // A UserFacingError keeps its own sentence; a raw store message is
+              // shown as the detail of the generic purchase failure.
+              setError(toUiError(error, 'error_purchase_failed'));
               setPhase('error');
             }
           },
