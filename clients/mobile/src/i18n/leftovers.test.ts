@@ -22,15 +22,9 @@ type Catalog = Readonly<Record<string, Message>>;
  * batch here and from `STUB_LOCALES`; the last one leaves this `[]`.
  */
 export const EXPECTED_STUBS: readonly Locale[] = [
-  'pl',
-  'el',
   'uk',
   'ru',
   'tr',
-  'sv',
-  'da',
-  'nb',
-  'fi',
   'ar',
   'fa',
   'sw',
@@ -186,6 +180,116 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
       "'Entry': the web nl catalog keeps Entry/Exit as loanwords (multihop_entry_label)",
     connect_route_exit:
       "'Exit': the web nl catalog keeps Entry/Exit as loanwords (multihop_exit_label)",
+  },
+  sv: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    settings_version: "'Version': the word is spelled the same in this language",
+    settings_support: "'Support': the usual word for customer support in this language",
+  },
+  da: {
+    common_node_count:
+      "'{n} node': the singular is spelled the same; web catalog's own wording, reused verbatim (webReuse)",
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    connect_stat_download:
+      "'Download': the word speed tests in this language use for the download readout",
+    connect_stat_upload:
+      "'Upload': the word speed tests in this language use for the upload readout",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    settings_version: "'Version': the word is spelled the same in this language",
+    settings_support: "'Support': the usual word for customer support in this language",
+  },
+  nb: {
+    common_node_count:
+      "'{n} node': the singular is spelled the same; web catalog's own wording, reused verbatim (webReuse)",
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+  },
+  fi: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+  },
+  pl: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    connect_hop_auto: "'Auto': the usual short label for automatic in this language",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    settings_section_plan: "'Plan': the word Polish apps use for a subscription plan",
+  },
+  el: {
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_killswitch_title:
+      "'Kill switch': the web catalog keeps kill switch untranslated (connect_platform_note)",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
   },
 };
 

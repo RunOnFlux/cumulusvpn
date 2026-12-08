@@ -2,15 +2,9 @@
 import type { Locale, Message } from '@cumulusvpn/core';
 
 export const STUB_LOCALES: readonly Locale[] = [
-  'pl',
-  'el',
   'uk',
   'ru',
   'tr',
-  'sv',
-  'da',
-  'nb',
-  'fi',
   'ar',
   'fa',
   'sw',
