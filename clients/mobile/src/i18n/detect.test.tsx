@@ -4,6 +4,7 @@
  * modes of the JS bridge.
  */
 import { NativeModules } from 'react-native';
+import { RTL_LOCALES, detectLocale } from '@cumulusvpn/core';
 import { act, create } from 'react-test-renderer';
 import { Text } from 'react-native';
 import { I18nProvider, useI18n } from './I18nProvider';
@@ -92,5 +93,32 @@ describe('getPreferredLanguages (JS bridge)', () => {
   it('passes the native list through, dropping non-strings', async () => {
     modules.CumulusIdentity = { preferredLanguages: async () => ['fr-FR', 7, 'en'] };
     await expect(actual.getPreferredLanguages()).resolves.toEqual(['fr-FR', 'en']);
+  });
+});
+
+/**
+ * Same table as android/.../i18n/AppLocaleTest.kt: AppLocale.kt picks the native
+ * layout direction by this rule, so text language and direction always agree.
+ */
+describe('same rule as AppLocale.kt (native layout direction)', () => {
+  it.each([
+    [['ar-EG'], 'ar'],
+    [['fa-IR'], 'fa'],
+    [['xx-YY', 'fa-IR', 'en'], 'fa'],
+    [['cy-GB', 'ar'], 'ar'],
+    [['en-US', 'ar'], 'en'],
+    [['de-DE', 'fa'], 'de'],
+    [['zh-Hant-TW'], 'zh'],
+    [['zh-Hans-CN'], 'zh'],
+    [['no-NO'], 'nb'],
+    [['nn'], 'nb'],
+    [['in'], 'id'],
+    [['AR'], 'ar'],
+    [['cy', 'xx'], 'en'],
+    [[], 'en'],
+  ])('%j -> %s', (languages, want) => {
+    const got = detectLocale(languages);
+    expect(got).toBe(want);
+    expect(RTL_LOCALES.includes(got)).toBe(want === 'ar' || want === 'fa');
   });
 });
