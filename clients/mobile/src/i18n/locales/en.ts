@@ -20,6 +20,7 @@ export const en = {
   error_purchase_failed: 'The purchase didn’t go through.',
   error_restore_failed: 'Couldn’t restore your purchase.',
   error_identity_failed: 'Couldn’t change the identity.',
+  error_identity_replace_failed: 'Couldn’t replace the backup.',
   error_split_invalid: 'Not a valid IP address or CIDR range.',
   // Connect / tunnel
   error_killswitch_blocked:
@@ -267,6 +268,154 @@ export const en = {
     'Your Premium belongs to this device’s identity. With its recovery key, you can bring it back after reinstalling the app or on a new phone. A password manager is a good place to keep it.',
   transfer_notice_show_key: 'Show recovery key',
   transfer_notice_dismiss: 'Not now',
+
+  // ---- Settings ----
+  settings_title: 'Settings',
+  settings_done: 'Done',
+  settings_section_plan: 'Plan',
+  settings_plan_manage_label: 'Manage your Premium plan',
+  settings_plan_upgrade_label: 'Upgrade to Premium',
+  settings_plan_limited_upgrade: 'Limited to 100 KB/s — tap to upgrade',
+  settings_plan_limited: 'Limited to 100 KB/s',
+  settings_plan_active_until: {
+    one: 'Active until {date} · {n} day left',
+    other: 'Active until {date} · {n} days left',
+  },
+  settings_plan_full_speed: 'Full speed on every gateway',
+  settings_section_connection: 'Connection',
+  settings_autoconnect_title: 'Auto-connect on launch',
+  settings_autoconnect_sub: 'Connect automatically when the app opens',
+  settings_killswitch_title: 'Kill switch',
+  settings_killswitch_sub: 'Block all traffic if the VPN drops',
+  settings_stealth_title: 'Stealth mode',
+  settings_stealth_sub: 'Disguise VPN traffic to get through blocking. Slower.',
+  settings_diversity_title: 'Node diversity',
+  settings_diversity_sub: 'Force multi-hop entry and exit onto different networks',
+  settings_diversity_sub_locked:
+    'Force multi-hop entry and exit onto different networks — disconnect to change',
+  settings_notif_title: 'Notification details',
+  settings_notif_sub: 'Show the connected route in the ongoing VPN notification',
+  settings_section_dns: 'DNS',
+  settings_section_split: 'Split tunneling',
+  settings_section_identity: 'Your identity',
+  settings_section_privacy: 'Privacy & support',
+  settings_privacy_data_label: 'What data CumulusVPN collects and how it is used',
+  settings_privacy_data: 'What data we collect',
+  settings_privacy_policy: 'Privacy Policy',
+  settings_terms: 'Terms of Service',
+  settings_support: 'Support',
+  settings_section_about: 'About',
+  settings_version: 'Version',
+  settings_device_code: 'Device code',
+  settings_device_code_copy_label: 'Copy device code',
+  settings_copy: 'Copy',
+  settings_copied: 'Copied',
+  settings_directory_key: 'Directory trust key',
+  settings_footer:
+    'Decentralized WireGuard VPN on Flux Cloud. No logs; your key stays on this device, in its encrypted backup while that is on, and in any recovery key you save.',
+  flux_powered_by_label: 'Powered by Flux — opens runonflux.com',
+
+  // ---- DNS (names shared with the web catalog where the English is identical) ----
+  dns_default: 'Default',
+  dns_blurb_cloudflare: 'Fast, no filtering',
+  dns_blurb_google: 'No filtering',
+  dns_blurb_quad9: 'Blocks known malicious sites',
+  dns_blurb_dns4eu: 'EU-based, blocks malware and phishing',
+  dns_blurb_adguard: 'Blocks ads and trackers',
+  dns_blurb_family: 'Blocks malware and adult content',
+  dns_option_label: '{provider}. {blurb}',
+  dns_option_label_default: '{provider}, default. {blurb}',
+  dns_privacy_note:
+    "Your DNS lookups go through the VPN to the provider you choose. It sees the VPN server's address, never yours.",
+  dns_reconnect_note: 'Changing it reconnects the VPN.',
+
+  // ---- Split tunneling ----
+  split_mode_off: 'Off',
+  split_mode_exclude: 'Exclude listed',
+  split_mode_include: 'Only these',
+  split_premium_upsell:
+    'Split tunneling is a Premium feature — upgrade to route only the traffic you choose.',
+  split_warn_exclude_device:
+    'Excluded traffic leaves this device unprotected and shows your real IP address.',
+  split_warn_include:
+    'Only the listed destinations are protected — everything else shows your real IP address.',
+  split_ios_kill_switch:
+    'The kill switch routes all traffic through the VPN, so these rules are not applied while it is on. Turn the kill switch off to use split tunneling.',
+  split_lan_label: 'Allow local network access (printers, NAS, casting)',
+  split_ios_no_apps:
+    'Per-app rules aren’t available on iPhone and iPad — Apple restricts per-app VPN routing to devices managed by an organisation. IP rules below work normally.',
+  split_app_remove_label: 'Remove app rule {label}',
+  split_exclude_app: 'Exclude an app…',
+  split_add_app: 'Add an app…',
+  split_cidr_placeholder: 'e.g. 192.168.0.0/16 or 203.0.113.7',
+  split_cidr_aria: 'IP address or CIDR range',
+  split_add: 'Add',
+  split_rules_none: 'No IP rules yet — add a range above.',
+  split_remove_aria: 'Remove rule {value}',
+  split_rules_apply_next: 'Rules apply the next time you connect.',
+  split_rules_apply_now: 'Rules apply when you connect.',
+  split_picker_title: 'Choose an app',
+  split_picker_done: 'Done',
+  split_picker_search: 'Search apps',
+  split_picker_failed: 'Could not load the app list.',
+  split_picker_loading: 'Loading apps…',
+  split_picker_empty: 'No apps match your search.',
+
+  // ---- Identity backup + recovery key ----
+  identity_welcome_back: 'Welcome back — this identity was restored from the backup.',
+  identity_title: 'Back up identity',
+  identity_backup_off:
+    'Off. Deleting the app deletes this identity unless you saved the recovery key.',
+  identity_backup_cloud:
+    'Backed up with Google, end-to-end encrypted with your screen lock. Reinstalling or setting up a new phone brings it back.',
+  identity_backup_keychain:
+    'Kept in this iPhone’s Keychain, so deleting and reinstalling the app brings it back.',
+  identity_backup_device_android:
+    'Kept on this phone through reinstalls while Google backup is on. Set a screen lock to also back it up with Google, end-to-end encrypted.',
+  identity_backup_unavailable:
+    'Not available on this phone (it needs Google Play services). Save your recovery key instead.',
+  identity_backup_paused: 'Paused: the backup holds a different identity (below).',
+  identity_backup_unconfirmed:
+    'Couldn’t confirm the backup just now. It retries on the next launch.',
+  identity_other_warn:
+    'The backup holds a different identity ({other}). If that’s the one you paid for, switch to it.',
+  identity_other_warn_with_current:
+    'The backup holds a different identity ({other}) than this device ({current}). If that’s the one you paid for, switch to it.',
+  identity_switch_to_it: 'Switch to it',
+  identity_keep_this: 'Keep this one',
+  identity_show_key: 'Show recovery key',
+  identity_hide_key: 'Hide recovery key',
+  identity_key_keep_private:
+    'Anyone with this key gets this identity and its Premium. Keep it private — a password manager is a good place. Restore it on any phone, tablet or computer; it works best on one device at a time, or on devices connected to different countries.',
+  identity_save_share: 'Save or share…',
+  identity_restore_open: 'Restore from recovery key',
+  identity_restore_close: 'Cancel restore',
+  identity_key_label: 'Recovery key',
+  identity_key_placeholder: 'CVPN-…',
+  identity_restore_action: 'Restore',
+  identity_restoring: 'Restoring…',
+  identity_cancel: 'Cancel',
+  identity_off_title: 'Turn off backup?',
+  identity_off_body:
+    'This deletes the backup. If you then delete the app, this identity — and any premium on it — can’t be brought back unless you saved the recovery key.',
+  identity_off_action: 'Turn off',
+  identity_restore_title: 'Restore this identity?',
+  identity_restore_body: 'This device switches to identity {next} and the VPN disconnects.',
+  identity_restore_body_with_current:
+    'This device switches to identity {next} and the VPN disconnects. Premium paid to the current identity ({current}) stays with it — save its recovery key first if it has any.',
+  identity_restored_ok: 'Restored. Premium on this identity shows within a minute.',
+  identity_switch_title: 'Switch identity?',
+  identity_switch_body:
+    'This device switches to the backed-up identity {other} and the VPN disconnects.',
+  identity_switch_body_with_current:
+    'This device switches to the backed-up identity {other} and the VPN disconnects. Save the recovery key of the current one ({current}) first if it has premium.',
+  identity_switch_action: 'Switch',
+  identity_switched_ok: 'Switched. Premium on this identity shows within a minute.',
+  identity_replace_title: 'Replace the backup?',
+  identity_replace_body:
+    'The backed-up identity {other} stops being backed up. Any premium on it is lost unless you have its recovery key.',
+  identity_replace_action: 'Replace',
+  identity_replaced_ok: 'This identity is now the backup.',
 
   // ---- Data disclosure (App Store 5.4) ----
   disclosure_title: 'Before you connect',

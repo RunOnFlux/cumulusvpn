@@ -21,6 +21,8 @@ import { Toggle } from './Toggle';
 import { ErrorMessage } from './ErrorMessage';
 import { toUiError } from '../i18n/errors';
 import type { UiError } from '../i18n/errors';
+import { useI18n } from '../i18n/I18nProvider';
+import type { MessageKey } from '../i18n';
 import { color, font, radius, space } from '../theme/tokens';
 
 interface Props {
@@ -34,27 +36,24 @@ function short(code: string): string {
   return `${code.slice(0, 4)}…${code.slice(-4)}`;
 }
 
-function backupLine(b: IdentityBackupModel): string {
+/** The catalog key for the one-line backup status. */
+function backupKey(b: IdentityBackupModel): MessageKey {
   if (!b.enabled) {
-    return 'Off. Deleting the app deletes this identity unless you saved the recovery key.';
+    return 'identity_backup_off';
   }
   switch (b.where) {
     case 'cloud':
-      return 'Backed up with Google, end-to-end encrypted with your screen lock. Reinstalling or setting up a new phone brings it back.';
+      return 'identity_backup_cloud';
     case 'device':
-      return Platform.OS === 'ios'
-        ? 'Kept in this iPhone’s Keychain, so deleting and reinstalling the app brings it back.'
-        : 'Kept on this phone through reinstalls while Google backup is on. Set a screen lock to also back it up with Google, end-to-end encrypted.';
+      return Platform.OS === 'ios' ? 'identity_backup_keychain' : 'identity_backup_device_android';
     case 'unavailable':
-      return 'Not available on this phone (it needs Google Play services). Save your recovery key instead.';
+      return 'identity_backup_unavailable';
     default:
-      return b.other
-        ? 'Paused: the backup holds a different identity (below).'
-        : 'Couldn’t confirm the backup just now. It retries on the next launch.';
+      return b.other ? 'identity_backup_paused' : 'identity_backup_unconfirmed';
   }
 }
 
-function keyError(e: unknown): UiError {
+function keyError(e: unknown, situation: MessageKey): UiError {
   if (e instanceof InvalidRecoveryKeyError) {
     if (e.reason === 'checksum') {
       return { key: 'error_key_checksum' };
@@ -64,21 +63,26 @@ function keyError(e: unknown): UiError {
     }
     return { key: 'error_key_invalid' };
   }
-  return toUiError(e, 'error_identity_failed');
+  return toUiError(e, situation);
 }
 
 export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.Element {
+  const { t } = useI18n();
   const [showKey, setShowKey] = useState(revealKey);
   const [restoring, setRestoring] = useState(false);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<UiError | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<MessageKey | null>(null);
   const b = vpn.identityBackup;
   const code = vpn.payment?.code ?? null;
   const key = vpn.keypair ? encodeRecoveryKey(vpn.keypair.privateKey) : null;
 
-  const run = async (fn: () => Promise<void>, ok: string): Promise<void> => {
+  const run = async (
+    fn: () => Promise<void>,
+    ok: MessageKey,
+    failed: MessageKey = 'error_identity_failed',
+  ): Promise<void> => {
     setBusy(true);
     setError(null);
     setDone(null);
@@ -86,7 +90,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
       await fn();
       setDone(ok);
     } catch (e) {
-      setError(keyError(e));
+      setError(keyError(e, failed));
     } finally {
       setBusy(false);
     }
@@ -97,18 +101,14 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
       void vpn.setIdentityBackup(true);
       return;
     }
-    Alert.alert(
-      'Turn off backup?',
-      'This deletes the backup. If you then delete the app, this identity — and any premium on it — can’t be brought back unless you saved the recovery key.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Turn off',
-          style: 'destructive',
-          onPress: () => void vpn.setIdentityBackup(false),
-        },
-      ],
-    );
+    Alert.alert(t('identity_off_title'), t('identity_off_body'), [
+      { text: t('identity_cancel'), style: 'cancel' },
+      {
+        text: t('identity_off_action'),
+        style: 'destructive',
+        onPress: () => void vpn.setIdentityBackup(false),
+      },
+    ]);
   };
 
   const onRestore = (): void => {
@@ -116,7 +116,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
     try {
       next = paymentCode(decodeRecoveryKey(input).publicKey);
     } catch (e) {
-      setError(keyError(e));
+      setError(keyError(e, 'error_identity_failed'));
       return;
     }
     if (next === code) {
@@ -124,22 +124,21 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
       return;
     }
     Alert.alert(
-      'Restore this identity?',
-      `This device switches to identity ${short(next)} and the VPN disconnects.` +
-        (code
-          ? ` Premium paid to the current identity (${short(code)}) stays with it — save its recovery key first if it has any.`
-          : ''),
+      t('identity_restore_title'),
+      code
+        ? t('identity_restore_body_with_current', { next: short(next), current: short(code) })
+        : t('identity_restore_body', { next: short(next) }),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('identity_cancel'), style: 'cancel' },
         {
-          text: 'Restore',
+          text: t('identity_restore_action'),
           onPress: () =>
             void run(async () => {
               await vpn.restoreIdentity(input);
               setInput('');
               setRestoring(false);
               setShowKey(false);
-            }, 'Restored. Premium on this identity shows within a minute.'),
+            }, 'identity_restored_ok'),
         },
       ],
     );
@@ -147,50 +146,43 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
 
   const onSwitch = (other: string): void => {
     Alert.alert(
-      'Switch identity?',
-      `This device switches to the backed-up identity ${short(other)} and the VPN disconnects.` +
-        (code
-          ? ` Save the recovery key of the current one (${short(code)}) first if it has premium.`
-          : ''),
+      t('identity_switch_title'),
+      code
+        ? t('identity_switch_body_with_current', { other: short(other), current: short(code) })
+        : t('identity_switch_body', { other: short(other) }),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('identity_cancel'), style: 'cancel' },
         {
-          text: 'Switch',
-          onPress: () =>
-            void run(
-              () => vpn.switchToBackedUpIdentity(),
-              'Switched. Premium on this identity shows within a minute.',
-            ),
+          text: t('identity_switch_action'),
+          onPress: () => void run(() => vpn.switchToBackedUpIdentity(), 'identity_switched_ok'),
         },
       ],
     );
   };
 
   const onKeepCurrent = (other: string): void => {
-    Alert.alert(
-      'Replace the backup?',
-      `The backed-up identity ${short(other)} stops being backed up. Any premium on it is lost unless you have its recovery key.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Replace',
-          style: 'destructive',
-          onPress: () =>
-            void run(() => vpn.replaceBackupWithCurrent(), 'This identity is now the backup.'),
-        },
-      ],
-    );
+    Alert.alert(t('identity_replace_title'), t('identity_replace_body', { other: short(other) }), [
+      { text: t('identity_cancel'), style: 'cancel' },
+      {
+        text: t('identity_replace_action'),
+        style: 'destructive',
+        onPress: () =>
+          void run(
+            () => vpn.replaceBackupWithCurrent(),
+            'identity_replaced_ok',
+            'error_identity_replace_failed',
+          ),
+      },
+    ]);
   };
 
   return (
     <View style={styles.card}>
-      {vpn.identityRestored && (
-        <Text style={styles.ok}>Welcome back — this identity was restored from the backup.</Text>
-      )}
+      {vpn.identityRestored && <Text style={styles.ok}>{t('identity_welcome_back')}</Text>}
       <View style={styles.toggleRow}>
         <View style={styles.meta}>
-          <Text style={styles.title}>Back up identity</Text>
-          <Text style={styles.note}>{backupLine(b)}</Text>
+          <Text style={styles.title}>{t('identity_title')}</Text>
+          <Text style={styles.note}>{t(backupKey(b))}</Text>
         </View>
         <Toggle value={b.enabled} disabled={busy} onValueChange={onToggle} />
       </View>
@@ -198,9 +190,12 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
       {b.enabled && b.other && (
         <View style={styles.alert}>
           <Text style={styles.warn}>
-            The backup holds a different identity ({short(b.other.code)})
-            {code ? ` than this device (${short(code)})` : ''}. If that’s the one you paid for,
-            switch to it.
+            {code
+              ? t('identity_other_warn_with_current', {
+                  other: short(b.other.code),
+                  current: short(code),
+                })
+              : t('identity_other_warn', { other: short(b.other.code) })}
           </Text>
           <View style={styles.btnRow}>
             <Pressable
@@ -209,7 +204,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
               onPress={() => b.other && onSwitch(b.other.code)}
               accessibilityRole="button"
             >
-              <Text style={styles.btnText}>Switch to it</Text>
+              <Text style={styles.btnText}>{t('identity_switch_to_it')}</Text>
             </Pressable>
             <Pressable
               style={[styles.btn, busy && styles.btnDisabled]}
@@ -217,7 +212,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
               onPress={() => b.other && onKeepCurrent(b.other.code)}
               accessibilityRole="button"
             >
-              <Text style={styles.btnText}>Keep this one</Text>
+              <Text style={styles.btnText}>{t('identity_keep_this')}</Text>
             </Pressable>
           </View>
         </View>
@@ -227,26 +222,24 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
         style={styles.btn}
         onPress={() => setShowKey((v) => !v)}
         accessibilityRole="button"
-        accessibilityLabel={showKey ? 'Hide recovery key' : 'Show recovery key'}
+        accessibilityLabel={showKey ? t('identity_hide_key') : t('identity_show_key')}
       >
-        <Text style={styles.btnText}>{showKey ? 'Hide recovery key' : 'Show recovery key'}</Text>
+        <Text style={styles.btnText}>
+          {showKey ? t('identity_hide_key') : t('identity_show_key')}
+        </Text>
       </Pressable>
       {showKey && key && (
         <>
           <Text style={styles.key} selectable>
             {key}
           </Text>
-          <Text style={styles.warn}>
-            Anyone with this key gets this identity and its Premium. Keep it private — a password
-            manager is a good place. Restore it on any phone, tablet or computer; it works best on
-            one device at a time, or on devices connected to different countries.
-          </Text>
+          <Text style={styles.warn}>{t('identity_key_keep_private')}</Text>
           <Pressable
             style={styles.btn}
             onPress={() => void Share.share({ message: key })}
             accessibilityRole="button"
           >
-            <Text style={styles.btnText}>Save or share…</Text>
+            <Text style={styles.btnText}>{t('identity_save_share')}</Text>
           </Pressable>
         </>
       )}
@@ -261,7 +254,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
         accessibilityRole="button"
       >
         <Text style={styles.btnText}>
-          {restoring ? 'Cancel restore' : 'Restore from recovery key'}
+          {restoring ? t('identity_restore_close') : t('identity_restore_open')}
         </Text>
       </Pressable>
       {restoring && (
@@ -270,12 +263,12 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
             style={styles.input}
             value={input}
             onChangeText={setInput}
-            placeholder="CVPN-…"
+            placeholder={t('identity_key_placeholder')}
             placeholderTextColor={color.inkFaint}
             autoCapitalize="none"
             autoCorrect={false}
             multiline
-            accessibilityLabel="Recovery key"
+            accessibilityLabel={t('identity_key_label')}
           />
           <Pressable
             style={[styles.btn, (busy || input.trim() === '') && styles.btnDisabled]}
@@ -283,13 +276,15 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
             onPress={onRestore}
             accessibilityRole="button"
           >
-            <Text style={styles.btnText}>{busy ? 'Restoring…' : 'Restore'}</Text>
+            <Text style={styles.btnText}>
+              {busy ? t('identity_restoring') : t('identity_restore_action')}
+            </Text>
           </Pressable>
         </View>
       )}
 
       {error && <ErrorMessage error={error} style={styles.error} />}
-      {done && <Text style={styles.ok}>{done}</Text>}
+      {done && <Text style={styles.ok}>{t(done)}</Text>}
     </View>
   );
 }

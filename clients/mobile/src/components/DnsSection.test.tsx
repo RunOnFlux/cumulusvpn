@@ -8,6 +8,8 @@ import { Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DnsSection } from './DnsSection';
 import { loadDnsChoice } from '../state/storage';
+import { withI18n } from '../test/withI18n';
+import { englishLeftovers, useMarkerCatalog, visibleStrings } from '../test/markerCatalog';
 
 /** Collect the text content rendered anywhere in the tree. */
 function textOf(tree: ReactTestRenderer): string {
@@ -28,10 +30,11 @@ function radios(tree: ReactTestRenderer) {
 async function render(
   locked: boolean,
   onChange: () => void = () => undefined,
+  locale: 'en' | 'de' = 'en',
 ): Promise<ReactTestRenderer> {
   let tree!: ReactTestRenderer;
   await act(async () => {
-    tree = create(<DnsSection locked={locked} onChange={onChange} />);
+    tree = create(withI18n(<DnsSection locked={locked} onChange={onChange} />, locale));
   });
   return tree;
 }
@@ -101,5 +104,28 @@ describe('<DnsSection />', () => {
     const tree = await render(true);
     expect(textOf(tree)).toContain('Changing it reconnects the VPN.');
     act(() => tree.unmount());
+  });
+
+  it('marks the default option in its row', async () => {
+    const tree = await render(false);
+    expect(textOf(tree)).toContain(' · Default');
+    act(() => tree.unmount());
+  });
+
+  describe('catalog only', () => {
+    useMarkerCatalog('de');
+
+    it('translates the blurbs, the default tag, the labels and the notes; provider names stay', async () => {
+      const tree = await render(true, undefined, 'de');
+      const shown = visibleStrings(tree);
+      const providers = ['Cloudflare', 'Google Public DNS', 'Quad9', 'DNS4EU', 'AdGuard DNS'];
+      const left = englishLeftovers(shown).filter(
+        (s) => !providers.some((p) => s.startsWith(p)) && s !== 'Cloudflare for Families',
+      );
+      expect(left).toEqual([]);
+      expect(radios(tree)[0]!.props.accessibilityLabel).toBe('⟦dns_option_label_default⟧');
+      expect(radios(tree)[1]!.props.accessibilityLabel).toBe('⟦dns_option_label⟧');
+      act(() => tree.unmount());
+    });
   });
 });

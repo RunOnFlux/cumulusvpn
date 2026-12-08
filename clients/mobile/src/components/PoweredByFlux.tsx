@@ -8,17 +8,19 @@
  */
 import { Image, Linking, Pressable, StyleSheet } from 'react-native';
 import LOGO from '../assets/powered_by_flux.png';
+import { useI18n } from '../i18n/I18nProvider';
 
 const FLUX_URL = 'https://runonflux.com';
 // Intrinsic aspect ratio of the lockup PNG (130 × 18).
 const ASPECT = 130 / 18;
 
 export function PoweredByFlux({ compact = false }: { compact?: boolean }): React.JSX.Element {
+  const { t } = useI18n();
   const height = compact ? 15 : 18;
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel="Powered by Flux — opens runonflux.com"
+      accessibilityLabel={t('flux_powered_by_label')}
       hitSlop={8}
       onPress={() => void Linking.openURL(FLUX_URL).catch(() => undefined)}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}

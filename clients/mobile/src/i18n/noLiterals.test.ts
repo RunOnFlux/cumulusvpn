@@ -8,13 +8,15 @@
  *      `{...}` JSX children (`{ok ? 'Yes' : 'No'}`).
  *  (b) string literals with letters in the props title, placeholder,
  *      accessibilityLabel, accessibilityHint, label, text, k and v.
- *  (c) literal first arguments of Alert.alert, setError, new Error and
- *      new UserFacingError (the last must name a catalog key) in the state
- *      files and lib/iap.ts.
+ *  (c) literal first arguments of setError, new Error and new UserFacingError
+ *      (the last must name a catalog key) in the state files and lib/iap.ts;
+ *      and, in every file, literal text in Alert.alert: the title, the message
+ *      (2nd argument, including concatenated and template parts) and the
+ *      `text:` of each button.
  *
- * `PENDING_FILES` lists the files a later task still has to extract. They are
- * skipped, but each must still contain at least one violation, so an entry
- * that has become clean fails the test until it is removed.
+ * `PENDING_FILES` once listed the files a later task still had to extract.
+ * Every task has landed, so it is empty and a test keeps it that way: no file
+ * is exempt from the scan.
  */
 import ts from 'typescript';
 import { en } from './index';
@@ -51,6 +53,7 @@ const ALLOWED_TEXT = new Set([
   'IP',
   'DNS',
   'VPN',
+  'cumulusvpn.com',
 ]);
 
 /** Raw developer messages that only ever reach the user as the small English detail line. */
@@ -68,13 +71,7 @@ const TEXT_PROPS = new Set([
 ]);
 
 /** Files later tasks still have to extract (repo-relative, forward slashes). */
-export const PENDING_FILES: readonly string[] = [
-  'src/screens/SettingsScreen.tsx',
-  'src/components/DnsSection.tsx',
-  'src/components/IdentitySection.tsx',
-  'src/components/PoweredByFlux.tsx',
-  'src/components/SplitTunnelingSection.tsx',
-];
+export const PENDING_FILES: readonly string[] = [];
 
 const hasLetters = (s: string): boolean => /[A-Za-z]/.test(s);
 
@@ -191,7 +188,33 @@ export function findLiterals(source: string, fileName: string, withStateRules: b
         }
       }
     }
-    // (c) first arguments of the error / alert entry points.
+    // (c) Alert.alert: title, message and button labels, in every file.
+    if (ts.isCallExpression(node) && node.expression.getText(sf) === 'Alert.alert') {
+      const [title, message, buttons] = node.arguments;
+      const pieces: string[] = [];
+      if (title) {
+        collectLiterals(title, pieces);
+      }
+      if (message) {
+        collectLiterals(message, pieces);
+      }
+      if (buttons && ts.isArrayLiteralExpression(buttons)) {
+        for (const button of buttons.elements) {
+          if (!ts.isObjectLiteralExpression(button)) {
+            continue;
+          }
+          for (const prop of button.properties) {
+            if (ts.isPropertyAssignment(prop) && prop.name.getText(sf) === 'text') {
+              collectLiterals(prop.initializer, pieces);
+            }
+          }
+        }
+      }
+      if (pieces.some((p) => hasLetters(p))) {
+        add(node, 'c', pieces.filter((p) => hasLetters(p)).join(' | '));
+      }
+    }
+    // (c) first arguments of the error entry points (state files only).
     if (withStateRules) {
       let callee: string | null = null;
       if (ts.isCallExpression(node)) {
@@ -208,7 +231,7 @@ export function findLiterals(source: string, fileName: string, withStateRules: b
           }
         } else if (
           pieces &&
-          ['Alert.alert', 'setError', 'new Error'].includes(callee) &&
+          ['setError', 'new Error'].includes(callee) &&
           pieces.some((p) => hasLetters(p)) &&
           !pieces.some((p) => RAW_ERROR_ALLOWED.has(p.trim()))
         ) {
@@ -281,13 +304,9 @@ describe('no English literals in the UI', () => {
     }
   });
 
-  it.each(PENDING_FILES)(
-    '%s is still pending (remove it from PENDING_FILES when clean)',
-    (file) => {
-      expect(files).toContain(file);
-      expect(scan(file).length).toBeGreaterThan(0);
-    },
-  );
+  it('has no pending files: every screen and component is extracted', () => {
+    expect(PENDING_FILES).toEqual([]);
+  });
 
   describe('the scanner itself', () => {
     const tsx = (body: string): Finding[] => findLiterals(body, 'x.tsx', false);
@@ -307,6 +326,28 @@ describe('no English literals in the UI', () => {
       expect(state("Alert.alert('Title', 'Body');")).toHaveLength(1);
       expect(state("throw new Error('Nope');")).toHaveLength(1);
       expect(state("throw new UserFacingError('Not a key');")).toHaveLength(1);
+    });
+    it('flags a literal Alert.alert message even when the title is translated', () => {
+      expect(tsx("Alert.alert(t('identity_cancel'), 'English body');")).toHaveLength(1);
+      // Concatenated and template message parts, as IdentitySection builds them.
+      expect(
+        tsx("Alert.alert(t('a'), `This device switches to ${short(x)}.` + (c ? ' More.' : ''));"),
+      ).toHaveLength(1);
+    });
+    it('flags a literal Alert.alert button label', () => {
+      expect(
+        tsx("Alert.alert(t('a'), t('b'), [{ text: 'Cancel', style: 'cancel' }]);"),
+      ).toHaveLength(1);
+      expect(
+        tsx("Alert.alert(t('a'), t('b'), [{ text: t('c') }, { text: 'Turn off', onPress: f }]);"),
+      ).toHaveLength(1);
+    });
+    it('accepts a fully translated Alert.alert', () => {
+      expect(
+        tsx(
+          "Alert.alert(t('a'), t('b', { x: short(x) }), [{ text: t('c'), style: 'cancel' }, { text: t('d'), onPress: () => void go('x') }]);",
+        ),
+      ).toEqual([]);
     });
     it('accepts catalog calls, allowlisted text, symbols and catalog keys', () => {
       expect(
