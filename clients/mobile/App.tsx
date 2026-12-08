@@ -28,8 +28,8 @@ import { color } from './src/theme/tokens';
 type Route = 'connect' | 'countries' | 'upgrade' | 'entry' | 'exit' | 'settings' | 'privacy';
 
 function App(): React.JSX.Element {
-  const { t } = useI18n();
-  const vpn = useVpn();
+  const { t, locale } = useI18n();
+  const vpn = useVpn(locale);
   const flags = useFlags();
   // Any purchase surface on = the upgrade route exists. The IAP hook only
   // mounts store machinery when its flag is on (and quietly no-ops otherwise).

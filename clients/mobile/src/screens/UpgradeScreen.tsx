@@ -38,6 +38,7 @@ import type { IapState } from '../state/useIap';
 import type { IapPlan } from '../lib/iap';
 import { Qr } from '../components/Qr';
 import { TierPill } from '../components/TierPill';
+import { ErrorMessage } from '../components/ErrorMessage';
 import { color, font, radius, space } from '../theme/tokens';
 
 interface Props {
@@ -319,7 +320,7 @@ function SubscribeSection({
       {!iap.ready ? (
         <View style={[styles.card, styles.iapLoading]}>
           {iap.error ? (
-            <Text style={styles.copy}>{iap.error}</Text>
+            <ErrorMessage error={iap.error} style={styles.copy} />
           ) : (
             <>
               <ActivityIndicator color={color.cyan} />
@@ -374,7 +375,7 @@ function SubscribeSection({
           >
             <Text style={styles.payBtnLabel}>{busy ? 'Opening store…' : 'Subscribe'}</Text>
           </Pressable>
-          {iap.error ? <Text style={styles.walletError}>{iap.error}</Text> : null}
+          {iap.error ? <ErrorMessage error={iap.error} style={styles.walletError} /> : null}
 
           <Text style={styles.note}>
             Auto-renews until cancelled; cancel any time in your store account. Payment is handled
@@ -473,7 +474,7 @@ function TransferOffer({ iap }: { readonly iap: IapState }): React.JSX.Element {
       <Pressable onPress={iap.dismissTransfer} accessibilityRole="button" hitSlop={8}>
         <Text style={styles.link}>Not now</Text>
       </Pressable>
-      {iap.error ? <Text style={styles.walletError}>{iap.error}</Text> : null}
+      {iap.error ? <ErrorMessage error={iap.error} style={styles.walletError} /> : null}
     </View>
   );
 }

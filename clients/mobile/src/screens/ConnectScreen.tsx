@@ -20,6 +20,7 @@ import type { Country } from '../lib/gateways';
 import type { VpnActions, VpnModel } from '../state/useVpn';
 import { Orb } from '../components/Orb';
 import { TierPill } from '../components/TierPill';
+import { ErrorMessage } from '../components/ErrorMessage';
 import { Toggle } from '../components/Toggle';
 import { color, font, radius, space } from '../theme/tokens';
 
@@ -274,7 +275,7 @@ export function ConnectScreen({
       {vpn.blocked ? (
         <BlockedNotice onDisconnect={() => void vpn.disconnect()} />
       ) : vpn.error ? (
-        <Text style={styles.error}>{vpn.error}</Text>
+        <ErrorMessage error={vpn.error} style={styles.error} />
       ) : null}
     </ScrollView>
   );

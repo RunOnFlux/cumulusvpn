@@ -25,6 +25,9 @@ import type { SplitMode, SplitPolicy, SplitRule, Tier } from '@cumulusvpn/core';
 import { CumulusTunnel, type InstalledApp } from '../native/CumulusTunnel';
 import { loadSplitPolicy, saveSplitPolicy } from '../state/storage';
 import { Toggle } from './Toggle';
+import { ErrorMessage } from './ErrorMessage';
+import { toUiError } from '../i18n/errors';
+import type { UiError } from '../i18n/errors';
 import { color, font, radius, space } from '../theme/tokens';
 
 const MODES: readonly (readonly [SplitMode, string])[] = [
@@ -59,7 +62,7 @@ export function SplitTunnelingSection({
 }: Props): React.JSX.Element | null {
   const [policy, setPolicy] = useState<SplitPolicy>(EMPTY_POLICY);
   const [draft, setDraft] = useState('');
-  const [inputError, setInputError] = useState<string | null>(null);
+  const [inputError, setInputError] = useState<UiError | null>(null);
   const premium = tier === 'premium';
 
   // Mirror of the persisted policy, read by [update]. The app picker resolves
@@ -114,7 +117,7 @@ export function SplitTunnelingSection({
       setDraft('');
       setInputError(null);
     } catch (err) {
-      setInputError(err instanceof Error ? err.message : 'Not a valid IP or CIDR range.');
+      setInputError(toUiError(err, 'error_split_invalid'));
     }
   };
 
@@ -293,7 +296,7 @@ export function SplitTunnelingSection({
               <Text style={styles.addBtnText}>Add</Text>
             </Pressable>
           </View>
-          {inputError !== null && <Text style={styles.error}>{inputError}</Text>}
+          {inputError !== null && <ErrorMessage error={inputError} style={styles.error} />}
           {cidrRules.length === 0 ? (
             <Text style={styles.note}>No IP rules yet — add a range above.</Text>
           ) : (

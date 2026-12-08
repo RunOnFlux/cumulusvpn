@@ -87,7 +87,7 @@ jest.mock('@cumulusvpn/core', () => {
   };
 });
 
-import { useVpn, BLOCKED_MESSAGE, DEAD_TIMING } from './useVpn';
+import { useVpn, DEAD_TIMING } from './useVpn';
 import { saveKeypair, saveKillSwitch, saveSelectedCountry } from './storage';
 
 type Vpn = ReturnType<typeof useVpn>;
@@ -107,7 +107,9 @@ async function until(cond: () => boolean, label: string, timeoutMs = 8000): Prom
   const deadline = Date.now() + timeoutMs;
   while (!cond()) {
     if (Date.now() > deadline) {
-      throw new Error(`timed out waiting for: ${label} (state=${vpn.state}, error=${vpn.error})`);
+      throw new Error(
+        `timed out waiting for: ${label} (state=${vpn.state}, error=${JSON.stringify(vpn.error)})`,
+      );
     }
     await settle(50);
   }
@@ -202,7 +204,7 @@ describe('kill switch on', () => {
 
     expect(mockNative.holdTunnel).toHaveBeenCalled();
     expect(mockNative.stopTunnel).not.toHaveBeenCalled();
-    expect(vpn.error).toBe(BLOCKED_MESSAGE);
+    expect(vpn.error).toEqual({ key: 'error_killswitch_blocked' });
   });
 
   it('switches country in place while connected', async () => {

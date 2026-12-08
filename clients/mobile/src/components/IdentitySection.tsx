@@ -18,6 +18,9 @@ import {
 } from '@cumulusvpn/core';
 import type { IdentityBackupModel, VpnActions, VpnModel } from '../state/useVpn';
 import { Toggle } from './Toggle';
+import { ErrorMessage } from './ErrorMessage';
+import { toUiError } from '../i18n/errors';
+import type { UiError } from '../i18n/errors';
 import { color, font, radius, space } from '../theme/tokens';
 
 interface Props {
@@ -51,17 +54,17 @@ function backupLine(b: IdentityBackupModel): string {
   }
 }
 
-function keyError(e: unknown): string {
+function keyError(e: unknown): UiError {
   if (e instanceof InvalidRecoveryKeyError) {
     if (e.reason === 'checksum') {
-      return 'That key has a typo. Check it character by character.';
+      return { key: 'error_key_checksum' };
     }
     if (e.reason === 'version') {
-      return 'That key is from a newer CumulusVPN. Update the app, then try again.';
+      return { key: 'error_key_version' };
     }
-    return 'That doesn’t look like a CumulusVPN recovery key.';
+    return { key: 'error_key_invalid' };
   }
-  return e instanceof Error ? e.message : String(e);
+  return toUiError(e, 'error_identity_failed');
 }
 
 export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.Element {
@@ -69,7 +72,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
   const [restoring, setRestoring] = useState(false);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<UiError | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const b = vpn.identityBackup;
   const code = vpn.payment?.code ?? null;
@@ -117,7 +120,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
       return;
     }
     if (next === code) {
-      setError('That is already this device’s identity.');
+      setError({ key: 'error_identity_same' });
       return;
     }
     Alert.alert(
@@ -285,7 +288,7 @@ export function IdentitySection({ vpn, revealKey = false }: Props): React.JSX.El
         </View>
       )}
 
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && <ErrorMessage error={error} style={styles.error} />}
       {done && <Text style={styles.ok}>{done}</Text>}
     </View>
   );

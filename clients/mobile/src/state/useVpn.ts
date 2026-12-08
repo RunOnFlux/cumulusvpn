@@ -36,6 +36,7 @@ import type {
   FetchImpl,
   GatewayInfo,
   Keypair,
+  Locale,
   MultihopConfig,
   RouteStyle,
   Tier,
@@ -71,6 +72,8 @@ import {
   type RouteEndpoint,
 } from '../lib/gateways';
 import { solvePowFast } from '../lib/pow';
+import { UserFacingError, toUiError } from '../i18n/errors';
+import type { UiError } from '../i18n/errors';
 import { bundledDirectory } from '../lib/directory';
 import { SCREENSHOT_MODE, demoSession } from '../lib/screenshot';
 import {
@@ -138,8 +141,7 @@ async function splitForSession(
 }
 
 /** What a held session tells the user (see `blocked`). */
-export const BLOCKED_MESSAGE =
-  'Kill switch is on: all internet traffic is blocked until the VPN reconnects. Disconnect to turn it off.';
+const BLOCKED_ERROR: UiError = { key: 'error_killswitch_blocked' };
 
 /** True for any route style that stacks two hops (multi-hop is off by default). */
 export function isMultihop(style: RouteStyle): boolean {
@@ -240,7 +242,7 @@ export interface VpnModel {
   readonly booting: boolean;
   /** True while a fleet discovery is in flight (initial or pull-to-refresh). */
   readonly discovering: boolean;
-  readonly error: string | null;
+  readonly error: UiError | null;
   /** Payment identity for the (web) upgrade screen. */
   readonly payment: PaymentIdentity | null;
   /**
@@ -490,7 +492,11 @@ export function confirmDead(
   };
 }
 
-export function useVpn(): VpnModel & VpnActions {
+export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
+  // Read by the connect paths for localized VPN labels; a ref so a language
+  // change does not rebuild `connect`.
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
   const [keypair, setKeypair] = useState<Keypair | null>(null);
   const [identityBackup, setIdentityBackupModel] = useState<IdentityBackupModel>({
     enabled: true,
@@ -513,7 +519,7 @@ export function useVpn(): VpnModel & VpnActions {
   // the UI show a lightweight "finding servers" hint instead of pinning the
   // full-screen boot splash for the whole discovery + latency pass.
   const [discovering, setDiscovering] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<UiError | null>(null);
   const [enrollment, setEnrollment] = useState<EnrollResponse | null>(null);
   // Live price from the last discovery's signed /v1/info (fleetPriceFlux) —
   // state, not the gatewaysRef, so Upgrade re-renders when it arrives.
@@ -818,7 +824,7 @@ export function useVpn(): VpnModel & VpnActions {
         await refresh();
       } catch (e) {
         if (alive) {
-          setError(e instanceof Error ? e.message : String(e));
+          setError(toUiError(e, 'error_connect_failed'));
         }
       } finally {
         if (alive) {
@@ -892,7 +898,7 @@ export function useVpn(): VpnModel & VpnActions {
           wantConnectedRef.current = true;
           setBlocked(true);
           setState((prev) => (prev === 'disconnected' ? 'error' : prev));
-          setError(BLOCKED_MESSAGE);
+          setError(BLOCKED_ERROR);
           return;
         }
         if (alive && s.state === 'connected') {
@@ -1077,11 +1083,11 @@ export function useVpn(): VpnModel & VpnActions {
       if (killSwitchRef.current && sessionUpRef.current) {
         heldRef.current = true;
         setBlocked(true);
-        setError(BLOCKED_MESSAGE);
+        setError(BLOCKED_ERROR);
         void CumulusTunnel.holdTunnel().catch(() => undefined);
         return;
       }
-      setError('Connection timed out. Try another location.');
+      setError({ key: 'error_connect_timeout' });
       void CumulusTunnel.stopTunnel().catch(() => undefined);
     }, budget);
     return () => clearTimeout(id);
@@ -1208,7 +1214,7 @@ export function useVpn(): VpnModel & VpnActions {
       connectingRef.current = false;
       setState('error');
       setBlocked(true);
-      setError(BLOCKED_MESSAGE);
+      setError(BLOCKED_ERROR);
     };
     // Held on iOS: the app's own requests are blocked with everything else, so
     // gateway control calls go through the tunnel extension (lib/gatewayFetch).
@@ -1235,12 +1241,12 @@ export function useVpn(): VpnModel & VpnActions {
           granted = await CumulusTunnel.requestPermission();
         } catch (e) {
           setState('error');
-          setError(e instanceof Error ? e.message : 'VPN permission is required to connect.');
+          setError(toUiError(e, 'error_vpn_permission'));
           return;
         }
         if (!granted) {
           setState('error');
-          setError('VPN permission is required to connect.');
+          setError({ key: 'error_vpn_permission' });
           return;
         }
       }
@@ -1263,10 +1269,10 @@ export function useVpn(): VpnModel & VpnActions {
         // older build can still violate the style's rule — fail with the rule,
         // not a confusing "no route" from selectHops.
         if (entry && exit && hopsConflict(routeStyle, entry.code, exit.code)) {
-          throw new Error(
+          throw new UserFacingError(
             routeStyle === 'multihop-same-country'
-              ? 'Balanced keeps both hops in one country, but entry and exit are set to different countries. Match them, or set one to Auto.'
-              : 'Cross-jurisdiction needs two different countries, but entry and exit are the same. Change one, or set it to Auto.',
+              ? 'error_route_balanced_mismatch'
+              : 'error_route_cross_same',
           );
         }
         // Auto entry: prefer the NEAREST measured country (countries are
@@ -1296,6 +1302,7 @@ export function useVpn(): VpnModel & VpnActions {
           killSwitch,
           requireDistinctSubnet: nodeDiversity,
           notifDetails,
+          locale: localeRef.current,
           fetchImpl,
         });
         sessionUpRef.current = true;
@@ -1337,7 +1344,7 @@ export function useVpn(): VpnModel & VpnActions {
         null;
       if (!target) {
         setState('error');
-        setError('No gateways reachable');
+        setError({ key: 'error_no_gateways' });
         return;
       }
       // Failover-aware: skip any node that just dropped/failed us.
@@ -1425,6 +1432,7 @@ export function useVpn(): VpnModel & VpnActions {
           // keeps the generic "tunnel active" text — the user's preference);
           // iOS uses the country name as the VPN profile label in system
           // Settings, unaffected by the Android-only setting.
+          // Task 7: countryName(code, locale)
           const tunnelName =
             Platform.OS === 'android'
               ? notifDetails
@@ -1488,9 +1496,10 @@ export function useVpn(): VpnModel & VpnActions {
       }
       connectingRef.current = false;
       setState('error');
-      setError(
-        `Tried ${chain.map((t) => t.type).join(' → ')} — none connected. Try another location.`,
-      );
+      setError({
+        key: 'error_chain_none_connected',
+        params: { chain: chain.map((t) => t.type).join(' → ') },
+      });
       return;
     } catch (e) {
       if (cancelled()) {
@@ -1513,7 +1522,7 @@ export function useVpn(): VpnModel & VpnActions {
       }
       connectingRef.current = false;
       setState('error');
-      setError(e instanceof Error ? e.message : String(e));
+      setError(toUiError(e, 'error_connect_failed'));
     } finally {
       // Belt and braces: never leave native status events suppressed, or the UI
       // would stop tracking the tunnel entirely. Only the CURRENT sweep may
@@ -1578,7 +1587,7 @@ export function useVpn(): VpnModel & VpnActions {
     try {
       await CumulusTunnel.stopTunnel();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(toUiError(e, 'error_disconnect_failed'));
     }
   }, []);
 
@@ -1838,7 +1847,7 @@ export function useVpn(): VpnModel & VpnActions {
   const switchToBackedUpIdentity = useCallback(async (): Promise<void> => {
     const kp = await readBackedUp(IDENTITY_BACKUPS, identityBackup.other?.code);
     if (!kp) {
-      throw new Error('The backed-up identity could not be read. Try again.');
+      throw new UserFacingError('error_identity_unreadable');
     }
     await replaceIdentity(kp);
     setIdentityBackupModel({ enabled: true, ...(await syncBackup(kp, IDENTITY_BACKUPS)) });
@@ -2056,6 +2065,8 @@ async function connectMultihop(args: {
   killSwitch: boolean;
   requireDistinctSubnet: boolean;
   notifDetails: boolean;
+  /** App language, for the localized VPN labels (Task 7: countryName(code, locale)). */
+  locale: Locale;
   /** Control-API fetch while the kill switch holds the session (iOS); else default. */
   fetchImpl: FetchImpl | undefined;
 }): Promise<{ entry: GatewayInfo; exit: GatewayInfo; splitApplied: boolean }> {
@@ -2096,23 +2107,19 @@ async function connectMultihop(args: {
     // than a fault. Say which knob to loosen instead of surfacing a raw
     // selectHops error.
     if (entryIps || exitIps) {
-      throw new Error(
-        requireDistinctSubnet
-          ? 'No route between those cities. Pick a different city, choose the whole country instead, or turn off Node diversity in Settings.'
-          : 'No route between those cities — they may share the only available node. Pick a different city, or choose the whole country instead.',
+      throw new UserFacingError(
+        requireDistinctSubnet ? 'error_route_no_city_route_diverse' : 'error_route_no_city_route',
       );
     }
     if (requireDistinctSubnet) {
       // Name where the setting actually lives — it is no longer on this screen,
       // so "turn off Node diversity" alone would send the user hunting.
-      throw new Error(
-        'No distinct-network route available. Turn off Node diversity in Settings, or pick different entry/exit countries.',
-      );
+      throw new UserFacingError('error_route_no_distinct_network');
     }
     throw e;
   }
   if (!hops.exit) {
-    throw new Error('Multi-hop needs a distinct exit gateway');
+    throw new UserFacingError('error_multihop_no_exit');
   }
 
   // Stealth obfuscates the ENTRY hop with AmneziaWG (the exit stays vanilla, so
@@ -2169,6 +2176,7 @@ async function connectMultihop(args: {
   // Android surfaces this in the ongoing notification (blank = generic text,
   // per the user's preference); iOS keeps the short code form as the VPN
   // profile label in system Settings.
+  // Task 7: countryName(code, locale)
   const label =
     Platform.OS === 'android'
       ? notifDetails
