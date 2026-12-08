@@ -80,3 +80,11 @@ deploy/specs/update/
 
 # Yarn berry install state is per-machine (regenerated on every install).
 **/.yarn/install-state.gz
+
+# --- Private, local-only: SEO tooling + results, planning and supporting docs ---
+.claude/skills/seo-growth-system/
+data/seo/
+docs/seo/
+docs/superpowers/
+__pycache__/
+.pytest_cache/
