@@ -348,6 +348,8 @@ function DeviceCodeRow({ code }: { readonly code: string }): React.JSX.Element {
           styles.infoMono,
           styles.codeValue,
         ]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
       >
         {code}
       </Text>
@@ -378,8 +380,11 @@ function InfoRow({
   const { isRtl } = useI18n();
   return (
     <View style={styles.row}>
-      <Text style={styles.rowTitle}>{label}</Text>
-      <Text style={[styles.infoValue, { textAlign: endAlign(isRtl) }, mono && styles.infoMono]}>
+      <Text style={[styles.rowTitle, styles.infoLabel]}>{label}</Text>
+      <Text
+        style={[styles.infoValue, { textAlign: endAlign(isRtl) }, mono && styles.infoMono]}
+        numberOfLines={mono ? 1 : undefined}
+      >
         {value}
       </Text>
     </View>
@@ -440,6 +445,7 @@ const styles = StyleSheet.create({
   rowMeta: { flex: 1 },
   rowTitle: { color: color.ink, fontSize: 15, fontWeight: '600' },
   rowSub: { color: color.inkDim, fontSize: 12, marginTop: 2 },
+  infoLabel: { flexShrink: 1 },
   infoValue: { color: color.inkMuted, fontSize: 13, flexShrink: 1 },
   infoMono: { fontFamily: font.mono, fontSize: 11.5, writingDirection: 'ltr' },
   codeValue: { flex: 1 },

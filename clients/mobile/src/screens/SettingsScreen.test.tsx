@@ -119,6 +119,23 @@ describe('<SettingsScreen />', () => {
     expect(flat.flexShrink).toBe(1);
   });
 
+  it('keeps the device code and trust key on one line beside long labels', async () => {
+    const r = await render(
+      makeVpn({ payment: { code: 'ABCD1234' } } as unknown as Partial<VpnModel>),
+    );
+    const nodes = r.root.findAllByType(Text);
+    const code = nodes.find((n) => n.props.children === 'ABCD1234');
+    expect(code?.props.numberOfLines).toBe(1);
+    expect(code?.props.adjustsFontSizeToFit).toBe(true);
+    const key = nodes.find(
+      (n) => typeof n.props.children === 'string' && n.props.children.endsWith('…'),
+    );
+    expect(key?.props.numberOfLines).toBe(1);
+    const label = nodes.find((n) => n.props.children === 'Directory trust key');
+    const flat = Object.assign({}, ...[label?.props.style].flat(Infinity).filter(Boolean));
+    expect(flat.flexShrink).toBe(1);
+  });
+
   it('locks the diversity row while a session exists and says why', async () => {
     const lines = texts(await render(makeVpn({ state: 'connected' })));
     expect(lines).toContain(
