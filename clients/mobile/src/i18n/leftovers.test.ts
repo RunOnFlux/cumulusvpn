@@ -21,7 +21,7 @@ type Catalog = Readonly<Record<string, Message>>;
  * The locales that should still be stubs. Every translation task removes its
  * batch here and from `STUB_LOCALES`; the last one leaves this `[]`.
  */
-export const EXPECTED_STUBS: readonly Locale[] = ['ar', 'fa', 'th', 'vi', 'zh', 'ja', 'ko'];
+export const EXPECTED_STUBS: readonly Locale[] = ['ar', 'fa', 'th', 'vi', 'zh', 'ko'];
 
 /** Long sentences that every translation must change. */
 export const SENTINEL_KEYS = [
@@ -345,6 +345,10 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
       "'Entry': the web id catalog keeps entry/exit as loanwords (multihop_entry_label)",
     connect_route_exit:
       "'Exit': the web id catalog keeps entry/exit as loanwords (multihop_exit_label)",
+  },
+  ja: {
+    connect_stat_ping:
+      "'Ping': Japanese speed tests label the latency readout Ping in Latin letters",
   },
 };
 
