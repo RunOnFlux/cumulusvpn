@@ -22,14 +22,14 @@ export const pt: Catalog = {
   error_split_invalid: 'Endereço IP ou faixa CIDR inválido.',
   error_killswitch_blocked:
     'O kill switch está ativado: todo o tráfego de internet fica bloqueado até a VPN se reconectar. Desconecte para desativá-lo.',
-  error_connect_timeout: 'A conexão expirou. Tente outro local.',
+  error_connect_timeout: 'Tempo de conexão esgotado. Tente outro local.',
   error_vpn_permission: 'É preciso permitir a VPN para conectar.',
   error_no_gateways: 'Nenhum gateway acessível',
   error_chain_none_connected: 'Tentamos {chain}, mas nenhum conectou. Tente outro local.',
   error_route_balanced_mismatch:
     'O modo equilibrado mantém os dois saltos no mesmo país, mas a entrada e a saída estão em países diferentes. Deixe-os iguais ou coloque um em Auto.',
   error_route_cross_same:
-    'O modo entre jurisdições precisa de dois países diferentes, mas a entrada e a saída são o mesmo. Troque um deles ou coloque-o em Auto.',
+    'O modo entre jurisdições precisa de dois países diferentes, mas a entrada e a saída estão no mesmo país. Troque um deles ou coloque-o em Auto.',
   error_route_no_city_route_diverse:
     'Não há rota entre essas cidades. Escolha outra cidade, selecione o país inteiro ou desative Diversidade de nós nas Configurações.',
   error_route_no_city_route:
@@ -334,7 +334,7 @@ export const pt: Catalog = {
   split_ios_no_apps:
     'Regras por app não estão disponíveis no iPhone e no iPad — a Apple restringe o roteamento de VPN por app a dispositivos gerenciados por uma organização. As regras de IP abaixo funcionam normalmente.',
   split_app_remove_label: 'Remover a regra do app {label}',
-  split_exclude_app: 'Excluir um app…',
+  split_exclude_app: 'Deixar um app fora da VPN…',
   split_add_app: 'Adicionar um app…',
   split_cidr_placeholder: 'ex.: 192.168.0.0/16 ou 203.0.113.7',
   split_cidr_aria: 'Endereço IP ou faixa CIDR',
@@ -354,9 +354,9 @@ export const pt: Catalog = {
   identity_backup_off:
     'Desativado. Apagar o app apaga esta identidade, a menos que você tenha salvado a chave de recuperação.',
   identity_backup_cloud:
-    'Backup no Google, com criptografia de ponta a ponta pelo seu bloqueio de tela. Reinstalar o app ou configurar um celular novo traz ela de volta.',
+    'Backup no Google, com criptografia de ponta a ponta pelo seu bloqueio de tela. Reinstalar o app ou configurar um celular novo a traz de volta.',
   identity_backup_keychain:
-    'Guardada nas Chaves deste iPhone, então apagar e reinstalar o app traz ela de volta.',
+    'Guardada nas Chaves deste iPhone, então apagar e reinstalar o app a traz de volta.',
   identity_backup_device_android:
     'Fica neste celular entre reinstalações enquanto o backup do Google estiver ativado. Defina um bloqueio de tela para também fazer backup no Google, com criptografia de ponta a ponta.',
   identity_backup_unavailable:
@@ -365,9 +365,9 @@ export const pt: Catalog = {
   identity_backup_unconfirmed:
     'Não foi possível confirmar o backup agora. Tentaremos de novo na próxima vez que o app abrir.',
   identity_other_warn:
-    'O backup contém outra identidade ({other}). Se foi nela que você pagou, troque para ela.',
+    'O backup contém outra identidade ({other}). Se foi por ela que você pagou, troque para ela.',
   identity_other_warn_with_current:
-    'O backup contém uma identidade ({other}) diferente da deste dispositivo ({current}). Se foi nela que você pagou, troque para ela.',
+    'O backup contém uma identidade ({other}) diferente da deste dispositivo ({current}). Se foi por ela que você pagou, troque para ela.',
   identity_switch_to_it: 'Trocar para ela',
   identity_keep_this: 'Manter esta',
   identity_show_key: 'Mostrar chave de recuperação',

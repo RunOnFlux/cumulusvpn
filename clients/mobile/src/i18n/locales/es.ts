@@ -29,7 +29,7 @@ export const es: Catalog = {
   error_route_balanced_mismatch:
     'El modo equilibrado mantiene ambos saltos en un mismo país, pero la entrada y la salida están en países distintos. Haz que coincidan o pon uno en Auto.',
   error_route_cross_same:
-    'El modo entre jurisdicciones necesita dos países distintos, pero la entrada y la salida son el mismo. Cambia uno o ponlo en Auto.',
+    'El modo entre jurisdicciones necesita dos países distintos, pero la entrada y la salida están en el mismo país. Cambia uno o ponlo en Auto.',
   error_route_no_city_route_diverse:
     'No hay ruta entre esas ciudades. Elige otra ciudad, selecciona el país entero o desactiva Diversidad de nodos en Ajustes.',
   error_route_no_city_route:
@@ -129,7 +129,7 @@ export const es: Catalog = {
   picker_auto_sub: 'Elegir por mí el nodo más cercano y menos ocupado',
   picker_empty: 'No hay gateways accesibles: desliza hacia abajo para actualizar.',
   picker_pin: 'Fijar',
-  picker_unpin: 'Desfijar',
+  picker_unpin: 'Dejar de fijar',
   picker_city_count: {
     one: '{n} ciudad',
     many: '{n} ciudades',
@@ -407,7 +407,7 @@ export const es: Catalog = {
   disclosure_title: 'Antes de conectarte',
   disclosure_done: 'Listo',
   disclosure_lede:
-    'CumulusVPN es una VPN descentralizada. Aquí tienes exactamente qué se recopila y cómo se usa, todo, antes de que uses el servicio.',
+    'CumulusVPN es una VPN descentralizada. Aquí tienes exactamente qué se recopila y cómo se usa, de forma completa, antes de que uses el servicio.',
   disclosure_collect_title: 'Qué recopilamos',
   disclosure_collect_1: 'Ningún registro de actividad, tráfico, DNS ni conexiones. Nunca.',
   disclosure_collect_2:

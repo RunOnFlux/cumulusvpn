@@ -136,7 +136,7 @@ export const nl: Catalog = {
   },
   picker_any_city: 'Elke stad',
   picker_any_city_in: 'Elke stad in {country}',
-  picker_whole_country: 'Heel het land · beste van {nodes}',
+  picker_whole_country: 'Het hele land · beste van {nodes}',
   picker_row_multi: '{cities} · {nodes}',
   picker_row_single: '{nodes} · {city}',
   picker_quality_sub: '{ping} ms · {load}% belasting',
@@ -157,7 +157,7 @@ export const nl: Catalog = {
   upgrade_perk_every_server: '✓ Elke server',
   upgrade_perk_split_tunnel: '✓ Split tunneling',
   upgrade_paid_once_add_time:
-    'Eenmalig betaald — voeg hieronder altijd tijd toe; die komt bij je einddatum op.',
+    'Eenmalig betaald — je kunt hieronder op elk moment tijd toevoegen; die wordt opgeteld bij je einddatum.',
   upgrade_paid_once: 'Eenmalig betaald — blijft actief tot de datum hierboven.',
   upgrade_iap_checking: 'Je abonnement controleren…',
   upgrade_iap_renews: 'Wordt automatisch verlengd',
@@ -246,9 +246,9 @@ export const nl: Catalog = {
   upgrade_crypto_step_3_unlock:
     'Dit apparaat wordt binnen ~1 minuut automatisch ontgrendeld, op alle gateways tegelijk.',
   upgrade_crypto_prepay_tip: {
-    one: '<lead>Vooruitbetalen: </lead>stuur een veelvoud van het bedrag om net zoveel maanden ineens toe te voegen — bijv. {total} FLUX = {n} maand. Extra maanden stapelen (tot 24), dus je kunt op elk moment bijvullen.',
+    one: '<lead>Vooruitbetalen: </lead>stuur een veelvoud van het bedrag om net zoveel maanden ineens toe te voegen — bijv. {total} FLUX = {n} maand. Extra maanden tellen op (tot 24), dus je kunt op elk moment opwaarderen.',
     other:
-      '<lead>Vooruitbetalen: </lead>stuur een veelvoud van het bedrag om net zoveel maanden ineens toe te voegen — bijv. {total} FLUX = {n} maanden. Extra maanden stapelen (tot 24), dus je kunt op elk moment bijvullen.',
+      '<lead>Vooruitbetalen: </lead>stuur een veelvoud van het bedrag om net zoveel maanden ineens toe te voegen — bijv. {total} FLUX = {n} maanden. Extra maanden tellen op (tot 24), dus je kunt op elk moment opwaarderen.',
   },
   upgrade_crypto_note:
     'De betaling wordt geverifieerd op de Flux-blockchain en gekoppeld aan de sleutel van dit apparaat — wij zien nooit wie je bent, en je hoeft geen account aan te maken. Houd een veld ingedrukt om het te kopiëren.',
@@ -362,7 +362,7 @@ export const nl: Catalog = {
     'De back-up bevat een andere identiteit ({other}). Als je daarvoor hebt betaald, wissel er dan naar.',
   identity_other_warn_with_current:
     'De back-up bevat een andere identiteit ({other}) dan dit apparaat ({current}). Als je daarvoor hebt betaald, wissel er dan naar.',
-  identity_switch_to_it: 'Daarnaar wisselen',
+  identity_switch_to_it: 'Overschakelen',
   identity_keep_this: 'Deze houden',
   identity_show_key: 'Herstelsleutel tonen',
   identity_hide_key: 'Herstelsleutel verbergen',
@@ -415,7 +415,7 @@ export const nl: Catalog = {
     'Er wordt een back-up van de sleutel gemaakt in Googles Block Store — end-to-end versleuteld met je schermvergrendeling, zodat Google en wij hem niet kunnen lezen — dus bij een herinstallatie of een nieuwe telefoon blijven je identiteit en abonnement behouden. Je kunt dit uitzetten in Instellingen.',
   disclosure_device_3:
     'Je voorkeuren, favoriete landen en een gecachte gatewaylijst worden alleen lokaal opgeslagen.',
-  disclosure_gateway_title: 'Wat een gateway noodzakelijk ziet',
+  disclosure_gateway_title: 'Wat een gateway noodzakelijkerwijs ziet',
   disclosure_gateway_1:
     'Je IP-adres en versleutelde pakketten — dat is onvermijdelijk, zo komt het verkeer bij je terecht.',
   disclosure_gateway_2:

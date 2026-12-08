@@ -185,7 +185,7 @@ export const fr: Catalog = {
   upgrade_iap_plan_annual: 'Annuel',
   upgrade_iap_unit_month: '/ mois',
   upgrade_iap_unit_year: '/ an',
-  upgrade_iap_save_badge: 'Économisez {pct} %',
+  upgrade_iap_save_badge: 'Économisez {pct} %',
   upgrade_iap_btn_subscribe: 'S’abonner',
   upgrade_iap_btn_opening: 'Ouverture du store…',
   upgrade_iap_note:
@@ -251,10 +251,10 @@ export const fr: Catalog = {
   upgrade_crypto_step_3_unlock:
     'Cet appareil se débloque automatiquement en ~1 minute, sur toutes les passerelles à la fois.',
   upgrade_crypto_prepay_tip: {
-    one: '<lead>Prépayez à l’avance : </lead>envoyez un multiple du montant pour ajouter autant de mois d’un coup — p. ex. {total} FLUX = {n} mois. Les mois supplémentaires se cumulent (jusqu’à 24), vous pouvez donc recharger à tout moment.',
-    many: '<lead>Prépayez à l’avance : </lead>envoyez un multiple du montant pour ajouter autant de mois d’un coup — p. ex. {total} FLUX = {n} mois. Les mois supplémentaires se cumulent (jusqu’à 24), vous pouvez donc recharger à tout moment.',
+    one: '<lead>Payez à l’avance : </lead>envoyez un multiple du montant pour ajouter autant de mois d’un coup — p. ex. {total} FLUX = {n} mois. Les mois supplémentaires se cumulent (jusqu’à 24), vous pouvez donc recharger à tout moment.',
+    many: '<lead>Payez à l’avance : </lead>envoyez un multiple du montant pour ajouter autant de mois d’un coup — p. ex. {total} FLUX = {n} mois. Les mois supplémentaires se cumulent (jusqu’à 24), vous pouvez donc recharger à tout moment.',
     other:
-      '<lead>Prépayez à l’avance : </lead>envoyez un multiple du montant pour ajouter autant de mois d’un coup — p. ex. {total} FLUX = {n} mois. Les mois supplémentaires se cumulent (jusqu’à 24), vous pouvez donc recharger à tout moment.',
+      '<lead>Payez à l’avance : </lead>envoyez un multiple du montant pour ajouter autant de mois d’un coup — p. ex. {total} FLUX = {n} mois. Les mois supplémentaires se cumulent (jusqu’à 24), vous pouvez donc recharger à tout moment.',
   },
   upgrade_crypto_note:
     'Le paiement est vérifié sur la blockchain Flux et lié à la clé de cet appareil — nous ne voyons jamais qui vous êtes, et il n’y a aucun compte à créer. Appuyez longuement sur un champ pour le copier.',
@@ -351,8 +351,7 @@ export const fr: Catalog = {
   split_picker_failed: 'Impossible de charger la liste des apps.',
   split_picker_loading: 'Chargement des apps…',
   split_picker_empty: 'Aucune app ne correspond à votre recherche.',
-  identity_welcome_back:
-    'Content de vous revoir — cette identité a été restaurée depuis la sauvegarde.',
+  identity_welcome_back: 'Bon retour — cette identité a été restaurée depuis la sauvegarde.',
   identity_title: 'Sauvegarder l’identité',
   identity_backup_off:
     'Désactivée. Supprimer l’app supprime cette identité, sauf si vous avez enregistré la clé de récupération.',
@@ -429,7 +428,7 @@ export const fr: Catalog = {
   disclosure_gateway_1:
     'Votre adresse IP et des paquets chiffrés — c’est inévitable, c’est ainsi que le trafic vous parvient.',
   disclosure_gateway_2:
-    'Elle ne s’en sert que pour acheminer votre session et ne la conserve pas une fois la session terminée.',
+    'Elle ne s’en sert que pour acheminer votre session et ne les conserve pas une fois la session terminée.',
   disclosure_gateway_3:
     'Les passerelles sont gérées par des opérateurs de nœuds Flux indépendants, pas par nous.',
   disclosure_plan_title: 'Votre formule',

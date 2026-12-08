@@ -129,7 +129,7 @@ export const it: Catalog = {
   picker_auto_sub: 'Scegli per me il nodo più vicino e meno carico',
   picker_empty: 'Nessun gateway raggiungibile: trascina in basso per aggiornare.',
   picker_pin: 'Fissa',
-  picker_unpin: 'Rimuovi',
+  picker_unpin: 'Non fissare',
   picker_city_count: {
     one: '{n} città',
     many: '{n} città',
@@ -348,7 +348,7 @@ export const it: Catalog = {
   split_picker_failed: 'Impossibile caricare l’elenco delle app.',
   split_picker_loading: 'Caricamento delle app…',
   split_picker_empty: 'Nessuna app corrisponde alla ricerca.',
-  identity_welcome_back: 'Bentornato: questa identità è stata ripristinata dal backup.',
+  identity_welcome_back: 'Ti diamo il bentornato: questa identità è stata ripristinata dal backup.',
   identity_title: 'Backup dell’identità',
   identity_backup_off:
     'Disattivato. Eliminando l’app elimini questa identità, a meno che tu non abbia salvato la chiave di recupero.',

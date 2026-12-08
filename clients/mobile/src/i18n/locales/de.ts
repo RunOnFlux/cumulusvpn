@@ -67,7 +67,7 @@ export const de: Catalog = {
   quality_untested: 'Nicht getestet',
   orb_connected: 'Verbunden',
   orb_connecting: 'Verbinden…',
-  orb_reconnecting: 'Neu verbinden…',
+  orb_reconnecting: 'Wird neu verbunden…',
   orb_disconnecting: 'Trennen…',
   orb_retry: 'Tippen für neuen Versuch',
   orb_tap_to_connect: 'Tippen zum Verbinden',
@@ -90,7 +90,7 @@ export const de: Catalog = {
   connect_location_auto: 'Automatisch',
   connect_location_choose: 'Standort wählen',
   connect_location_tap_to_pick: 'Tippen, um ein Land zu wählen',
-  connect_location_nearest: 'Am nächsten: {country}',
+  connect_location_nearest: 'Nächstgelegen: {country}',
   connect_location_summary: '{head} · {ping} ms · {load} % Last · {verdict} · {nodes}',
   connect_btn_disconnecting: 'Trennen…',
   connect_btn_connecting: 'Verbinden…',
@@ -130,7 +130,7 @@ export const de: Catalog = {
   picker_auto_sub: 'Den nächstgelegenen, am wenigsten ausgelasteten Knoten für mich wählen',
   picker_empty: 'Keine Gateways erreichbar – zum Aktualisieren nach unten ziehen.',
   picker_pin: 'Anheften',
-  picker_unpin: 'Lösen',
+  picker_unpin: 'Loslösen',
   picker_city_count: {
     one: '{n} Stadt',
     other: '{n} Städte',
@@ -146,7 +146,7 @@ export const de: Catalog = {
   upgrade_done: 'Fertig',
   upgrade_current_tier: 'Aktueller Tarif',
   upgrade_free_copy:
-    'Kostenlos ist auf 100 KB/s begrenzt. Premium schaltet volle Geschwindigkeit auf jedem Gateway frei – ganz ohne Konto.',
+    'Die kostenlose Version ist auf 100 KB/s begrenzt. Premium schaltet volle Geschwindigkeit auf jedem Gateway frei – ganz ohne Konto.',
   upgrade_status_active: 'Aktiv',
   upgrade_days_left: {
     one: 'Tag übrig',
@@ -182,7 +182,7 @@ export const de: Catalog = {
   upgrade_iap_plan_annual: 'Jährlich',
   upgrade_iap_unit_month: '/ Monat',
   upgrade_iap_unit_year: '/ Jahr',
-  upgrade_iap_save_badge: '{pct} % sparen',
+  upgrade_iap_save_badge: '{pct} % sparen',
   upgrade_iap_btn_subscribe: 'Abonnieren',
   upgrade_iap_btn_opening: 'Store wird geöffnet…',
   upgrade_iap_note:
@@ -197,8 +197,8 @@ export const de: Catalog = {
     'Der Rest des aktuellen Zeitraums und alle Verlängerungen schalten dann dieses Gerät frei. Die andere Identität behält Premium bis zum Ende ihres aktuellen Zeitraums. Ein Abo lässt sich einmal alle 30 Tage übertragen.',
   upgrade_iap_transfer_btn: 'Hierher übertragen',
   upgrade_iap_transfer_dismiss: 'Später',
-  upgrade_iap_offer_ios: 'Hast du einen App Store-Angebotscode?',
-  upgrade_iap_offer_android: 'Hast du einen Google Play-Promocode?',
+  upgrade_iap_offer_ios: 'Hast du einen App-Store-Angebotscode?',
+  upgrade_iap_offer_android: 'Hast du einen Google-Play-Promocode?',
   upgrade_iap_offer_redeem: 'Einlösen',
   upgrade_voucher_title: 'Code einlösen',
   upgrade_voucher_placeholder: 'CVPN-XXXXX-XXXXX',
@@ -223,7 +223,7 @@ export const de: Catalog = {
     'Mit FLUX oder Karte, dieses Gerät ist schon eingetragen – Premium wird hier automatisch freigeschaltet.',
   upgrade_web_btn_checkout: 'Zum Checkout',
   upgrade_crypto_free_copy:
-    'Kostenlos ist auf 100 KB/s begrenzt. Premium schaltet volle Geschwindigkeit auf jedem Gateway frei – ohne Konto, einmalig mit FLUX für 30 Tage bezahlt.',
+    'Die kostenlose Version ist auf 100 KB/s begrenzt. Premium schaltet volle Geschwindigkeit auf jedem Gateway frei – ohne Konto, einmalig mit FLUX für 30 Tage bezahlt.',
   upgrade_crypto_price_label: 'Premium',
   upgrade_crypto_price: '{price} FLUX <unit>/ 30 Tage</unit>',
   upgrade_crypto_title_add: 'Mehr Zeit hinzufügen',
@@ -247,9 +247,9 @@ export const de: Catalog = {
   upgrade_crypto_step_3_unlock:
     'Dieses Gerät wird innerhalb von ~1 Minute automatisch freigeschaltet, auf allen Gateways gleichzeitig.',
   upgrade_crypto_prepay_tip: {
-    one: '<lead>Im Voraus zahlen: </lead>sende ein Vielfaches des Betrags, um entsprechend viele Monate auf einmal hinzuzufügen — z. B. {total} FLUX = {n} Monat. Zusätzliche Monate stapeln sich (bis zu 24), du kannst also jederzeit aufstocken.',
+    one: '<lead>Im Voraus zahlen: </lead>sende ein Vielfaches des Betrags, um entsprechend viele Monate auf einmal hinzuzufügen – z. B. {total} FLUX = {n} Monat. Zusätzliche Monate stapeln sich (bis zu 24), du kannst also jederzeit aufstocken.',
     other:
-      '<lead>Im Voraus zahlen: </lead>sende ein Vielfaches des Betrags, um entsprechend viele Monate auf einmal hinzuzufügen — z. B. {total} FLUX = {n} Monate. Zusätzliche Monate stapeln sich (bis zu 24), du kannst also jederzeit aufstocken.',
+      '<lead>Im Voraus zahlen: </lead>sende ein Vielfaches des Betrags, um entsprechend viele Monate auf einmal hinzuzufügen – z. B. {total} FLUX = {n} Monate. Zusätzliche Monate stapeln sich (bis zu 24), du kannst also jederzeit aufstocken.',
   },
   upgrade_crypto_note:
     'Die Zahlung wird auf der Flux-Blockchain verifiziert und an den Schlüssel dieses Geräts gebunden – wir sehen nie, wer du bist, und du musst kein Konto anlegen. Halte ein Feld gedrückt, um es zu kopieren.',
@@ -318,7 +318,7 @@ export const de: Catalog = {
   split_mode_exclude: 'Liste ausschließen',
   split_mode_include: 'Nur diese',
   split_premium_upsell:
-    'Split-Tunneling ist eine Premium-Funktion – upgrade, um nur den Verkehr deiner Wahl durchs VPN zu leiten.',
+    'Split-Tunneling ist eine Premium-Funktion – mach ein Upgrade, um nur den Verkehr deiner Wahl durchs VPN zu leiten.',
   split_warn_exclude_device:
     'Ausgeschlossener Verkehr verlässt dieses Gerät ungeschützt und zeigt deine echte IP-Adresse.',
   split_warn_include:
