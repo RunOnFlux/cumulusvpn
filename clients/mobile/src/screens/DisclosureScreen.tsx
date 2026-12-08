@@ -12,7 +12,8 @@
  * privacy manifest and this screen are checked against each other in review.
  * If the substance changes, bump DISCLOSURE_VERSION so users see it again.
  */
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import { useI18n } from '../i18n/I18nProvider';
 import { chevronFor } from '../i18n/rtl';
 import { color, radius, space } from '../theme/tokens';

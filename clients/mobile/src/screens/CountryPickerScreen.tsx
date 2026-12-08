@@ -8,15 +8,8 @@
  * entry/exit reuse this at the country level only (no `locations` → flat).
  */
 import { useCallback, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../components/Text';
 import { gatewayQuality } from '@cumulusvpn/core';
 import type { QualityTone } from '@cumulusvpn/core';
 import type { Country } from '../lib/gateways';

@@ -9,7 +9,8 @@
  * a stray tap is not recoverable.
  */
 import { useState } from 'react';
-import { Alert, Platform, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Platform, Pressable, Share, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from './Text';
 import {
   decodeRecoveryKey,
   encodeRecoveryKey,

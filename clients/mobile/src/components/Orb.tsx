@@ -7,7 +7,8 @@
  * (docs/05: "motion on the connect state").
  */
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import { color, font } from '../theme/tokens';
 import type { MessageKey } from '../i18n';
 import { useI18n } from '../i18n/I18nProvider';

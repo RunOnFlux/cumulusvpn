@@ -10,16 +10,8 @@
  * policy itself is device-local and never leaves the phone.
  */
 import { useEffect, useRef, useState } from 'react';
-import {
-  FlatList,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { FlatList, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from './Text';
 import { EMPTY_POLICY, normalizeSplitRule } from '@cumulusvpn/core';
 import type { SplitMode, SplitPolicy, SplitRule, Tier } from '@cumulusvpn/core';
 import { CumulusTunnel, type InstalledApp } from '../native/CumulusTunnel';

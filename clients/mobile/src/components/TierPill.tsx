@@ -2,7 +2,8 @@
  * The tier pill from the mockup: a translucent "FREE · 100 KB/s" chip or the
  * solid amber "PREMIUM" chip.
  */
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import type { Tier } from '@cumulusvpn/core';
 import { color, radius, font } from '../theme/tokens';
 import { useI18n } from '../i18n/I18nProvider';

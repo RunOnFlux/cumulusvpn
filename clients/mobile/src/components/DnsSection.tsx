@@ -9,7 +9,8 @@
  * Device-local: it never leaves the phone.
  */
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import { DEFAULT_DNS, DNS_OPTIONS, type DnsChoice } from '@cumulusvpn/core';
 import { loadDnsChoice, saveDnsChoice } from '../state/storage';
 import { useI18n } from '../i18n/I18nProvider';

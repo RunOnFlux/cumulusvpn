@@ -5,7 +5,8 @@
  * the key already revealed (components/IdentitySection.tsx), so the key is only
  * ever shown in one place.
  */
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import { useI18n } from '../i18n/I18nProvider';
 import { color, radius, space } from '../theme/tokens';
 

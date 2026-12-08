@@ -5,15 +5,8 @@
  * plus live down/up/ping stats when connected. Everything is driven by `useVpn`.
  */
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import { gatewayQuality } from '@cumulusvpn/core';
 import type { Locale, RouteStyle } from '@cumulusvpn/core';
 import type { Country } from '../lib/gateways';

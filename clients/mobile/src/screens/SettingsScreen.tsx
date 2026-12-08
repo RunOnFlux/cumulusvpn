@@ -11,11 +11,11 @@ import {
   ScrollView,
   Share,
   StyleSheet,
-  Text,
   View,
   type LayoutChangeEvent,
   type ScrollViewInstance,
 } from 'react-native';
+import { Text } from '../components/Text';
 import type { VpnActions, VpnModel } from '../state/useVpn';
 import { CVPN_DIRECTORY_PUBKEY } from '../lib/directory';
 import { DnsSection } from '../components/DnsSection';

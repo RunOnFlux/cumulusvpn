@@ -7,7 +7,8 @@
  * the bundle lean and the typecheck clean.
  */
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, BackHandler, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, StatusBar, StyleSheet, View } from 'react-native';
+import { Text } from './src/components/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAvoidingScreen } from './src/components/KeyboardAvoidingScreen';
 import { PoweredByFlux } from './src/components/PoweredByFlux';
