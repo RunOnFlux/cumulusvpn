@@ -1,6 +1,6 @@
 /**
  * 한국어 (Korean).
- * AI-translated 2026-12-xx, not yet reviewed by a native speaker.
+ * AI-translated 2026-12-08, not yet reviewed by a native speaker.
  *
  * Rules for reviewers:
  *  - Edit only the quoted values.
@@ -9,7 +9,409 @@
  *  - Plural objects keep their category names.
  */
 import type { Catalog } from '../index';
-import { englishWithoutOnePlural } from '../stubs';
-import { en } from './en';
 
-export const ko: Catalog = englishWithoutOnePlural(en) as Catalog;
+export const ko: Catalog = {
+  common_loading: '불러오는 중…',
+  boot_connecting: '탈중앙화 Flux 네트워크에 연결하는 중…',
+  error_connect_failed: '연결하지 못했습니다.',
+  error_disconnect_failed: '연결을 끊지 못했습니다.',
+  error_purchase_failed: '구매가 완료되지 않았습니다.',
+  error_restore_failed: '구매 항목을 복원하지 못했습니다.',
+  error_identity_failed: '신원을 변경하지 못했습니다.',
+  error_identity_replace_failed: '백업을 교체하지 못했습니다.',
+  error_split_invalid: '유효한 IP 주소 또는 CIDR 범위가 아닙니다.',
+  error_killswitch_blocked:
+    '킬 스위치가 켜져 있습니다. VPN이 다시 연결될 때까지 모든 인터넷 트래픽이 차단됩니다. 끄려면 연결을 해제하세요.',
+  error_connect_timeout: '연결 시간이 초과되었습니다. 다른 위치를 선택해 보세요.',
+  error_vpn_permission: '연결하려면 VPN 권한이 필요합니다.',
+  error_no_gateways: '연결 가능한 게이트웨이 없음',
+  error_chain_none_connected:
+    '{chain}을(를) 시도했지만 모두 연결되지 않았습니다. 다른 위치를 선택해 보세요.',
+  error_route_balanced_mismatch:
+    '균형 모드는 두 홉을 한 국가 안에 두지만, 진입 국가와 종료 국가가 다르게 설정되어 있습니다. 둘을 맞추거나 하나를 자동으로 설정하세요.',
+  error_route_cross_same:
+    '관할권 분산에는 서로 다른 두 국가가 필요하지만, 진입 국가와 종료 국가가 같습니다. 하나를 바꾸거나 자동으로 설정하세요.',
+  error_route_no_city_route_diverse:
+    '두 도시 사이에 경로가 없습니다. 다른 도시를 고르거나 국가 전체를 선택하거나, 설정에서 노드 다양성을 끄세요.',
+  error_route_no_city_route:
+    '두 도시 사이에 경로가 없습니다. 사용 가능한 노드가 하나뿐이라 겹칠 수 있습니다. 다른 도시를 고르거나 국가 전체를 선택하세요.',
+  error_route_no_distinct_network:
+    '서로 다른 네트워크를 거치는 경로가 없습니다. 설정에서 노드 다양성을 끄거나 다른 진입/종료 국가를 선택하세요.',
+  error_multihop_no_exit: '멀티홉에는 별도의 종료 게이트웨이가 필요합니다',
+  error_identity_unreadable: '백업된 신원을 읽을 수 없습니다. 다시 시도하세요.',
+  error_key_checksum: '이 키에 오타가 있습니다. 한 글자씩 확인하세요.',
+  error_key_version:
+    '최신 버전의 CumulusVPN에서 만든 키입니다. 앱을 업데이트한 후 다시 시도하세요.',
+  error_key_invalid: 'CumulusVPN 복구 키가 아닌 것 같습니다.',
+  error_identity_same: '이미 이 기기의 신원입니다.',
+  error_purchase_unverified: '구매를 확인하지 못했습니다. 자동으로 다시 시도합니다.',
+  error_activation_unreachable:
+    '활성화 서비스에 연결하지 못했습니다. 구매는 안전하며, 다시 시도하겠습니다.',
+  error_store_unavailable: '지금은 스토어를 이용할 수 없습니다. 잠시 후 다시 시도하세요.',
+  error_activation_snag:
+    '활성화 중 문제가 발생했습니다. 자동으로 다시 시도하며, 프리미엄이 곧 표시됩니다.',
+  error_no_subscription: '이 스토어 계정에서 구독을 찾을 수 없습니다.',
+  error_transfer_failed: '구독을 옮기지 못했습니다. 잠시 후 다시 시도하세요.',
+  error_transfer_recent: '이 구독은 최근에 옮겨졌습니다. {date}에 다시 옮길 수 있습니다.',
+  common_node_count: {
+    other: '노드 {n}개',
+  },
+  common_ping_ms: '{n} ms',
+  quality_excellent: '매우 좋음',
+  quality_good: '좋음',
+  quality_fair: '보통',
+  quality_busy: '혼잡',
+  quality_untested: '미측정',
+  orb_connected: '연결됨',
+  orb_connecting: '연결 중…',
+  orb_reconnecting: '다시 연결하는 중…',
+  orb_disconnecting: '연결 해제 중…',
+  orb_retry: '탭하여 다시 시도',
+  orb_tap_to_connect: '탭하여 연결',
+  tier_premium: '프리미엄',
+  tier_free: '무료 · 100 KB/s',
+  connect_tier_view_plan: '내 요금제 보기',
+  connect_tier_upgrade: '프리미엄으로 업그레이드',
+  connect_route_entry: '진입 {city} · {ip}',
+  connect_route_exit: '종료 {city} · {ip}',
+  connect_protected: '보호됨',
+  connect_protected_for: '보호됨 · {elapsed}',
+  connect_split_on: '스플릿 터널링 켜짐',
+  connect_finding_servers: '가장 빠른 서버를 찾는 중…',
+  connect_not_connected: '연결되지 않음',
+  connect_stat_download: '다운로드',
+  connect_stat_upload: '업로드',
+  connect_stat_ping: '핑',
+  connect_data_used: '데이터 사용량 ↓ {down} · ↑ {up}',
+  connect_updating_servers: 'Flux 네트워크에서 서버 목록을 업데이트하는 중…',
+  connect_location_auto: '자동',
+  connect_location_choose: '위치 선택',
+  connect_location_tap_to_pick: '탭하여 국가 선택',
+  connect_location_nearest: '가장 가까운 곳: {country}',
+  connect_location_summary: '{head} · {ping} ms · 부하 {load}% · {verdict} · {nodes}',
+  connect_btn_disconnecting: '연결 해제 중…',
+  connect_btn_connecting: '연결 중…',
+  connect_btn_disconnect: '연결 해제',
+  connect_btn_reconnect: '다시 연결',
+  connect_btn_connect: '연결',
+  connect_mode_fast: '빠름',
+  connect_mode_multihop: '멀티홉',
+  connect_mh_balanced_title: '균형 — 같은 국가',
+  connect_mh_balanced_sub: '진입 ≠ 종료, 하나의 관할권 · 핑 약 1.3–1.6배',
+  connect_mh_max_title: '최대 프라이버시 — 관할권 분산',
+  connect_mh_max_sub: '두 국가, 두 운영자 · 가장 높은 핑',
+  connect_hop_entry: '진입 · 내 IP를 봄',
+  connect_hop_exit: '종료 · 목적지를 봄',
+  connect_hop_auto: '자동',
+  connect_mh_tradeoff:
+    '속도가 느려집니다. 핑은 약 2배로 늘고 최대 속도는 낮아집니다. 그 대신 어느 한 서버도 당신이 누구인지와 어디로 가는지를 동시에 알 수 없습니다.',
+  connect_ks_title: '킬 스위치',
+  connect_ks_sub_off: 'VPN이 끊기면 모든 트래픽을 차단합니다',
+  connect_ks_sub_on: '켜짐 — VPN이 끊기면 모든 트래픽을 차단합니다',
+  connect_ks_sub_on_android:
+    '켜짐 — VPN이 끊기면 모든 트래픽을 차단합니다. 앱이 닫혀 있을 때도 보호받으려면 “VPN 없는 연결 차단”도 켜세요',
+  connect_ks_open_settings: 'VPN 설정 열기 ›',
+  connect_blocked_title: '킬 스위치가 인터넷을 차단했습니다',
+  connect_blocked_sub:
+    'VPN 연결이 끊겼습니다. CumulusVPN이 다시 연결을 시도하는 동안 VPN 밖으로는 아무것도 전송되지 않습니다.',
+  connect_blocked_disconnect: '연결을 해제하고 VPN 끄기 ›',
+  connect_upsell: '무료 · 100 KB/s — <accent>프리미엄으로 최고 속도 누리기 ›</accent>',
+  connect_duration_hours: '{h}시간 {m}분',
+  connect_duration_minutes: '{m}분 {s}초',
+  connect_duration_seconds: '{s}초',
+  picker_title: '위치 선택',
+  picker_done: '완료',
+  picker_retest: '↻ 다시 측정',
+  picker_search_placeholder: '국가 {n}개 검색…',
+  picker_auto_title: '자동',
+  picker_auto_sub: '가장 가깝고 덜 혼잡한 노드를 자동으로 선택',
+  picker_empty: '연결 가능한 게이트웨이가 없습니다. 당겨서 새로고침하세요.',
+  picker_pin: '고정',
+  picker_unpin: '고정 해제',
+  picker_city_count: {
+    other: '도시 {n}개',
+  },
+  picker_any_city: '모든 도시',
+  picker_any_city_in: '{country} 내 모든 도시',
+  picker_whole_country: '국가 전체 · {nodes} 중 최적',
+  picker_row_multi: '{cities} · {nodes}',
+  picker_row_single: '{nodes} · {city}',
+  picker_quality_sub: '{ping} ms · 부하 {load}%',
+  upgrade_title_plan: '내 요금제',
+  upgrade_title_upgrade: '프리미엄으로 업그레이드',
+  upgrade_done: '완료',
+  upgrade_current_tier: '현재 등급',
+  upgrade_free_copy:
+    '무료 버전은 100 KB/s로 제한됩니다. 프리미엄은 모든 게이트웨이에서 최고 속도를 제공하며, 계정이 필요 없습니다.',
+  upgrade_status_active: '활성',
+  upgrade_days_left: {
+    other: '일 남음',
+  },
+  upgrade_active_until: '{date}까지 활성',
+  upgrade_full_speed_everywhere: '모든 서버에서 최고 속도.',
+  upgrade_perk_full_speed: '✓ 최고 속도',
+  upgrade_perk_every_server: '✓ 모든 서버',
+  upgrade_perk_split_tunnel: '✓ 스플릿 터널링',
+  upgrade_paid_once_add_time:
+    '한 번 결제 — 아래에서 언제든 기간을 추가할 수 있으며, 종료일에 누적됩니다.',
+  upgrade_paid_once: '한 번 결제 — 위 날짜까지 활성 상태로 유지됩니다.',
+  upgrade_iap_checking: '구독을 확인하는 중…',
+  upgrade_iap_renews: '자동 갱신',
+  upgrade_iap_cancelled_until: '해지됨 — 프리미엄은 {date}까지 유지됩니다',
+  upgrade_iap_cancelled_until_period_end:
+    '해지됨 — 프리미엄은 결제한 기간이 끝날 때까지 유지됩니다',
+  upgrade_iap_manage: '관리',
+  upgrade_iap_resubscribe: '다시 구독',
+  upgrade_iap_done:
+    '구독 완료 — 이제 이 기기는 모든 서버에서 최고 속도를 사용합니다. 스토어 계정에서 언제든지 관리하거나 해지할 수 있습니다.',
+  upgrade_iap_section_renew: '자동 갱신',
+  upgrade_iap_section_subscribe: '구독',
+  upgrade_iap_renew_note:
+    '프리미엄을 한 번 결제로 이용 중입니다. 구독하면 자동으로 이어집니다. 결제할 때마다 현재 종료일 뒤에 기간이 더해지므로 이미 결제한 기간은 사라지지 않습니다.',
+  upgrade_iap_loading: '요금제를 불러오는 중…',
+  upgrade_iap_activating:
+    '탈중앙화 네트워크에서 활성화하는 중… 1분 안에 이 기기는 모든 서버에서 최고 속도로 잠금 해제됩니다. 이 화면을 나가도 됩니다.',
+  upgrade_iap_pending_store:
+    '스토어의 결제 승인을 기다리는 중입니다. 결제가 완료되면 프리미엄이 자동으로 활성화됩니다.',
+  upgrade_iap_plan_monthly: '월간',
+  upgrade_iap_plan_annual: '연간',
+  upgrade_iap_unit_month: '/ 월',
+  upgrade_iap_unit_year: '/ 년',
+  upgrade_iap_save_badge: '{pct}% 할인',
+  upgrade_iap_btn_subscribe: '구독하기',
+  upgrade_iap_btn_opening: '스토어를 여는 중…',
+  upgrade_iap_note:
+    '해지할 때까지 자동으로 갱신되며, 스토어 계정에서 언제든지 해지할 수 있습니다. 결제는 스토어가 처리하므로 저희는 카드 정보를 볼 수 없습니다. 프리미엄은 특정 기기가 아니라 이 기기의 키에 속합니다. 복구 키(설정)를 저장해 두면 어떤 휴대폰, 태블릿, 컴퓨터에서도 복원할 수 있습니다. 한 번에 기기 하나에서 쓰는 것이 가장 좋습니다.',
+  upgrade_iap_restore: '구매 복원',
+  upgrade_iap_manage_subscription: '구독 관리',
+  upgrade_iap_privacy: '개인정보 처리방침',
+  upgrade_iap_terms: '이용 약관',
+  upgrade_iap_transfer_copy:
+    '스토어 계정에 다른 신원에 속한 CumulusVPN 구독이 있습니다. 재설치하기 전의 이 기기이거나 다른 휴대폰일 수 있습니다. 이 기기로 옮길까요?',
+  upgrade_iap_transfer_note:
+    '현재 기간의 남은 기간과 이후의 모든 갱신이 이 기기에 적용됩니다. 다른 신원은 현재 기간이 끝날 때까지 프리미엄을 유지합니다. 구독은 30일에 한 번 옮길 수 있습니다.',
+  upgrade_iap_transfer_btn: '이 기기로 옮기기',
+  upgrade_iap_transfer_dismiss: '나중에',
+  upgrade_iap_offer_ios: 'App Store 오퍼 코드가 있나요?',
+  upgrade_iap_offer_android: 'Google Play 프로모션 코드가 있나요?',
+  upgrade_iap_offer_redeem: '사용하기',
+  upgrade_voucher_title: '코드 사용',
+  upgrade_voucher_placeholder: 'CVPN-XXXXX-XXXXX',
+  upgrade_voucher_btn_redeem: '사용하기',
+  upgrade_voucher_btn_checking: '확인 중…',
+  upgrade_voucher_activating: {
+    other:
+      '프리미엄 {n}일이 탈중앙화 네트워크에서 활성화되는 중입니다. 1분 안에 모든 게이트웨이에서 잠금 해제됩니다.',
+  },
+  upgrade_voucher_error_discount: '카드 할인 코드입니다. cumulusvpn.com에서 결제할 때 적용하세요.',
+  upgrade_voucher_error_expired: '이 코드는 만료되었습니다.',
+  upgrade_voucher_error_exhausted: '이 코드는 이미 모두 사용되었습니다.',
+  upgrade_voucher_error_already_redeemed: '이 기기에서 이미 사용한 코드입니다.',
+  upgrade_voucher_error_unavailable: '지금은 코드를 사용할 수 없습니다. 몇 분 후 다시 시도하세요.',
+  upgrade_voucher_error_invalid:
+    '유효하지 않은 코드입니다. 오타가 없는지 확인하고 다시 시도해 주세요.',
+  upgrade_web_title: '웹사이트에서 결제',
+  upgrade_web_copy:
+    'FLUX 또는 카드로 결제하세요. 이 기기 정보가 미리 입력되어 있어 프리미엄이 이 기기에서 자동으로 잠금 해제됩니다.',
+  upgrade_web_btn_checkout: '결제 페이지 열기',
+  upgrade_crypto_free_copy:
+    '무료 버전은 100 KB/s로 제한됩니다. 프리미엄은 모든 게이트웨이에서 최고 속도를 제공합니다. 계정 없이 FLUX로 한 번 결제하면 30일간 이용할 수 있습니다.',
+  upgrade_crypto_price_label: '프리미엄',
+  upgrade_crypto_price: '{price} FLUX <unit>/ 30일</unit>',
+  upgrade_crypto_title_add: '기간 추가',
+  upgrade_crypto_title_pay: 'FLUX로 결제',
+  upgrade_crypto_qr_label: '결제 QR 코드',
+  upgrade_crypto_scan_caption: 'Zelcore / SSP Wallet으로 스캔',
+  upgrade_crypto_btn_open_wallet: '지갑에서 열기 →',
+  upgrade_crypto_error_no_wallet:
+    'FLUX 지갑을 찾을 수 없습니다. Zelcore 또는 SSP Wallet을 설치하거나, QR을 스캔하거나 아래 정보를 복사하세요.',
+  upgrade_crypto_field_amount: '금액',
+  upgrade_crypto_amount: '{price} FLUX',
+  upgrade_crypto_field_address: '받는 주소',
+  upgrade_crypto_field_memo: '메시지 (필수)',
+  upgrade_crypto_how_title: '이용 방법',
+  upgrade_crypto_step_1:
+    '“지갑에서 열기”를 탭하거나 QR을 스캔하세요. FLUX 지갑이 금액, 주소, 메시지가 입력된 상태로 열립니다.',
+  upgrade_crypto_step_2: '송금하세요. 메시지가 결제를 이 기기와 연결하므로 지우지 마세요.',
+  upgrade_crypto_step_3_add:
+    '약 1분 안에 현재 만료일 뒤로 30일이 더해지며, 모든 게이트웨이에 동시에 적용됩니다.',
+  upgrade_crypto_step_3_unlock:
+    '약 1분 안에 이 기기가 자동으로 잠금 해제되며, 모든 게이트웨이에 동시에 적용됩니다.',
+  upgrade_crypto_prepay_tip: {
+    other:
+      '<lead>미리 결제: </lead>한 번의 송금으로 금액의 배수를 보내면 그만큼의 개월 수가 한꺼번에 추가됩니다. 예: {total} FLUX = {n}개월. 추가 개월은 누적되므로(최대 24개월) 언제든지 충전할 수 있습니다.',
+  },
+  upgrade_crypto_note:
+    '결제는 Flux 블록체인에서 확인되며 이 기기의 키와 연결됩니다. 저희는 당신이 누구인지 알 수 없고, 만들어야 할 계정도 없습니다. 필드를 길게 누르면 복사됩니다.',
+  transfer_notice_title: '복구 키를 저장하세요',
+  transfer_notice_body:
+    '프리미엄은 이 기기의 신원에 속합니다. 복구 키가 있으면 앱을 다시 설치한 후나 새 휴대폰에서도 되살릴 수 있습니다. 비밀번호 관리자에 보관하는 것이 좋습니다.',
+  transfer_notice_show_key: '복구 키 보기',
+  transfer_notice_dismiss: '나중에',
+  settings_title: '설정',
+  settings_done: '완료',
+  settings_section_plan: '요금제',
+  settings_plan_manage_label: '프리미엄 요금제 관리',
+  settings_plan_upgrade_label: '프리미엄으로 업그레이드',
+  settings_plan_limited_upgrade: '100 KB/s로 제한됨 — 탭하여 업그레이드',
+  settings_plan_limited: '100 KB/s로 제한됨',
+  settings_plan_active_until: {
+    other: '{date}까지 활성 · {n}일 남음',
+  },
+  settings_plan_full_speed: '모든 게이트웨이에서 최고 속도',
+  settings_section_connection: '연결',
+  settings_autoconnect_title: '실행 시 자동 연결',
+  settings_autoconnect_sub: '앱을 열면 자동으로 연결합니다',
+  settings_killswitch_title: '킬 스위치',
+  settings_killswitch_sub: 'VPN이 끊기면 모든 트래픽 차단',
+  settings_stealth_title: 'Stealth 모드',
+  settings_stealth_sub: 'VPN 트래픽을 위장해 차단을 우회합니다. 속도가 느려집니다.',
+  settings_diversity_title: '노드 다양성',
+  settings_diversity_sub: '멀티홉의 진입과 종료를 서로 다른 네트워크로 강제합니다',
+  settings_diversity_sub_locked:
+    '멀티홉의 진입과 종료를 서로 다른 네트워크로 강제합니다 — 변경하려면 연결을 해제하세요',
+  settings_notif_title: '알림 세부 정보',
+  settings_notif_sub: '진행 중인 VPN 알림에 연결된 경로를 표시합니다',
+  settings_section_dns: 'DNS',
+  settings_section_split: '스플릿 터널링',
+  settings_section_identity: '내 신원',
+  settings_section_privacy: '개인정보 및 지원',
+  settings_privacy_data_label: 'CumulusVPN이 수집하는 데이터와 사용 방식',
+  settings_privacy_data: '수집하는 데이터',
+  settings_privacy_policy: '개인정보 처리방침',
+  settings_terms: '이용약관',
+  settings_support: '지원',
+  settings_section_about: '정보',
+  settings_version: '버전',
+  settings_device_code: '기기 코드',
+  settings_device_code_copy_label: '기기 코드 복사',
+  settings_copy: '복사',
+  settings_copied: '복사됨',
+  settings_directory_key: '디렉터리 신뢰 키',
+  settings_footer:
+    'Flux Cloud 기반의 탈중앙화 WireGuard VPN. 로그를 남기지 않습니다. 키는 이 기기, 백업이 켜져 있는 동안의 암호화된 백업, 그리고 저장한 복구 키에만 있습니다.',
+  flux_powered_by_label: 'Powered by Flux — runonflux.com 열기',
+  dns_default: '기본값',
+  dns_blurb_cloudflare: '빠름, 필터링 없음',
+  dns_blurb_google: '필터링 없음',
+  dns_blurb_quad9: '알려진 악성 사이트 차단',
+  dns_blurb_dns4eu: 'EU 기반, 악성코드 및 피싱 차단',
+  dns_blurb_adguard: '광고 및 추적기 차단',
+  dns_blurb_family: '악성코드 및 성인 콘텐츠 차단',
+  dns_option_label: '{provider}. {blurb}',
+  dns_option_label_default: '{provider}(기본값). {blurb}',
+  dns_privacy_note:
+    'DNS 조회는 VPN을 거쳐 선택한 제공업체로 전달됩니다. 제공업체에는 VPN 서버의 주소만 보이고, 내 주소는 절대 보이지 않습니다.',
+  dns_reconnect_note: '변경하면 VPN이 다시 연결됩니다.',
+  split_mode_off: '끄기',
+  split_mode_exclude: '목록 제외',
+  split_mode_include: '이것만',
+  split_premium_upsell:
+    '스플릿 터널링은 프리미엄 기능입니다. 업그레이드하면 선택한 트래픽만 VPN으로 보낼 수 있습니다.',
+  split_warn_exclude_device:
+    '제외된 트래픽은 보호받지 않은 채 이 기기를 떠나며 실제 IP 주소가 드러납니다.',
+  split_warn_include:
+    '나열된 목적지만 보호됩니다 — 나머지는 모두 당신의 실제 IP 주소가 드러납니다.',
+  split_ios_kill_switch:
+    '킬 스위치는 모든 트래픽을 VPN으로 보내므로, 켜져 있는 동안에는 이 규칙이 적용되지 않습니다. 스플릿 터널링을 사용하려면 킬 스위치를 끄세요.',
+  split_lan_label: '로컬 네트워크 접근 허용 (프린터, NAS, 캐스팅)',
+  split_ios_no_apps:
+    'iPhone과 iPad에서는 앱별 규칙을 사용할 수 없습니다. Apple은 앱별 VPN 라우팅을 조직이 관리하는 기기로 제한합니다. 아래의 IP 규칙은 정상적으로 작동합니다.',
+  split_app_remove_label: '앱 규칙 {label} 삭제',
+  split_exclude_app: '앱 제외…',
+  split_add_app: '앱 추가…',
+  split_cidr_placeholder: '예: 192.168.0.0/16 또는 203.0.113.7',
+  split_cidr_aria: 'IP 주소 또는 CIDR 범위',
+  split_add: '추가',
+  split_rules_none: '아직 IP 규칙이 없습니다. 위에서 범위를 추가하세요.',
+  split_remove_aria: '규칙 {value} 제거',
+  split_rules_apply_next: '규칙은 다음 연결부터 적용됩니다.',
+  split_rules_apply_now: '규칙은 연결할 때 적용됩니다.',
+  split_picker_title: '앱 선택',
+  split_picker_done: '완료',
+  split_picker_search: '앱 검색',
+  split_picker_failed: '앱 목록을 불러오지 못했습니다.',
+  split_picker_loading: '앱을 불러오는 중…',
+  split_picker_empty: '검색과 일치하는 앱이 없습니다.',
+  identity_welcome_back: '다시 오신 것을 환영합니다. 이 신원은 백업에서 복원되었습니다.',
+  identity_title: '신원 백업',
+  identity_backup_off:
+    '꺼짐. 복구 키를 저장하지 않았다면 앱을 삭제할 때 이 신원도 함께 삭제됩니다.',
+  identity_backup_cloud:
+    'Google에 백업되며, 화면 잠금으로 엔드투엔드 암호화됩니다. 앱을 다시 설치하거나 새 휴대폰을 설정하면 되돌아옵니다.',
+  identity_backup_keychain:
+    '이 iPhone의 키체인에 보관되므로, 앱을 삭제하고 다시 설치해도 되돌아옵니다.',
+  identity_backup_device_android:
+    'Google 백업이 켜져 있으면 앱을 다시 설치해도 이 휴대폰에 유지됩니다. 화면 잠금을 설정하면 Google에도 엔드투엔드 암호화로 백업됩니다.',
+  identity_backup_unavailable:
+    '이 휴대폰에서는 사용할 수 없습니다(Google Play 서비스 필요). 대신 복구 키를 저장하세요.',
+  identity_backup_paused: '일시 중지됨: 백업에 다른 신원이 있습니다(아래 참조).',
+  identity_backup_unconfirmed: '지금은 백업을 확인하지 못했습니다. 다음 실행 시 다시 시도합니다.',
+  identity_other_warn: '백업에 다른 신원({other})이 있습니다. 결제한 신원이 그쪽이라면 전환하세요.',
+  identity_other_warn_with_current:
+    '백업에 이 기기({current})와 다른 신원({other})이 있습니다. 결제한 신원이 그쪽이라면 전환하세요.',
+  identity_switch_to_it: '그 신원으로 전환',
+  identity_keep_this: '현재 신원 유지',
+  identity_show_key: '복구 키 보기',
+  identity_hide_key: '복구 키 숨기기',
+  identity_key_keep_private:
+    '이 키를 가진 사람은 누구나 이 신원과 그 프리미엄을 얻습니다. 비공개로 보관하세요. 비밀번호 관리자에 두는 것이 좋습니다. 어떤 휴대폰, 태블릿, 컴퓨터에서도 복원할 수 있으며, 한 번에 기기 하나에서 쓰거나 서로 다른 국가에 연결된 기기에서 쓰는 것이 가장 좋습니다.',
+  identity_save_share: '저장 또는 공유…',
+  identity_restore_open: '복구 키로 복원',
+  identity_restore_close: '복원 취소',
+  identity_key_label: '복구 키',
+  identity_key_placeholder: 'CVPN-…',
+  identity_restore_action: '복원',
+  identity_restoring: '복원하는 중…',
+  identity_cancel: '취소',
+  identity_off_title: '백업을 끌까요?',
+  identity_off_body:
+    '백업이 삭제됩니다. 그 후 앱을 삭제하면, 복구 키를 저장하지 않은 한 이 신원과 그에 연결된 프리미엄을 되살릴 수 없습니다.',
+  identity_off_action: '끄기',
+  identity_restore_title: '이 신원을 복원할까요?',
+  identity_restore_body: '이 기기가 신원 {next}(으)로 전환되고 VPN 연결이 해제됩니다.',
+  identity_restore_body_with_current:
+    '이 기기가 신원 {next}(으)로 전환되고 VPN 연결이 해제됩니다. 현재 신원({current})에 결제된 프리미엄은 그 신원에 남습니다. 프리미엄이 있다면 먼저 그 복구 키를 저장하세요.',
+  identity_restored_ok: '복원했습니다. 이 신원의 프리미엄은 1분 안에 표시됩니다.',
+  identity_switch_title: '신원을 전환할까요?',
+  identity_switch_body: '이 기기가 백업된 신원 {other}(으)로 전환되고 VPN 연결이 해제됩니다.',
+  identity_switch_body_with_current:
+    '이 기기가 백업된 신원 {other}(으)로 전환되고 VPN 연결이 해제됩니다. 현재 신원({current})에 프리미엄이 있다면 먼저 그 복구 키를 저장하세요.',
+  identity_switch_action: '전환',
+  identity_switched_ok: '전환했습니다. 이 신원의 프리미엄은 1분 안에 표시됩니다.',
+  identity_replace_title: '백업을 교체할까요?',
+  identity_replace_body:
+    '백업된 신원 {other}은(는) 더 이상 백업되지 않습니다. 그 복구 키가 없다면 그 신원의 프리미엄은 사라집니다.',
+  identity_replace_action: '교체',
+  identity_replaced_ok: '이제 이 신원이 백업되었습니다.',
+  disclosure_title: '연결하기 전에',
+  disclosure_done: '완료',
+  disclosure_lede:
+    'CumulusVPN은 탈중앙화 VPN입니다. 서비스를 사용하기 전에, 무엇을 수집하고 어떻게 사용하는지 빠짐없이 정확하게 알려 드립니다.',
+  disclosure_collect_title: '수집하는 정보',
+  disclosure_collect_1: '활동, 트래픽, DNS, 연결 로그를 남기지 않습니다. 절대로.',
+  disclosure_collect_2: '계정, 이메일 주소, 전화번호가 필요 없습니다. 신원은 키 하나일 뿐입니다.',
+  disclosure_collect_3: '이 앱에는 타사 분석, 광고, 추적 SDK가 포함되어 있지 않습니다.',
+  disclosure_device_title: '이 기기에만 남는 정보',
+  disclosure_device_1:
+    'WireGuard 키 쌍은 이 기기에서 생성됩니다. 개인 키는 저희에게도, 어떤 게이트웨이에도 전송되지 않습니다.',
+  disclosure_device_backup_ios:
+    '키 사본이 이 iPhone의 키체인에 보관되므로, 앱을 삭제하고 다시 설치해도 신원과 요금제가 유지됩니다. 설정에서 끌 수 있습니다.',
+  disclosure_device_backup_android:
+    '키 사본이 Google Block Store에 백업됩니다. 화면 잠금으로 엔드투엔드 암호화되어 Google도 저희도 읽을 수 없으며, 앱을 다시 설치하거나 새 휴대폰으로 옮겨도 신원과 요금제가 유지됩니다. 설정에서 끌 수 있습니다.',
+  disclosure_device_3: '환경설정, 즐겨찾는 국가, 캐시된 게이트웨이 목록은 기기에만 저장됩니다.',
+  disclosure_gateway_title: '게이트웨이가 반드시 보게 되는 정보',
+  disclosure_gateway_1:
+    'IP 주소와 암호화된 패킷. 트래픽을 당신에게 전달하려면 피할 수 없는 정보입니다.',
+  disclosure_gateway_2:
+    'IP 주소와 패킷은 세션을 전달하는 데에만 사용되며, 세션이 끝나면 보관되지 않습니다.',
+  disclosure_gateway_3: '게이트웨이는 저희가 아니라 독립적인 Flux 노드 운영자가 운영합니다.',
+  disclosure_plan_title: '내 요금제',
+  disclosure_plan_1:
+    '프리미엄은 선택 사항입니다. 앱에서 구독하면 결제는 전적으로 앱 스토어가 처리합니다. 저희는 카드 정보나 신원을 볼 수 없으며, 프리미엄을 잠금 해제하는 확인 정보만 받습니다.',
+  disclosure_plan_2:
+    '요금제는 공개 키만으로 확인합니다. 계정도, 이메일도 없으며 개인 정보를 저장하지 않습니다.',
+  disclosure_privacy_link: '개인정보 처리방침 전문 보기',
+  disclosure_continue: '계속',
+  disclosure_continue_label: 'CumulusVPN 계속하기',
+};
