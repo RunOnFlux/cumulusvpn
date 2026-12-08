@@ -29,4 +29,8 @@ RCT_EXTERN_METHOD(loadShared:(RCTPromiseResolveBlock)resolve
 RCT_EXTERN_METHOD(removeShared:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 
+// The device's preferred languages (BCP-47, most preferred first) for the i18n runtime.
+RCT_EXTERN_METHOD(preferredLanguages:(RCTPromiseResolveBlock)resolve
+                  rejecter:(RCTPromiseRejectBlock)reject)
+
 @end

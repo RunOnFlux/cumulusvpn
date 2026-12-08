@@ -1,5 +1,8 @@
 package com.cumulusvpn.identity
 
+import android.app.LocaleManager
+import android.os.Build
+import android.os.LocaleList
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -103,6 +106,40 @@ class CumulusIdentityModule(
         client.deleteBytes(request)
             .addOnSuccessListener { deleted -> promise.resolve(deleted == true) }
             .addOnFailureListener { e -> promise.reject("E_BACKUP", e.message, e) }
+    }
+
+    /**
+     * The device's preferred languages as BCP-47 tags, most preferred first, for the
+     * i18n runtime. API 33+: the per-app language (LocaleManager.applicationLocales)
+     * when the user chose one, else the system list. Older: the system list.
+     *
+     * Core locale code -> iOS lproj / Android values-* / Android locales_config:
+     *   pt -> pt-BR / values-pt / pt-BR;  zh -> zh-Hans / values-zh / zh-Hans;
+     *   id -> id / values-in / id;  nb -> nb / values-nb / nb;  others identical.
+     * The JS side (src/i18n) does the matching; this method only reports tags.
+     */
+    @ReactMethod
+    fun preferredLanguages(promise: Promise) {
+        try {
+            var locales: LocaleList = LocaleList.getDefault()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val app = reactApplicationContext
+                    .getSystemService(LocaleManager::class.java)
+                    ?.applicationLocales
+                if (app != null && !app.isEmpty) {
+                    locales = app
+                }
+            }
+            val out = Arguments.createArray()
+            for (tag in locales.toLanguageTags().split(",")) {
+                if (tag.isNotEmpty()) {
+                    out.pushString(tag)
+                }
+            }
+            promise.resolve(out)
+        } catch (e: Exception) {
+            promise.reject("E_LOCALE", e.message, e)
+        }
     }
 
     private companion object {

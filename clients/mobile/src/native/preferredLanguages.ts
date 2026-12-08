@@ -2,7 +2,8 @@
  * The device's preferred languages, in the user's order, as BCP-47 tags.
  *
  * Backed by `CumulusIdentity.preferredLanguages()` on the native side (iOS
- * `Locale.preferredLanguages`, Android `LocaleListCompat.getAdjustedDefault()`),
+ * `Locale.preferredLanguages` then the bundle localizations, Android the per-app
+ * `LocaleManager.applicationLocales` (API 33+) else `LocaleList.getDefault()`),
  * because Hermes' own locale is not reliable on either platform. Absent the
  * module or the method (Jest, an older native build) or when it rejects, this
  * resolves `[]` and the app falls back to English: a missing language list must
