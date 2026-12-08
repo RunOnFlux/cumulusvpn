@@ -83,6 +83,19 @@ export function checkCatalogParity(source: Catalog, target: Catalog, locale: Loc
     const msg = target[key];
     if (src === undefined || msg === undefined) continue;
 
+    // A plural source must stay a plural and a plain one a plain string: the
+    // count-based word choice (or its absence) is part of the key's contract.
+    if ((typeof src === 'string') !== (typeof msg === 'string')) {
+      problems.push(
+        `${locale}.${key}: ${
+          typeof src === 'string'
+            ? 'source is a plain string, translation is a plural'
+            : 'source is a plural, translation is a plain string'
+        }`,
+      );
+      continue;
+    }
+
     // The render check below assumes a well-formed plural, so a broken one
     // stops further checks on the key.
     if (typeof msg !== 'string') {

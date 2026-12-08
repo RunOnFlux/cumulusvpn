@@ -84,4 +84,20 @@ describe('checkCatalogParity', () => {
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain('de.a');
   });
+
+  it('flags a plural source key translated as a plain string', () => {
+    const target = { ...SOURCE, count: '{n} Knoten' };
+    const problems = checkCatalogParity(SOURCE, target, 'de');
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('de.count');
+    expect(problems[0]).toContain('plural');
+  });
+
+  it('flags a plain source key translated as a plural', () => {
+    const target = { ...SOURCE, plain: { one: 'Ort wählen', other: 'Orte wählen' } };
+    const problems = checkCatalogParity(SOURCE, target, 'de');
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('de.plain');
+    expect(problems[0]).toContain('plain string');
+  });
 });
