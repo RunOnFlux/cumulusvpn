@@ -1,6 +1,7 @@
 package com.cumulusvpn
 
 import android.app.Application
+import com.cumulusvpn.i18n.AppLocale
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
@@ -24,6 +25,8 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+    // Before React Native reads its layout direction (I18nManager.isRTL).
+    AppLocale.applyLayoutDirection(this)
     loadReactNative(this)
   }
 }

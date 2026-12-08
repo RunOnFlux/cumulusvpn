@@ -1,8 +1,6 @@
 package com.cumulusvpn.identity
 
-import android.app.LocaleManager
-import android.os.Build
-import android.os.LocaleList
+import com.cumulusvpn.i18n.AppLocale
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -121,15 +119,7 @@ class CumulusIdentityModule(
     @ReactMethod
     fun preferredLanguages(promise: Promise) {
         try {
-            var locales: LocaleList = LocaleList.getDefault()
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                val app = reactApplicationContext
-                    .getSystemService(LocaleManager::class.java)
-                    ?.applicationLocales
-                if (app != null && !app.isEmpty) {
-                    locales = app
-                }
-            }
+            val locales = AppLocale.preferred(reactApplicationContext)
             val out = Arguments.createArray()
             for (tag in locales.toLanguageTags().split(",")) {
                 if (tag.isNotEmpty()) {
