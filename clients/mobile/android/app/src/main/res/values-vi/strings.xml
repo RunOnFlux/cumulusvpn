@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">Đường hầm VPN đang hoạt động</string>
+    <string name="notif_multihop_active">Đường hầm multi-hop đang hoạt động</string>
+    <string name="notif_channel_vpn_status">Trạng thái VPN</string>
+</resources>

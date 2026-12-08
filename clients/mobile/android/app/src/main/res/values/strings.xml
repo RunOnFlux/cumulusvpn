@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">CumulusVPN</string>
+    <!-- VPN foreground-service notification. Translated in values-<q>/ (25 locales).
+         Locale code mapping, core code -> iOS lproj / Android values-* / locales_config:
+         pt -> pt-BR / values-pt / pt-BR; zh -> zh-Hans / values-zh / zh-Hans;
+         id -> id / values-in / id; nb -> nb / values-nb / nb. Others identical. -->
+    <string name="notif_tunnel_active">VPN tunnel active</string>
+    <string name="notif_multihop_active">Multi-hop tunnel active</string>
+    <string name="notif_channel_vpn_status">VPN status</string>
 </resources>

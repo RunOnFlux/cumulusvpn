@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">อุโมงค์ VPN ทำงานอยู่</string>
+    <string name="notif_multihop_active">อุโมงค์ multi-hop ทำงานอยู่</string>
+    <string name="notif_channel_vpn_status">สถานะ VPN</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">Tunnel ya VPN inatumika</string>
+    <string name="notif_multihop_active">Tunnel ya multi-hop inatumika</string>
+    <string name="notif_channel_vpn_status">Hali ya VPN</string>
+</resources>

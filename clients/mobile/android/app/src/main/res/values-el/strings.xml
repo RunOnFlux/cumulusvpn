@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">Το τούνελ VPN είναι ενεργό</string>
+    <string name="notif_multihop_active">Το τούνελ multi-hop είναι ενεργό</string>
+    <string name="notif_channel_vpn_status">Κατάσταση VPN</string>
+</resources>

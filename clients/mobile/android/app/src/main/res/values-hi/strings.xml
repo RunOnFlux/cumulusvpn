@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">VPN टनल सक्रिय है</string>
+    <string name="notif_multihop_active">मल्टी-हॉप टनल सक्रिय है</string>
+    <string name="notif_channel_vpn_status">VPN स्थिति</string>
+</resources>

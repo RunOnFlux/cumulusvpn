@@ -12,6 +12,7 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import com.cumulusvpn.R
 import com.cumulusvpn.wgnest.wgmobile.Wgmobile
 
 /**
@@ -397,10 +398,13 @@ class CumulusObfsVpnService : VpnService() {
     }
 
     private fun startForegroundNotification() {
+        // On API 33+ the service context already resolves the per-app language
+        // (LocaleManager), so getString() returns the user's chosen locale; below that
+        // it follows the system locale. The text is built when the notification is posted.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
                 NOTIF_CHANNEL,
-                "VPN status",
+                getString(R.string.notif_channel_vpn_status),
                 NotificationManager.IMPORTANCE_LOW,
             )
             getSystemService(NotificationManager::class.java)?.createNotificationChannel(ch)
@@ -412,7 +416,7 @@ class CumulusObfsVpnService : VpnService() {
         }
         val notif = NotificationCompat.Builder(this, NOTIF_CHANNEL)
             .setContentTitle("CumulusVPN")
-            .setContentText(notifText.ifBlank { "VPN tunnel active" })
+            .setContentText(notifText.ifBlank { getString(R.string.notif_tunnel_active) })
             .setSmallIcon(applicationInfo.icon)
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
