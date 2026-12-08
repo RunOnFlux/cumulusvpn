@@ -15,8 +15,14 @@ import {
   View,
 } from 'react-native';
 import { gatewayQuality } from '@cumulusvpn/core';
-import type { RouteStyle } from '@cumulusvpn/core';
+import type { Locale, RouteStyle } from '@cumulusvpn/core';
 import type { Country } from '../lib/gateways';
+import { countryName } from '../i18n/countries';
+import { formatNumber } from '../i18n/format';
+import { useI18n } from '../i18n/I18nProvider';
+import type { I18n } from '../i18n/I18nProvider';
+import type { MessageKey } from '../i18n';
+import { qualityKey } from '../i18n/quality';
 import type { VpnActions, VpnModel } from '../state/useVpn';
 import { Orb } from '../components/Orb';
 import { TierPill } from '../components/TierPill';
@@ -44,18 +50,18 @@ interface Props {
 /** The multi-hop route styles offered in the UI (excludes single-hop). */
 const MULTIHOP_STYLES: readonly {
   readonly style: Extract<RouteStyle, `multihop-${string}`>;
-  readonly title: string;
-  readonly sub: string;
+  readonly titleKey: MessageKey;
+  readonly subKey: MessageKey;
 }[] = [
   {
     style: 'multihop-same-country',
-    title: 'Balanced — same country',
-    sub: 'Entry ≠ exit, one jurisdiction · ~1.3–1.6× ping',
+    titleKey: 'connect_mh_balanced_title',
+    subKey: 'connect_mh_balanced_sub',
   },
   {
     style: 'multihop-cross-jurisdiction',
-    title: 'Max privacy — cross-jurisdiction',
-    sub: 'Two countries, two operators · highest ping',
+    titleKey: 'connect_mh_max_title',
+    subKey: 'connect_mh_max_sub',
   },
 ];
 
@@ -67,6 +73,8 @@ export function ConnectScreen({
   onOpenExit,
   onOpenSettings,
 }: Props): React.JSX.Element {
+  const i18n = useI18n();
+  const { t, locale } = i18n;
   const connected = vpn.state === 'connected';
   // No explicit single-hop location chosen → Automatic (route to the nearest).
   const auto = vpn.selected === null;
@@ -82,7 +90,8 @@ export function ConnectScreen({
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [connected]);
-  const elapsed = vpn.connectedSince ? formatDuration(now - vpn.connectedSince) : null;
+  const elapsed = vpn.connectedSince ? formatDuration(now - vpn.connectedSince, i18n) : null;
+  const protectedLine = elapsed ? t('connect_protected_for', { elapsed }) : t('connect_protected');
 
   return (
     <ScrollView
@@ -98,7 +107,9 @@ export function ConnectScreen({
             <Pressable
               onPress={onOpenUpgrade}
               accessibilityRole="button"
-              accessibilityLabel={vpn.tier === 'premium' ? 'View your plan' : 'Upgrade to Premium'}
+              accessibilityLabel={
+                vpn.tier === 'premium' ? t('connect_tier_view_plan') : t('connect_tier_upgrade')
+              }
               hitSlop={8}
             >
               <TierPill tier={vpn.tier} />
@@ -122,40 +133,40 @@ export function ConnectScreen({
           /* Multi-hop: show the real entry → exit route + both gateway IPs. */
           <View style={styles.loc}>
             <Text style={styles.route}>
-              {vpn.activeEntry.flag} {vpn.activeEntry.name}
+              {vpn.activeEntry.flag} {countryName(vpn.activeEntry.code, locale)}
               <Text style={styles.routeArrow}>{'  →  '}</Text>
-              {vpn.activeExit.flag} {vpn.activeExit.name}
+              {vpn.activeExit.flag} {countryName(vpn.activeExit.code, locale)}
             </Text>
             <Text style={styles.ip}>
-              Entry {vpn.activeEntry.city} · {vpn.activeEntry.ip}
+              {t('connect_route_entry', { city: vpn.activeEntry.city, ip: vpn.activeEntry.ip })}
             </Text>
             <Text style={styles.ip}>
-              Exit {vpn.activeExit.city} · {vpn.activeExit.ip}
+              {t('connect_route_exit', { city: vpn.activeExit.city, ip: vpn.activeExit.ip })}
             </Text>
-            <Text style={styles.ip}>{elapsed ? `Protected · ${elapsed}` : 'Protected'}</Text>
+            <Text style={styles.ip}>{protectedLine}</Text>
             {/* docs/17 §8: with split rules active, the user must never be
                 unsure whether they are fully protected — say so persistently. */}
-            {vpn.splitActive && <Text style={styles.splitOn}>Split tunneling on</Text>}
+            {vpn.splitActive && <Text style={styles.splitOn}>{t('connect_split_on')}</Text>}
           </View>
         ) : connected && vpn.activeEntry ? (
           /* Single-hop: the entry gateway is also the egress. */
           <View style={styles.loc}>
             <Text style={styles.flag}>{vpn.activeEntry.flag}</Text>
-            <Text style={styles.country}>{vpn.activeEntry.name}</Text>
+            <Text style={styles.country}>{countryName(vpn.activeEntry.code, locale)}</Text>
             <Text style={styles.ip}>
               {vpn.activeEntry.city} · {vpn.activeEntry.ip}
             </Text>
-            <Text style={styles.ip}>{elapsed ? `Protected · ${elapsed}` : 'Protected'}</Text>
+            <Text style={styles.ip}>{protectedLine}</Text>
             {/* docs/17 §8: with split rules active, the user must never be
                 unsure whether they are fully protected — say so persistently. */}
-            {vpn.splitActive && <Text style={styles.splitOn}>Split tunneling on</Text>}
+            {vpn.splitActive && <Text style={styles.splitOn}>{t('connect_split_on')}</Text>}
           </View>
         ) : (
           <View style={styles.loc}>
             <Text style={styles.notConnected}>
               {vpn.booting || (vpn.discovering && vpn.countries.length === 0)
-                ? 'Finding fastest servers…'
-                : 'Not connected'}
+                ? t('connect_finding_servers')
+                : t('connect_not_connected')}
             </Text>
           </View>
         )}
@@ -163,13 +174,23 @@ export function ConnectScreen({
         {connected ? (
           <>
             <View style={styles.statRow}>
-              <Stat k="Download" v={`${formatBytes(vpn.speed.down)}/s`} />
-              <Stat k="Upload" v={`${formatBytes(vpn.speed.up)}/s`} />
-              <Stat k="Ping" v={vpn.pingMs === null ? '—' : `${vpn.pingMs} ms`} />
+              <Stat k={t('connect_stat_download')} v={formatSpeed(vpn.speed.down, locale)} />
+              <Stat k={t('connect_stat_upload')} v={formatSpeed(vpn.speed.up, locale)} />
+              <Stat
+                k={t('connect_stat_ping')}
+                v={
+                  vpn.pingMs === null
+                    ? '—'
+                    : t('common_ping_ms', { n: formatNumber(vpn.pingMs, locale) })
+                }
+              />
             </View>
             {vpn.status ? (
               <Text style={styles.dataLine}>
-                Data used ↓ {formatBytes(vpn.status.rxBytes)} · ↑ {formatBytes(vpn.status.txBytes)}
+                {t('connect_data_used', {
+                  down: formatBytes(vpn.status.rxBytes, locale),
+                  up: formatBytes(vpn.status.txBytes, locale),
+                })}
               </Text>
             ) : null}
           </>
@@ -179,7 +200,7 @@ export function ConnectScreen({
         {vpn.discovering && vpn.countries.length > 0 ? (
           <View style={styles.updating}>
             <ActivityIndicator size="small" color={color.inkFaint} />
-            <Text style={styles.updatingText}>Updating servers from the Flux network…</Text>
+            <Text style={styles.updatingText}>{t('connect_updating_servers')}</Text>
           </View>
         ) : null}
       </View>
@@ -210,14 +231,18 @@ export function ConnectScreen({
           <Text style={styles.locBtnFlag}>{auto ? '⚡' : (target?.flag ?? '🌐')}</Text>
           <View style={styles.locBtnMeta}>
             <Text style={styles.locBtnTitle}>
-              {auto ? 'Automatic' : (target?.name ?? 'Choose location')}
+              {auto
+                ? t('connect_location_auto')
+                : target
+                  ? countryName(target.code, locale)
+                  : t('connect_location_choose')}
             </Text>
             {/* Ping / load / quality of the BEST node behind this row (see
                 `bestOf` in lib/gateways) — a multi-city country reports the
                 best it can actually give you, so the main screen is enough to
                 choose from without opening the picker. */}
             <Text style={styles.locBtnSub}>
-              {target ? locationSummary(target, auto) : 'Tap to pick a country'}
+              {target ? locationSummary(target, auto, i18n) : t('connect_location_tap_to_pick')}
             </Text>
           </View>
           <Text style={styles.chev}>›</Text>
@@ -262,13 +287,13 @@ export function ConnectScreen({
         >
           {busy
             ? vpn.state === 'disconnecting'
-              ? 'Disconnecting…'
-              : 'Connecting…'
+              ? t('connect_btn_disconnecting')
+              : t('connect_btn_connecting')
             : connected
-              ? 'Disconnect'
+              ? t('connect_btn_disconnect')
               : vpn.blocked
-                ? 'Reconnect'
-                : 'Connect'}
+                ? t('connect_btn_reconnect')
+                : t('connect_btn_connect')}
         </Text>
       </Pressable>
 
@@ -293,6 +318,7 @@ function ModeToggle({
   readonly onFast: () => void;
   readonly onMultihop: () => void;
 }): React.JSX.Element {
+  const { t } = useI18n();
   return (
     <View style={[styles.segment, disabled && styles.segmentDisabled]}>
       <Pressable
@@ -301,7 +327,9 @@ function ModeToggle({
         accessibilityRole="button"
         accessibilityState={{ selected: !multihop, disabled }}
       >
-        <Text style={[styles.segLabel, !multihop && styles.segLabelFast]}>Fast</Text>
+        <Text style={[styles.segLabel, !multihop && styles.segLabelFast]}>
+          {t('connect_mode_fast')}
+        </Text>
       </Pressable>
       <Pressable
         style={[styles.segBtn, multihop && styles.segBtnMulti]}
@@ -309,7 +337,9 @@ function ModeToggle({
         accessibilityRole="button"
         accessibilityState={{ selected: multihop, disabled }}
       >
-        <Text style={[styles.segLabel, multihop && styles.segLabelMulti]}>Multi-hop</Text>
+        <Text style={[styles.segLabel, multihop && styles.segLabelMulti]}>
+          {t('connect_mode_multihop')}
+        </Text>
       </Pressable>
     </View>
   );
@@ -330,6 +360,7 @@ function MultihopControls({
   readonly onOpenEntry: () => void;
   readonly onOpenExit: () => void;
 }): React.JSX.Element {
+  const { t } = useI18n();
   return (
     <View style={styles.mhWrap}>
       {/* Route-style chooser */}
@@ -347,8 +378,8 @@ function MultihopControls({
               {active ? <View style={styles.radioDot} /> : null}
             </View>
             <View style={styles.styleMeta}>
-              <Text style={styles.styleTitle}>{opt.title}</Text>
-              <Text style={styles.styleSub}>{opt.sub}</Text>
+              <Text style={styles.styleTitle}>{t(opt.titleKey)}</Text>
+              <Text style={styles.styleSub}>{t(opt.subKey)}</Text>
             </View>
           </Pressable>
         );
@@ -357,16 +388,14 @@ function MultihopControls({
       {/* Entry → Exit pickers (reuse CountryPickerScreen via the parent). */}
       <View style={styles.hopRow}>
         <HopButton
-          role="Entry"
+          roleKey="connect_hop_entry"
           country={vpn.entry}
-          hint="sees your IP"
           onPress={disabled ? undefined : onOpenEntry}
         />
         <Text style={styles.hopArrow}>→</Text>
         <HopButton
-          role="Exit"
+          roleKey="connect_hop_exit"
           country={vpn.exit}
-          hint="sees your dest"
           onPress={disabled ? undefined : onOpenExit}
         />
       </View>
@@ -375,35 +404,29 @@ function MultihopControls({
           but it is a preference, not a per-route pick). */}
 
       {/* Honest tradeoff (docs/11 §Performance). */}
-      <Text style={styles.tradeoff}>
-        Slower — expect roughly 2× ping and lower peak speed. In return, no single server sees both
-        who you are and where you go.
-      </Text>
+      <Text style={styles.tradeoff}>{t('connect_mh_tradeoff')}</Text>
     </View>
   );
 }
 
 /** One end of the route (entry or exit) as a compact picker button. */
 function HopButton({
-  role,
+  roleKey,
   country,
-  hint,
   onPress,
 }: {
-  readonly role: string;
+  readonly roleKey: MessageKey;
   readonly country: Country | null;
-  readonly hint: string;
   readonly onPress?: (() => void) | undefined;
 }): React.JSX.Element {
+  const { t, locale } = useI18n();
   return (
     <Pressable style={styles.hopBtn} onPress={onPress} accessibilityRole="button">
-      <Text style={styles.hopRole}>
-        {role} · {hint}
-      </Text>
+      <Text style={styles.hopRole}>{t(roleKey)}</Text>
       <View style={styles.hopMain}>
         <Text style={styles.hopFlag}>{country?.flag ?? '🎯'}</Text>
         <Text style={styles.hopName} numberOfLines={1}>
-          {country?.name ?? 'Auto'}
+          {country ? countryName(country.code, locale) : t('connect_hop_auto')}
         </Text>
       </View>
       {/* Name the city when this hop is pinned to one (a location id carries
@@ -436,21 +459,22 @@ function KillSwitchRow({
   readonly onToggle: (value: boolean) => void;
   readonly onOpenSettings: () => void;
 }): React.JSX.Element {
+  const { t } = useI18n();
   const isAndroid = Platform.OS === 'android';
   const sub = enabled
     ? isAndroid
-      ? 'On — blocks all traffic if the VPN drops. Also turn on “Block connections without VPN” to stay protected when the app is closed'
-      : 'On — blocks all traffic if the VPN drops'
-    : 'Blocks all traffic if the VPN ever drops';
+      ? t('connect_ks_sub_on_android')
+      : t('connect_ks_sub_on')
+    : t('connect_ks_sub_off');
   return (
     <View style={[styles.ksRow, disabled && styles.ksRowDisabled]}>
       <Text style={styles.ksIcon}>🛡️</Text>
       <View style={styles.ksMeta}>
-        <Text style={styles.ksTitle}>Kill switch</Text>
+        <Text style={styles.ksTitle}>{t('connect_ks_title')}</Text>
         <Text style={styles.ksSub}>{sub}</Text>
         {enabled && isAndroid ? (
           <Pressable onPress={onOpenSettings} accessibilityRole="link" hitSlop={6}>
-            <Text style={styles.ksLink}>Open VPN settings ›</Text>
+            <Text style={styles.ksLink}>{t('connect_ks_open_settings')}</Text>
           </Pressable>
         ) : null}
       </View>
@@ -464,25 +488,30 @@ function KillSwitchRow({
  * retries a route. Says so plainly, with the one way out that lifts the block.
  */
 function BlockedNotice({ onDisconnect }: { readonly onDisconnect: () => void }): React.JSX.Element {
+  const { t } = useI18n();
   return (
     <View style={styles.blocked} accessibilityRole="alert">
-      <Text style={styles.blockedTitle}>Internet blocked by the kill switch</Text>
-      <Text style={styles.blockedSub}>
-        The VPN connection was lost. Nothing is sent outside the VPN while CumulusVPN keeps trying
-        to reconnect.
-      </Text>
+      <Text style={styles.blockedTitle}>{t('connect_blocked_title')}</Text>
+      <Text style={styles.blockedSub}>{t('connect_blocked_sub')}</Text>
       <Pressable onPress={onDisconnect} accessibilityRole="button" hitSlop={6}>
-        <Text style={styles.blockedLink}>Disconnect and turn the VPN off ›</Text>
+        <Text style={styles.blockedLink}>{t('connect_blocked_disconnect')}</Text>
       </Pressable>
     </View>
   );
 }
 
 function UpgradeLine({ onPress }: { readonly onPress: () => void }): React.JSX.Element {
+  const { rich } = useI18n();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" style={styles.upsell}>
       <Text style={styles.upsellText}>
-        Free · 100 KB/s — <Text style={styles.upsellAccent}>Go Premium for full speed ›</Text>
+        {rich('connect_upsell', {
+          accent: (label) => (
+            <Text style={styles.upsellAccent} key="accent">
+              {label}
+            </Text>
+          ),
+        })}
       </Text>
     </Pressable>
   );
@@ -497,11 +526,11 @@ function Stat({ k, v }: { readonly k: string; readonly v: string }): React.JSX.E
   );
 }
 
-function formatBytes(n: number): string {
+function formatBytes(n: number, locale: Locale): string {
   if (n < 1024) {
     // Round: speeds are fractional bytes/sec, so `${n}` would print a long tail
     // of decimals (e.g. "523.7481 B/s").
-    return `${Math.round(n)} B`;
+    return `${formatNumber(Math.round(n), locale)} B`;
   }
   const units = ['KB', 'MB', 'GB', 'TB'];
   let v = n / 1024;
@@ -510,22 +539,29 @@ function formatBytes(n: number): string {
     v /= 1024;
     i += 1;
   }
-  return `${v.toFixed(1)} ${units[i]}`;
+  return `${formatNumber(v, locale, 1)} ${units[i]}`;
 }
 
-/** Compact elapsed duration: "45s", "12m 03s", "2h 09m". */
-function formatDuration(ms: number): string {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
+/** A transfer speed, e.g. "1.2 MB/s". */
+function formatSpeed(bytesPerSecond: number, locale: Locale): string {
+  return `${formatBytes(bytesPerSecond, locale)}/s`;
+}
+
+/** Compact elapsed duration: "45s", "12m 03s", "2h 09m" (digits in the locale's own script). */
+function formatDuration(ms: number, { t, locale }: Pick<I18n, 't' | 'locale'>): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const zero = formatNumber(0, locale);
+  const two = (n: number): string => (n < 10 ? zero : '') + formatNumber(n, locale);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const sec = total % 60;
   if (h > 0) {
-    return `${h}h ${String(m).padStart(2, '0')}m`;
+    return t('connect_duration_hours', { h: formatNumber(h, locale), m: two(m) });
   }
   if (m > 0) {
-    return `${m}m ${String(sec).padStart(2, '0')}s`;
+    return t('connect_duration_minutes', { m: formatNumber(m, locale), s: two(sec) });
   }
-  return `${sec}s`;
+  return t('connect_duration_seconds', { s: formatNumber(sec, locale) });
 }
 
 /**
@@ -533,15 +569,23 @@ function formatDuration(ms: number): string {
  * verdict — all from the best node behind the row. Automatic prefixes the
  * country it resolved to; an explicit pick leads with the city.
  */
-function locationSummary(target: Country, auto: boolean): string {
+function locationSummary(
+  target: Country,
+  auto: boolean,
+  { t, locale }: Pick<I18n, 't' | 'locale'>,
+): string {
   const q = gatewayQuality(target.latencyMs, target.best.load);
   // Same rule as the picker: no measurement, no verdict (see CountryPickerScreen).
   const measured = target.latencyMs !== null;
-  const verdict = measured ? q.label : 'Untested';
-  const ping = measured ? `${target.latencyMs}` : '—';
-  const head = auto ? `Nearest: ${target.name}` : target.city || target.name;
-  const nodes = target.nodeCount === 1 ? '1 node' : `${target.nodeCount} nodes`;
-  return `${head} · ${ping} ms · ${q.loadPct}% load · ${verdict} · ${nodes}`;
+  const name = countryName(target.code, locale);
+  const head = auto ? t('connect_location_nearest', { country: name }) : target.city || name;
+  return t('connect_location_summary', {
+    head,
+    ping: measured ? formatNumber(target.latencyMs, locale) : '—',
+    load: formatNumber(q.loadPct, locale),
+    verdict: t(measured ? qualityKey(q.tone) : 'quality_untested'),
+    nodes: t('common_node_count', { n: target.nodeCount }),
+  });
 }
 
 const styles = StyleSheet.create({

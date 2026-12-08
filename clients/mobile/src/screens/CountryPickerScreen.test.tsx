@@ -1,0 +1,107 @@
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { Text, TextInput } from 'react-native';
+import type { GatewayInfo } from '@cumulusvpn/core';
+import { CountryPickerScreen } from './CountryPickerScreen';
+import type { Country } from '../lib/gateways';
+import type { Locale } from '../i18n';
+import { withI18n } from '../test/withI18n';
+
+function country(code: string, name: string, city: string, over: Partial<Country> = {}): Country {
+  return {
+    id: code,
+    code,
+    flag: '🏳️',
+    name,
+    city,
+    nodeCount: 2,
+    best: { ip: '1.1.1.1', country: code, city, load: 0.5 } as unknown as GatewayInfo,
+    ips: ['1.1.1.1'],
+    latencyMs: 40,
+    ...over,
+  };
+}
+
+const countries = [
+  country('DE', 'Germany', 'Frankfurt'),
+  country('AT', 'Austria', 'Vienna', { nodeCount: 1, latencyMs: null }),
+  country('JP', 'Japan', 'Tokyo'),
+];
+
+const mounted: ReactTestRenderer[] = [];
+
+afterEach(() => {
+  // Unmount so the list's pending batch-render timers cannot fire after the test.
+  act(() => mounted.splice(0).forEach((r) => r.unmount()));
+});
+
+async function render(locale: Locale = 'en'): Promise<ReactTestRenderer> {
+  let r!: ReactTestRenderer;
+  await act(async () => {
+    r = create(
+      withI18n(
+        <CountryPickerScreen
+          countries={countries}
+          selectedCode={null}
+          onSelect={() => undefined}
+          onClose={() => undefined}
+          onRefresh={async () => undefined}
+          onSelectAuto={() => undefined}
+          favorites={[]}
+          onToggleFavorite={() => undefined}
+        />,
+        locale,
+      ),
+    );
+  });
+  mounted.push(r);
+  return r;
+}
+
+const texts = (r: ReactTestRenderer): string[] =>
+  r.root.findAllByType(Text).map((n) => [n.props.children].flat().join(''));
+
+async function search(r: ReactTestRenderer, query: string): Promise<void> {
+  await act(async () => {
+    r.root.findByType(TextInput).props.onChangeText(query);
+  });
+}
+
+describe('<CountryPickerScreen />', () => {
+  it('renders the English strings and row lines unchanged', async () => {
+    const r = await render();
+    const lines = texts(r);
+    expect(r.root.findByType(TextInput).props.placeholder).toBe('Search 3 countries…');
+    expect(lines).toContain('Choose location');
+    expect(lines).toContain('Automatic');
+    expect(lines).toContain('2 nodes · Frankfurt');
+    expect(lines).toContain('1 node · Vienna');
+    expect(lines).toContain('40 ms · 50% load');
+    expect(lines).toContain('— ms · 50% load');
+    expect(lines).toContain('Untested');
+  });
+
+  it('lists countries in the app language', async () => {
+    const lines = texts(await render('de'));
+    expect(lines).toContain('Deutschland');
+    expect(lines).toContain('Österreich');
+    expect(lines).not.toContain('Germany');
+  });
+
+  it('finds a country by its localized name without accents', async () => {
+    const r = await render('de');
+    await search(r, 'osterreich');
+    const lines = texts(r);
+    expect(lines).toContain('Österreich');
+    expect(lines).not.toContain('Deutschland');
+  });
+
+  it('still finds a country by its English name, its code and its city', async () => {
+    const r = await render('de');
+    await search(r, 'germany');
+    expect(texts(r)).toContain('Deutschland');
+    await search(r, 'jp');
+    expect(texts(r)).toContain('Japan');
+    await search(r, 'vienna');
+    expect(texts(r)).toContain('Österreich');
+  });
+});

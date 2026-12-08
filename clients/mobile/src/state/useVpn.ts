@@ -72,6 +72,7 @@ import {
   type RouteEndpoint,
 } from '../lib/gateways';
 import { solvePowFast } from '../lib/pow';
+import { countryName } from '../i18n/countries';
 import { UserFacingError, toUiError } from '../i18n/errors';
 import type { UiError } from '../i18n/errors';
 import { bundledDirectory } from '../lib/directory';
@@ -1302,7 +1303,6 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
           killSwitch,
           requireDistinctSubnet: nodeDiversity,
           notifDetails,
-          locale: localeRef.current,
           fetchImpl,
         });
         sessionUpRef.current = true;
@@ -1430,15 +1430,15 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
         try {
           // Android surfaces this label in the ongoing notification (blank
           // keeps the generic "tunnel active" text — the user's preference);
-          // iOS uses the country name as the VPN profile label in system
-          // Settings, unaffected by the Android-only setting.
-          // Task 7: countryName(code, locale)
+          // iOS uses the country name (in the app language) as the VPN profile
+          // label in system Settings, unaffected by the Android-only setting.
+          const countryLabel = countryName(target.code, localeRef.current);
           const tunnelName =
             Platform.OS === 'android'
               ? notifDetails
-                ? `${target.name} · ${localityOf(gw.city, gw.country)}`
+                ? `${countryLabel} · ${localityOf(gw.city, gw.country)}`
                 : ''
-              : target.name;
+              : countryLabel;
           await CumulusTunnel.startTunnel(wgConfig, tunnelName, killSwitch);
         } catch {
           // A native reject is a verdict on this transport, not the node — try
@@ -2065,8 +2065,6 @@ async function connectMultihop(args: {
   killSwitch: boolean;
   requireDistinctSubnet: boolean;
   notifDetails: boolean;
-  /** App language, for the localized VPN labels (Task 7: countryName(code, locale)). */
-  locale: Locale;
   /** Control-API fetch while the kill switch holds the session (iOS); else default. */
   fetchImpl: FetchImpl | undefined;
 }): Promise<{ entry: GatewayInfo; exit: GatewayInfo; splitApplied: boolean }> {
@@ -2175,8 +2173,8 @@ async function connectMultihop(args: {
 
   // Android surfaces this in the ongoing notification (blank = generic text,
   // per the user's preference); iOS keeps the short code form as the VPN
-  // profile label in system Settings.
-  // Task 7: countryName(code, locale)
+  // profile label in system Settings. Codes and cities read the same in every
+  // language, so this label is not localized.
   const label =
     Platform.OS === 'android'
       ? notifDetails

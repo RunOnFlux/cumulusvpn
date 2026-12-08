@@ -20,6 +20,10 @@ import {
 import { gatewayQuality } from '@cumulusvpn/core';
 import type { QualityTone } from '@cumulusvpn/core';
 import type { Country } from '../lib/gateways';
+import { countryName, foldForSearch, matchesCountryQuery } from '../i18n/countries';
+import { formatNumber } from '../i18n/format';
+import { useI18n } from '../i18n/I18nProvider';
+import { qualityKey } from '../i18n/quality';
 import { color, font, radius, space } from '../theme/tokens';
 
 /** Quality-tone → accent colour (green best … red busiest). */
@@ -74,6 +78,13 @@ export function CountryPickerScreen({
   onToggleFavorite,
   allowWholeCountry = false,
 }: Props): React.JSX.Element {
+  const { t, locale } = useI18n();
+  /** "12 ms · 20% load" (or "— ms" before the first ping). */
+  const qualitySub = (latencyMs: number | null, loadPct: number): string =>
+    t('picker_quality_sub', {
+      ping: latencyMs === null ? '—' : formatNumber(latencyMs, locale),
+      load: formatNumber(loadPct, locale),
+    });
   const [query, setQuery] = useState('');
   const [openCc, setOpenCc] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -121,20 +132,22 @@ export function CountryPickerScreen({
   // Level 1 list: countries filtered by the search, sorted A–Z, favourites
   // first. Declared before the level-2 early return so hook order is stable.
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = foldForSearch(query.trim());
+    // Country names match in the app language, in English and by ISO code;
+    // city names are English.
     const matched = q
       ? countries.filter(
           (c) =>
-            c.name.toLowerCase().includes(q) ||
-            c.city.toLowerCase().includes(q) ||
-            citiesFor(c.code).some((l) => l.city.toLowerCase().includes(q)),
+            matchesCountryQuery(c.code, q, locale) ||
+            foldForSearch(c.city).includes(q) ||
+            citiesFor(c.code).some((l) => foldForSearch(l.city).includes(q)),
         )
       : countries;
     const sorted = [...matched].sort((a, b) => a.name.localeCompare(b.name));
     const fav = sorted.filter((c) => favorites.includes(c.code));
     const rest = sorted.filter((c) => !favorites.includes(c.code));
     return [...fav, ...rest];
-  }, [countries, query, favorites, citiesFor]);
+  }, [countries, query, favorites, citiesFor, locale]);
 
   // ---- Level 2: cities of a country -------------------------------------
   if (openCc && twoLevel) {
@@ -153,16 +166,14 @@ export function CountryPickerScreen({
           >
             <Text style={styles.back}>‹</Text>
             <Text style={styles.title}>
-              {country?.flag} {country?.name ?? openCc}
+              {country?.flag} {country ? countryName(country.code, locale) : openCc}
             </Text>
           </Pressable>
           <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
-            <Text style={styles.done}>Done</Text>
+            <Text style={styles.done}>{t('picker_done')}</Text>
           </Pressable>
         </View>
-        <Text style={styles.sectionLabel}>
-          {cities.length} {cities.length === 1 ? 'city' : 'cities'}
-        </Text>
+        <Text style={styles.sectionLabel}>{t('picker_city_count', { n: cities.length })}</Text>
         <FlatList
           data={cities}
           keyExtractor={(c) => c.id}
@@ -173,14 +184,17 @@ export function CountryPickerScreen({
                 style={[styles.row, country.id === selectedCode && styles.rowSelected]}
                 onPress={() => select(country.id)}
                 accessibilityRole="button"
-                accessibilityLabel={`Any city in ${country.name}`}
+                accessibilityLabel={t('picker_any_city_in', {
+                  country: countryName(country.code, locale),
+                })}
               >
                 <View style={styles.cityDot} />
                 <View style={styles.meta}>
-                  <Text style={styles.name}>Any city</Text>
+                  <Text style={styles.name}>{t('picker_any_city')}</Text>
                   <Text style={styles.sub}>
-                    Whole country · best of {country.nodeCount}{' '}
-                    {country.nodeCount === 1 ? 'node' : 'nodes'}
+                    {t('picker_whole_country', {
+                      nodes: t('common_node_count', { n: country.nodeCount }),
+                    })}
                   </Text>
                 </View>
               </Pressable>
@@ -190,7 +204,7 @@ export function CountryPickerScreen({
             const q = gatewayQuality(item.latencyMs, item.best.load);
             const measured = item.latencyMs !== null;
             const toneColor = measured ? TONE_COLOR[q.tone] : color.inkFaint;
-            const toneLabel = measured ? q.label : 'Untested';
+            const toneLabel = t(measured ? qualityKey(q.tone) : 'quality_untested');
             return (
               <Pressable
                 style={[styles.row, item.id === selectedCode && styles.rowSelected]}
@@ -199,19 +213,15 @@ export function CountryPickerScreen({
               >
                 <View style={styles.cityDot} />
                 <View style={styles.meta}>
-                  <Text style={styles.name}>{item.city || item.name}</Text>
-                  <Text style={styles.sub}>
-                    {item.nodeCount} {item.nodeCount === 1 ? 'node' : 'nodes'}
-                  </Text>
+                  <Text style={styles.name}>{item.city || countryName(item.code, locale)}</Text>
+                  <Text style={styles.sub}>{t('common_node_count', { n: item.nodeCount })}</Text>
                 </View>
                 <View style={styles.qual}>
                   <View style={styles.qualTop}>
                     <View style={[styles.qualDot, { backgroundColor: toneColor }]} />
                     <Text style={[styles.qualLabel, { color: toneColor }]}>{toneLabel}</Text>
                   </View>
-                  <Text style={styles.qualSub}>
-                    {measured ? `${item.latencyMs} ms` : '— ms'} · {q.loadPct}% load
-                  </Text>
+                  <Text style={styles.qualSub}>{qualitySub(item.latencyMs, q.loadPct)}</Text>
                 </View>
               </Pressable>
             );
@@ -224,7 +234,7 @@ export function CountryPickerScreen({
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.title}>Choose location</Text>
+        <Text style={styles.title}>{t('picker_title')}</Text>
         <View style={styles.headerRight}>
           <Pressable
             onPress={busy ? undefined : () => void doRefresh()}
@@ -234,18 +244,18 @@ export function CountryPickerScreen({
             {busy ? (
               <ActivityIndicator size="small" color={color.cyan} />
             ) : (
-              <Text style={styles.retest}>↻ Re-test</Text>
+              <Text style={styles.retest}>{t('picker_retest')}</Text>
             )}
           </Pressable>
           <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
-            <Text style={styles.done}>Done</Text>
+            <Text style={styles.done}>{t('picker_done')}</Text>
           </Pressable>
         </View>
       </View>
 
       <TextInput
         style={styles.search}
-        placeholder={`Search ${countries.length} countries…`}
+        placeholder={t('picker_search_placeholder', { n: countries.length })}
         placeholderTextColor={color.inkFaint}
         value={query}
         onChangeText={setQuery}
@@ -273,16 +283,14 @@ export function CountryPickerScreen({
             >
               <Text style={styles.flag}>⚡</Text>
               <View style={styles.meta}>
-                <Text style={styles.name}>Automatic</Text>
-                <Text style={styles.sub}>Pick the nearest, least-busy node for me</Text>
+                <Text style={styles.name}>{t('picker_auto_title')}</Text>
+                <Text style={styles.sub}>{t('picker_auto_sub')}</Text>
               </View>
               {selectedCode === null ? <Text style={styles.autoCheck}>✓</Text> : null}
             </Pressable>
           ) : undefined
         }
-        ListEmptyComponent={
-          <Text style={styles.empty}>No gateways reachable — pull to refresh.</Text>
-        }
+        ListEmptyComponent={<Text style={styles.empty}>{t('picker_empty')}</Text>}
         renderItem={({ item }) => {
           const cityCount = twoLevel ? citiesFor(item.code).length : 0;
           const drillable = cityCount > 1;
@@ -292,7 +300,7 @@ export function CountryPickerScreen({
           // "Untested" instead — this list exists to be trusted when choosing.
           const measured = item.latencyMs !== null;
           const toneColor = measured ? TONE_COLOR[q.tone] : color.inkFaint;
-          const toneLabel = measured ? q.label : 'Untested';
+          const toneLabel = t(measured ? qualityKey(q.tone) : 'quality_untested');
           const pinned = favorites.includes(item.code);
           return (
             <Pressable
@@ -303,18 +311,24 @@ export function CountryPickerScreen({
               <Pressable
                 onPress={() => onToggleFavorite(item.code)}
                 accessibilityRole="button"
-                accessibilityLabel={pinned ? 'Unpin' : 'Pin'}
+                accessibilityLabel={pinned ? t('picker_unpin') : t('picker_pin')}
                 hitSlop={8}
               >
                 <Text style={[styles.star, pinned && styles.starOn]}>{pinned ? '★' : '☆'}</Text>
               </Pressable>
               <Text style={styles.flag}>{item.flag}</Text>
               <View style={styles.meta}>
-                <Text style={styles.name}>{item.name}</Text>
+                <Text style={styles.name}>{countryName(item.code, locale)}</Text>
                 <Text style={styles.sub}>
                   {drillable
-                    ? `${cityCount} cities · ${item.nodeCount} ${item.nodeCount === 1 ? 'node' : 'nodes'}`
-                    : `${item.nodeCount} ${item.nodeCount === 1 ? 'node' : 'nodes'} · ${item.city}`}
+                    ? t('picker_row_multi', {
+                        cities: t('picker_city_count', { n: cityCount }),
+                        nodes: t('common_node_count', { n: item.nodeCount }),
+                      })
+                    : t('picker_row_single', {
+                        nodes: t('common_node_count', { n: item.nodeCount }),
+                        city: item.city,
+                      })}
                 </Text>
               </View>
               {/* Quality on EVERY row, multi-city included. A drillable row used
@@ -330,9 +344,7 @@ export function CountryPickerScreen({
                   <View style={[styles.qualDot, { backgroundColor: toneColor }]} />
                   <Text style={[styles.qualLabel, { color: toneColor }]}>{toneLabel}</Text>
                 </View>
-                <Text style={styles.qualSub}>
-                  {measured ? `${item.latencyMs} ms` : '— ms'} · {q.loadPct}% load
-                </Text>
+                <Text style={styles.qualSub}>{qualitySub(item.latencyMs, q.loadPct)}</Text>
               </View>
               {/* Always occupy the chevron column, draw the glyph only when the
                   row drills into cities. Rendering it conditionally made the

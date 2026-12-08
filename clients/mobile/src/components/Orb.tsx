@@ -9,6 +9,8 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { color, font } from '../theme/tokens';
+import type { MessageKey } from '../i18n';
+import { useI18n } from '../i18n/I18nProvider';
 import type { TunnelState } from '../native/CumulusTunnel';
 
 interface Props {
@@ -16,24 +18,26 @@ interface Props {
   readonly onPress: () => void;
 }
 
-function label(state: TunnelState): string {
+function labelKey(state: TunnelState): MessageKey {
   switch (state) {
     case 'connected':
-      return 'Connected';
+      return 'orb_connected';
     case 'connecting':
-      return 'Connecting…';
+      return 'orb_connecting';
     case 'reasserting':
-      return 'Reconnecting…';
+      return 'orb_reconnecting';
     case 'disconnecting':
-      return 'Disconnecting…';
+      return 'orb_disconnecting';
     case 'error':
-      return 'Tap to retry';
+      return 'orb_retry';
     default:
-      return 'Tap to connect';
+      return 'orb_tap_to_connect';
   }
 }
 
 export function Orb({ state, onPress }: Props): React.JSX.Element {
+  const { t } = useI18n();
+  const label = t(labelKey(state));
   const on = state === 'connected';
   const busy = state === 'connecting' || state === 'reasserting' || state === 'disconnecting';
   const pulse = useRef(new Animated.Value(0)).current;
@@ -76,7 +80,7 @@ export function Orb({ state, onPress }: Props): React.JSX.Element {
   const arcColor = state === 'disconnecting' ? '#9FB2C4' : color.cyan;
 
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label(state)}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
       <Animated.View style={[styles.orb, { transform: [{ scale }] }]}>
         <View style={[styles.ring, { borderColor: glowColor }, on && styles.ringOn]} />
         {busy && (
@@ -89,7 +93,7 @@ export function Orb({ state, onPress }: Props): React.JSX.Element {
         )}
         <View style={[styles.core, on ? styles.coreOn : styles.coreOff]}>
           <PowerGlyph color={on ? color.cyan : '#9FB2C4'} />
-          <Text style={[styles.state, { color: on ? color.cyan : '#9FB2C4' }]}>{label(state)}</Text>
+          <Text style={[styles.state, { color: on ? color.cyan : '#9FB2C4' }]}>{label}</Text>
         </View>
       </Animated.View>
     </Pressable>

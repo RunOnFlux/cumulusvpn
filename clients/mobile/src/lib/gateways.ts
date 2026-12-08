@@ -10,6 +10,7 @@ import { discoverGateways, gatewayQuality, pingGateway } from '@cumulusvpn/core'
 import type { GatewayInfo } from '@cumulusvpn/core';
 import { bundledSpecs, seedNodeIps } from './directory';
 import { SCREENSHOT_MODE, demoLatency } from './screenshot';
+import { EN_COUNTRY_NAMES } from './countryNamesEn';
 
 /** Latency band that drives the coloured dot in the picker (mockup g/y/r). */
 export type LatencyBand = 'good' | 'ok' | 'slow';
@@ -46,42 +47,7 @@ export interface Country {
   readonly latencyMs: number | null;
 }
 
-/**
- * ISO code → display name for the whole planned fleet (beta + GA, per
- * deploy/countries.yaml). Any `cumulusvpn<cc>` spec is auto-discovered, so this
- * only needs the display name; an unknown code falls back to the raw code.
- */
-const COUNTRY_NAMES: Readonly<Record<string, string>> = {
-  // Beta
-  US: 'United States',
-  CA: 'Canada',
-  DE: 'Germany',
-  NL: 'Netherlands',
-  FR: 'France',
-  GB: 'United Kingdom',
-  CZ: 'Czechia',
-  PL: 'Poland',
-  SG: 'Singapore',
-  JP: 'Japan',
-  AU: 'Australia',
-  BR: 'Brazil',
-  // GA additions
-  ES: 'Spain',
-  IT: 'Italy',
-  SE: 'Sweden',
-  CH: 'Switzerland',
-  AT: 'Austria',
-  FI: 'Finland',
-  MX: 'Mexico',
-  KR: 'South Korea',
-  IN: 'India',
-  ZA: 'South Africa',
-  // Scale additions
-  RU: 'Russia',
-  MY: 'Malaysia',
-  HK: 'Hong Kong',
-  AE: 'United Arab Emirates',
-};
+export { EN_COUNTRY_NAMES };
 
 /**
  * Representative datacenter city per country — a cosmetic fallback for when a
@@ -144,7 +110,7 @@ export function routeEndpoint(gw: GatewayInfo): RouteEndpoint {
   return {
     code: gw.country,
     flag: flagEmoji(gw.country),
-    name: COUNTRY_NAMES[gw.country] ?? gw.country,
+    name: EN_COUNTRY_NAMES[gw.country] ?? gw.country,
     city: localityOf(gw.city, gw.country),
     ip: gw.ip,
     controlUrl: gw.controlUrl,
@@ -239,7 +205,7 @@ export function groupByCountry(
       id: code,
       code,
       flag: flagEmoji(code),
-      name: COUNTRY_NAMES[code] ?? code,
+      name: EN_COUNTRY_NAMES[code] ?? code,
       city: localityOf(best.city, code),
       nodeCount: list.length,
       best,
@@ -285,7 +251,7 @@ export function groupByLocation(
       id,
       code,
       flag: flagEmoji(code),
-      name: COUNTRY_NAMES[code] ?? code,
+      name: EN_COUNTRY_NAMES[code] ?? code,
       city: localityOf(best.city, code),
       nodeCount: list.length,
       best,

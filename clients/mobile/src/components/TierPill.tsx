@@ -5,17 +5,19 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { Tier } from '@cumulusvpn/core';
 import { color, radius, font } from '../theme/tokens';
+import { useI18n } from '../i18n/I18nProvider';
 
 interface Props {
   readonly tier: Tier;
 }
 
 export function TierPill({ tier }: Props): React.JSX.Element {
+  const { t } = useI18n();
   const premium = tier === 'premium';
   return (
     <View style={[styles.pill, premium ? styles.premium : styles.free]}>
       <Text style={[styles.label, premium ? styles.premiumInk : styles.freeInk]}>
-        {premium ? 'PREMIUM' : 'FREE · 100 KB/s'}
+        {premium ? t('tier_premium') : t('tier_free')}
       </Text>
     </View>
   );

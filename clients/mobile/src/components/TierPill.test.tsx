@@ -8,6 +8,7 @@
 import { create, act, type ReactTestRenderer } from 'react-test-renderer';
 import { Text } from 'react-native';
 import { TierPill } from './TierPill';
+import { withI18n } from '../test/withI18n';
 
 /** Collect the text content rendered anywhere in the tree. */
 function textOf(tree: ReactTestRenderer): string {
@@ -22,7 +23,7 @@ describe('<TierPill />', () => {
   it('renders the free tier label with its bandwidth cap', () => {
     let tree!: ReactTestRenderer;
     act(() => {
-      tree = create(<TierPill tier="free" />);
+      tree = create(withI18n(<TierPill tier="free" />));
     });
     expect(textOf(tree)).toContain('FREE');
     expect(textOf(tree)).toContain('100 KB/s');
@@ -32,7 +33,7 @@ describe('<TierPill />', () => {
   it('renders the premium label for premium', () => {
     let tree!: ReactTestRenderer;
     act(() => {
-      tree = create(<TierPill tier="premium" />);
+      tree = create(withI18n(<TierPill tier="premium" />));
     });
     expect(textOf(tree)).toContain('PREMIUM');
     act(() => tree.unmount());
