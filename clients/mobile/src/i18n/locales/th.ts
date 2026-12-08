@@ -68,8 +68,8 @@ export const th: Catalog = {
   tier_free: 'ฟรี · 100 KB/s',
   connect_tier_view_plan: 'ดูแพ็กเกจของคุณ',
   connect_tier_upgrade: 'อัปเกรดเป็นพรีเมียม',
-  connect_route_entry: 'จุดเข้า {city} · {ip}',
-  connect_route_exit: 'จุดออก {city} · {ip}',
+  connect_route_entry: 'Entry {city} · {ip}',
+  connect_route_exit: 'Exit {city} · {ip}',
   connect_protected: 'ได้รับการปกป้อง',
   connect_protected_for: 'ได้รับการปกป้อง · {elapsed}',
   connect_split_on: 'เปิด split tunneling อยู่',
@@ -96,8 +96,8 @@ export const th: Catalog = {
   connect_mh_balanced_sub: 'entry ≠ exit ในเขตอำนาจศาลเดียว · ปิงราว 1.3–1.6 เท่า',
   connect_mh_max_title: 'ความเป็นส่วนตัวสูงสุด — ข้ามเขตอำนาจศาล',
   connect_mh_max_sub: 'สองประเทศ สองผู้ให้บริการ · ปิงสูงสุด',
-  connect_hop_entry: 'จุดเข้า · เห็น IP ของคุณ',
-  connect_hop_exit: 'จุดออก · เห็นปลายทาง',
+  connect_hop_entry: 'Entry · เห็น IP ของคุณ',
+  connect_hop_exit: 'Exit · เห็นปลายทาง',
   connect_hop_auto: 'อัตโนมัติ',
   connect_mh_tradeoff:
     'ช้าลง — ปิงราว 2 เท่าและความเร็วสูงสุดต่ำลง แลกกับการที่ไม่มีเซิร์ฟเวอร์ใดเห็นทั้งว่าคุณเป็นใครและไปที่ไหน',
@@ -176,7 +176,7 @@ export const th: Catalog = {
   upgrade_iap_btn_subscribe: 'สมัครสมาชิก',
   upgrade_iap_btn_opening: 'กำลังเปิดสโตร์…',
   upgrade_iap_note:
-    'ต่ออายุอัตโนมัติจนกว่าจะยกเลิก ยกเลิกได้ทุกเมื่อในบัญชีสโตร์ของคุณ สโตร์เป็นผู้ดูแลการชำระเงิน — เราไม่เห็นข้อมูลบัตรของคุณ พรีเมียมผูกกับคีย์ของอุปกรณ์นี้ ไม่ได้ผูกกับเครื่องใดเครื่องหนึ่ง: บันทึกคีย์กู้คืน (การตั้งค่า) เพื่อกู้คืนบนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์เครื่องใดก็ได้ — ใช้ได้ดีที่สุดบนทีละอุปกรณ์',
+    'ต่ออายุอัตโนมัติจนกว่าจะยกเลิก ยกเลิกได้ทุกเมื่อในบัญชีสโตร์ของคุณ สโตร์เป็นผู้ดูแลการชำระเงิน — เราไม่เห็นข้อมูลบัตรของคุณ พรีเมียมผูกกับคีย์ของอุปกรณ์นี้ ไม่ได้ผูกกับเครื่องใดเครื่องหนึ่ง: บันทึกคีย์กู้คืน (การตั้งค่า) เพื่อกู้คืนบนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์เครื่องใดก็ได้ — ใช้ได้ดีที่สุดเมื่อใช้ทีละเครื่อง',
   upgrade_iap_restore: 'กู้คืนการซื้อ',
   upgrade_iap_manage_subscription: 'จัดการการสมัครสมาชิก',
   upgrade_iap_privacy: 'นโยบายความเป็นส่วนตัว',
@@ -189,8 +189,8 @@ export const th: Catalog = {
   upgrade_iap_transfer_dismiss: 'ไว้ทีหลัง',
   upgrade_iap_offer_ios: 'มีรหัสข้อเสนอจาก App Store ไหม',
   upgrade_iap_offer_android: 'มีรหัสโปรโมชันของ Google Play ไหม',
-  upgrade_iap_offer_redeem: 'ใช้รหัส',
-  upgrade_voucher_title: 'แลกรหัส',
+  upgrade_iap_offer_redeem: 'ใช้โค้ด',
+  upgrade_voucher_title: 'แลกโค้ด',
   upgrade_voucher_placeholder: 'CVPN-XXXXX-XXXXX',
   upgrade_voucher_btn_redeem: 'แลกรับ',
   upgrade_voucher_btn_checking: 'กำลังตรวจสอบ…',
@@ -202,9 +202,9 @@ export const th: Catalog = {
     'นี่คือรหัสส่วนลดสำหรับบัตร — ใช้ได้ตอนชำระเงินที่ cumulusvpn.com',
   upgrade_voucher_error_expired: 'โค้ดนี้หมดอายุแล้ว',
   upgrade_voucher_error_exhausted: 'โค้ดนี้ถูกใช้ครบแล้ว',
-  upgrade_voucher_error_already_redeemed: 'อุปกรณ์นี้แลกรหัสนี้ไปแล้ว',
+  upgrade_voucher_error_already_redeemed: 'อุปกรณ์นี้แลกโค้ดนี้ไปแล้ว',
   upgrade_voucher_error_unavailable:
-    'ระบบแลกรหัสไม่พร้อมใช้งานชั่วคราว — ลองอีกครั้งในอีกไม่กี่นาที',
+    'ระบบแลกโค้ดไม่พร้อมใช้งานชั่วคราว — ลองอีกครั้งในอีกไม่กี่นาที',
   upgrade_voucher_error_invalid: 'โค้ดนี้ไม่ถูกต้อง โปรดตรวจสอบการพิมพ์แล้วลองอีกครั้ง',
   upgrade_web_title: 'ชำระเงินบนเว็บไซต์',
   upgrade_web_copy:
@@ -304,7 +304,7 @@ export const th: Catalog = {
   split_premium_upsell:
     'Split tunneling เป็นฟีเจอร์พรีเมียม — อัปเกรดเพื่อเลือกเส้นทางเฉพาะข้อมูลที่คุณต้องการ',
   split_warn_exclude_device:
-    'ข้อมูลที่ยกเว้นจะออกจากอุปกรณ์นี้โดยไม่ได้รับการปกป้อง และแสดงที่อยู่ IP จริงของคุณ',
+    'ทราฟฟิกที่ยกเว้นจะออกจากอุปกรณ์นี้โดยไม่มีการป้องกัน และเผยที่อยู่ IP จริงของคุณ',
   split_warn_include:
     'เฉพาะปลายทางในรายการเท่านั้นที่ได้รับการป้องกัน — อย่างอื่นทั้งหมดเผยที่อยู่ IP จริงของคุณ',
   split_ios_kill_switch:
@@ -350,7 +350,7 @@ export const th: Catalog = {
   identity_show_key: 'แสดงคีย์กู้คืน',
   identity_hide_key: 'ซ่อนคีย์กู้คืน',
   identity_key_keep_private:
-    'ใครก็ตามที่มีคีย์นี้จะได้ตัวตนนี้และพรีเมียมของมัน เก็บเป็นความลับ — ตัวจัดการรหัสผ่านเป็นที่เก็บที่ดี กู้คืนได้บนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์เครื่องใดก็ได้ ใช้ได้ดีที่สุดบนทีละอุปกรณ์ หรือบนอุปกรณ์ที่เชื่อมต่อคนละประเทศ',
+    'ใครก็ตามที่มีคีย์นี้จะได้ตัวตนนี้และพรีเมียมของมัน เก็บเป็นความลับ — ตัวจัดการรหัสผ่านเป็นที่เก็บที่ดี กู้คืนได้บนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์เครื่องใดก็ได้ ใช้ได้ดีที่สุดเมื่อใช้ทีละเครื่อง หรือเมื่ออุปกรณ์แต่ละเครื่องเชื่อมต่อคนละประเทศ',
   identity_save_share: 'บันทึกหรือแชร์…',
   identity_restore_open: 'กู้คืนจากคีย์กู้คืน',
   identity_restore_close: 'ยกเลิกการกู้คืน',
@@ -384,7 +384,8 @@ export const th: Catalog = {
   disclosure_lede:
     'CumulusVPN เป็น VPN แบบกระจายศูนย์ นี่คือข้อมูลทั้งหมดที่ถูกเก็บและวิธีนำไปใช้ — ครบถ้วน ก่อนที่คุณจะใช้บริการ',
   disclosure_collect_title: 'สิ่งที่เราเก็บ',
-  disclosure_collect_1: 'ไม่มีล็อกกิจกรรม การรับส่งข้อมูล DNS หรือการเชื่อมต่อ ไม่มีเลย',
+  disclosure_collect_1:
+    'ไม่มีการเก็บล็อกกิจกรรม การรับส่งข้อมูล DNS หรือการเชื่อมต่อ ไม่ว่าเมื่อใด',
   disclosure_collect_2: 'ไม่ต้องใช้บัญชี อีเมล หรือหมายเลขโทรศัพท์ — ตัวตนของคุณเป็นเพียงคีย์',
   disclosure_collect_3: 'แอปนี้ไม่มี SDK วิเคราะห์ข้อมูล โฆษณา หรือติดตามจากบุคคลที่สาม',
   disclosure_device_title: 'สิ่งที่อยู่บนอุปกรณ์นี้',

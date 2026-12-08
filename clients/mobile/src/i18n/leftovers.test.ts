@@ -21,7 +21,7 @@ type Catalog = Readonly<Record<string, Message>>;
  * The locales that should still be stubs. Every translation task removes its
  * batch here and from `STUB_LOCALES`; the last one leaves this `[]`.
  */
-export const EXPECTED_STUBS: readonly Locale[] = ['zh', 'ko'];
+export const EXPECTED_STUBS: readonly Locale[] = [];
 
 /** Long sentences that every translation must change. */
 export const SENTINEL_KEYS = [
@@ -351,6 +351,10 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
       "'Ping': Japanese speed tests label the latency readout Ping in Latin letters",
   },
   th: {
+    connect_route_entry:
+      "'Entry': the web th catalog keeps entry/exit as loanwords (multihop_entry_label)",
+    connect_route_exit:
+      "'Exit': the web th catalog keeps entry/exit as loanwords (multihop_exit_label)",
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
@@ -363,6 +367,10 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
       "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
   },
   vi: {
+    connect_route_entry:
+      "'Entry': the web vi catalog keeps entry/exit as loanwords (multihop_entry_label)",
+    connect_route_exit:
+      "'Exit': the web vi catalog keeps entry/exit as loanwords (multihop_exit_label)",
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
