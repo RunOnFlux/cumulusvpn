@@ -98,6 +98,11 @@ https://cumulusvpn.com/privacy
   `premium-monthly` ($1.99/mo) / `premium-annual` ($14.99/yr) via Google Play Billing (see
   billing stance doc; FLUX remains web/direct-APK only and is never sold in the Play build)
 
+## What's new (release notes, 26-language release)
+```
+Now in 26 languages — the app follows your phone's language (or the per-app language setting).
+```
+
 ## What's new (release notes, first release)
 ```
 First public release of CumulusVPN.
