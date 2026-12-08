@@ -18,10 +18,13 @@ import { STUB_LOCALES } from './stubs';
 type Catalog = Readonly<Record<string, Message>>;
 
 /**
- * Mobile keys exempt from web reuse, each with the reason. Empty today: add an
+ * Mobile keys exempt from web reuse, each with the reason. Add an
  * entry (key and why the web wording does not fit a phone) only with a reason.
  */
-export const WEB_REUSE_EXEMPT: Readonly<Record<string, string>> = {};
+export const WEB_REUSE_EXEMPT: Readonly<Record<string, string>> = {
+  connect_btn_connect:
+    'main action button needs an imperative verb; the web value is a nav-tab noun',
+};
 
 /** A message as a comparable string: plural forms in a fixed key order. */
 function canon(message: Message): string {

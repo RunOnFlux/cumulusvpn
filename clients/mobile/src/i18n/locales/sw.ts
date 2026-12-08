@@ -190,7 +190,7 @@ export const sw: Catalog = {
   upgrade_iap_privacy: 'Sera ya Faragha',
   upgrade_iap_terms: 'Masharti ya Matumizi',
   upgrade_iap_transfer_copy:
-    'Akaunti yako ya duka ina usajili wa CumulusVPN ulioungwa na utambulisho mwingine — kifaa hiki kabla ya kusakinishwa upya, au simu nyingine. Uuhamishie kifaa hiki?',
+    'Akaunti yako ya duka ina usajili wa CumulusVPN uliounganishwa na utambulisho mwingine — kifaa hiki kabla ya kusakinishwa upya, au simu nyingine. Uuhamishie kifaa hiki?',
   upgrade_iap_transfer_note:
     'Kisha muda uliobaki wa kipindi cha sasa na usasishaji wote vitafungua kifaa hiki. Utambulisho mwingine utaendelea na premium hadi kipindi chake cha sasa kiishe. Usajili unaweza kuhamishwa mara moja kila siku 30.',
   upgrade_iap_transfer_btn: 'Uhamishe hapa',
@@ -244,9 +244,9 @@ export const sw: Catalog = {
   upgrade_crypto_step_3_unlock:
     'Kifaa hiki kinafunguka kiotomatiki ndani ya takriban dakika 1, kwenye kila lango kwa wakati mmoja.',
   upgrade_crypto_prepay_tip: {
-    one: '<lead>Lipia mapema: </lead>tuma kiasi mara kadhaa ili kuongeza miezi hiyo yote kwa mara moja — k.m. {total} FLUX = mwezi {n}. Miezi ya ziada hujumlishwa (hadi 24), kwa hivyo unaweza kuongeza muda wakati wowote.',
+    one: '<lead>Lipia mapema: </lead>tuma kiasi hicho kikizidishwa (mara 2, 3…) katika muamala mmoja ili kuongeza idadi hiyo ya miezi kwa mara moja — k.m. {total} FLUX = mwezi {n}. Miezi ya ziada hujumlishwa (hadi 24), kwa hivyo unaweza kuongeza muda wakati wowote.',
     other:
-      '<lead>Lipia mapema: </lead>tuma kiasi mara kadhaa ili kuongeza miezi hiyo yote kwa mara moja — k.m. {total} FLUX = miezi {n}. Miezi ya ziada hujumlishwa (hadi 24), kwa hivyo unaweza kuongeza muda wakati wowote.',
+      '<lead>Lipia mapema: </lead>tuma kiasi hicho kikizidishwa (mara 2, 3…) katika muamala mmoja ili kuongeza idadi hiyo ya miezi kwa mara moja — k.m. {total} FLUX = miezi {n}. Miezi ya ziada hujumlishwa (hadi 24), kwa hivyo unaweza kuongeza muda wakati wowote.',
   },
   upgrade_crypto_note:
     'Malipo yanathibitishwa kwenye blockchain ya Flux na kuunganishwa na ufunguo wa kifaa hiki — hatujui wewe ni nani kamwe, na hakuna akaunti ya kufungua. Gusa na ushikilie sehemu yoyote ili kuinakili.',
@@ -327,7 +327,7 @@ export const sw: Catalog = {
   split_ios_no_apps:
     'Sheria za kila programu hazipatikani kwenye iPhone na iPad — Apple inaruhusu uelekezaji wa VPN kwa kila programu kwenye vifaa vinavyodhibitiwa na shirika pekee. Sheria za IP zilizo hapa chini zinafanya kazi kama kawaida.',
   split_app_remove_label: 'Ondoa sheria ya programu {label}',
-  split_exclude_app: 'Ondoa programu…',
+  split_exclude_app: 'Tenga programu…',
   split_add_app: 'Ongeza programu…',
   split_cidr_placeholder: 'mf. 192.168.0.0/16 au 203.0.113.7',
   split_cidr_aria: 'Anwani ya IP au safu ya CIDR',
@@ -382,12 +382,12 @@ export const sw: Catalog = {
   identity_restore_title: 'Rejesha utambulisho huu?',
   identity_restore_body: 'Kifaa hiki kinahamia utambulisho {next} na VPN inakatika.',
   identity_restore_body_with_current:
-    'Kifaa hiki kinahamia utambulisho {next} na VPN inakatika. Premium iliyolipiwa utambulisho wa sasa ({current}) inabaki nao — hifadhi kwanza ufunguo wake wa kurejesha ikiwa una premium.',
+    'Kifaa hiki kinahamia utambulisho {next} na VPN inakatika. Premium iliyolipiwa utambulisho wa sasa ({current}) inabaki nao — hifadhi kwanza ufunguo wake wa kurejesha ikiwa utambulisho huo una premium.',
   identity_restored_ok: 'Umerejeshwa. Premium ya utambulisho huu itaonekana ndani ya dakika moja.',
   identity_switch_title: 'Badilisha utambulisho?',
   identity_switch_body: 'Kifaa hiki kinahamia utambulisho uliohifadhiwa {other} na VPN inakatika.',
   identity_switch_body_with_current:
-    'Kifaa hiki kinahamia utambulisho uliohifadhiwa {other} na VPN inakatika. Hifadhi kwanza ufunguo wa kurejesha wa utambulisho wa sasa ({current}) ikiwa una premium.',
+    'Kifaa hiki kinahamia utambulisho uliohifadhiwa {other} na VPN inakatika. Hifadhi kwanza ufunguo wa kurejesha wa utambulisho wa sasa ({current}) ikiwa utambulisho huo una premium.',
   identity_switch_action: 'Badilisha',
   identity_switched_ok:
     'Umebadilishwa. Premium ya utambulisho huu itaonekana ndani ya dakika moja.',

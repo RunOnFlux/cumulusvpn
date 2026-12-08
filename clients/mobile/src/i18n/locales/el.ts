@@ -98,7 +98,7 @@ export const el: Catalog = {
   connect_btn_connecting: 'Σύνδεση…',
   connect_btn_disconnect: 'Αποσύνδεση',
   connect_btn_reconnect: 'Επανασύνδεση',
-  connect_btn_connect: 'Σύνδεση',
+  connect_btn_connect: 'Συνδέσου',
   connect_mode_fast: 'Γρήγορο',
   connect_mode_multihop: 'Multi-hop',
   connect_mh_balanced_title: 'Ισορροπημένο — ίδια χώρα',

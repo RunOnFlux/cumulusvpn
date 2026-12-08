@@ -94,7 +94,7 @@ export const uk: Catalog = {
   connect_btn_connecting: 'Підключення…',
   connect_btn_disconnect: 'Відключитися',
   connect_btn_reconnect: 'Перепідключитися',
-  connect_btn_connect: 'Підключення',
+  connect_btn_connect: 'Підключитися',
   connect_mode_fast: 'Швидко',
   connect_mode_multihop: 'Multi-hop',
   connect_mh_balanced_title: 'Баланс — одна країна',
@@ -112,7 +112,7 @@ export const uk: Catalog = {
   connect_ks_sub_on_android:
     'Увімк. — блокує весь трафік, якщо VPN відключиться. Увімкни також «Блокувати з’єднання без VPN», щоб захист працював і тоді, коли застосунок закрито',
   connect_ks_open_settings: 'Відкрити налаштування VPN ›',
-  connect_blocked_title: 'Інтернет заблоковано kill switch',
+  connect_blocked_title: 'Інтернет заблоковано функцією kill switch',
   connect_blocked_sub:
     'З’єднання VPN втрачено. Поки CumulusVPN намагається перепідключитися, нічого не надсилається в обхід VPN.',
   connect_blocked_disconnect: 'Відключитися й вимкнути VPN ›',
@@ -260,7 +260,7 @@ export const uk: Catalog = {
     'Платіж перевіряється в блокчейні Flux і прив’язується до ключа цього пристрою — ми ніколи не дізнаємося, хто ти, і створювати акаунт не потрібно. Торкнись і утримуй будь-яке поле, щоб скопіювати його.',
   transfer_notice_title: 'Збережи ключ відновлення',
   transfer_notice_body:
-    'Твій Premium прив’язаний до ідентичності цього пристрою. З ключем відновлення ти повернеш його після перевстановлення застосунку або на новому телефоні. Зберігати його зручно в менеджері паролів.',
+    'Твій Premium прив’язаний до ідентичності цього пристрою. З ключем відновлення ти повернеш його після перевстановлення застосунку або на новому телефоні. Ключ зручно зберігати в менеджері паролів.',
   transfer_notice_show_key: 'Показати ключ відновлення',
   transfer_notice_dismiss: 'Не зараз',
   settings_title: 'Налаштування',

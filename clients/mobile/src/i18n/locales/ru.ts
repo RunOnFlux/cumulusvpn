@@ -96,7 +96,7 @@ export const ru: Catalog = {
   connect_btn_connecting: 'Подключение…',
   connect_btn_disconnect: 'Отключиться',
   connect_btn_reconnect: 'Переподключиться',
-  connect_btn_connect: 'Подключение',
+  connect_btn_connect: 'Подключиться',
   connect_mode_fast: 'Быстро',
   connect_mode_multihop: 'Multi-hop',
   connect_mh_balanced_title: 'Баланс — одна страна',
@@ -114,7 +114,7 @@ export const ru: Catalog = {
   connect_ks_sub_on_android:
     'Вкл. — блокирует весь трафик, если VPN отключится. Включи ещё «Блокировать соединения без VPN», чтобы оставаться под защитой, когда приложение закрыто',
   connect_ks_open_settings: 'Открыть настройки VPN ›',
-  connect_blocked_title: 'Интернет заблокирован kill switch',
+  connect_blocked_title: 'Интернет заблокирован функцией kill switch',
   connect_blocked_sub:
     'Соединение VPN потеряно. Пока CumulusVPN пытается переподключиться, ничего не отправляется в обход VPN.',
   connect_blocked_disconnect: 'Отключиться и выключить VPN ›',
@@ -264,7 +264,7 @@ export const ru: Catalog = {
     'Платёж проверяется в блокчейне Flux и привязывается к ключу этого устройства — мы никогда не узнаём, кто ты, и аккаунт создавать не нужно. Нажми и удерживай любое поле, чтобы скопировать его.',
   transfer_notice_title: 'Сохрани ключ восстановления',
   transfer_notice_body:
-    'Твой Premium привязан к идентичности этого устройства. С ключом восстановления ты вернёшь его после переустановки приложения или на новом телефоне. Хранить его удобно в менеджере паролей.',
+    'Твой Premium привязан к идентичности этого устройства. С ключом восстановления ты вернёшь его после переустановки приложения или на новом телефоне. Ключ удобно хранить в менеджере паролей.',
   transfer_notice_show_key: 'Показать ключ восстановления',
   transfer_notice_dismiss: 'Не сейчас',
   settings_title: 'Настройки',
@@ -373,7 +373,7 @@ export const ru: Catalog = {
   identity_other_warn:
     'В резервной копии другая идентичность ({other}). Если оплата была за неё, переключись на неё.',
   identity_other_warn_with_current:
-    'В резервной копии другая идентичность ({other}), чем на этом устройстве ({current}). Если оплата была за неё, переключись на неё.',
+    'В резервной копии идентичность ({other}) отличается от идентичности этого устройства ({current}). Если оплата была за неё, переключись на неё.',
   identity_switch_to_it: 'Переключиться',
   identity_keep_this: 'Оставить эту',
   identity_show_key: 'Показать ключ восстановления',

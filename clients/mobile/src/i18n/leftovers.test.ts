@@ -280,25 +280,25 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     settings_killswitch_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
   },
   ru: {
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     settings_killswitch_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
   },
   tr: {
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     settings_killswitch_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     tier_premium:
       "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
     upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
@@ -314,9 +314,9 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     settings_killswitch_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     tier_premium:
       "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
     upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
@@ -330,9 +330,9 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
     connect_mode_multihop:
       "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
     connect_ks_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     settings_killswitch_title:
-      "'Kill switch': no web string; VPN apps in this language keep the English term",
+      "'Kill switch': the web catalog keeps kill switch in English (connect_purpose); standard in VPN apps for this language",
     tier_premium:
       "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
     upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",

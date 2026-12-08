@@ -96,7 +96,7 @@ export const fr: Catalog = {
   connect_btn_connecting: 'Connexion…',
   connect_btn_disconnect: 'Se déconnecter',
   connect_btn_reconnect: 'Se reconnecter',
-  connect_btn_connect: 'Connexion',
+  connect_btn_connect: 'Se connecter',
   connect_mode_fast: 'Rapide',
   connect_mode_multihop: 'Multi-hop',
   connect_mh_balanced_title: 'Équilibré — même pays',
