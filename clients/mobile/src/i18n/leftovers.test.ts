@@ -21,21 +21,7 @@ type Catalog = Readonly<Record<string, Message>>;
  * The locales that should still be stubs. Every translation task removes its
  * batch here and from `STUB_LOCALES`; the last one leaves this `[]`.
  */
-export const EXPECTED_STUBS: readonly Locale[] = [
-  'uk',
-  'ru',
-  'tr',
-  'ar',
-  'fa',
-  'sw',
-  'hi',
-  'id',
-  'th',
-  'vi',
-  'zh',
-  'ja',
-  'ko',
-];
+export const EXPECTED_STUBS: readonly Locale[] = ['ar', 'fa', 'th', 'vi', 'zh', 'ja', 'ko'];
 
 /** Long sentences that every translation must change. */
 export const SENTINEL_KEYS = [
@@ -289,6 +275,76 @@ export const SAME_AS_EN_OK_BY_LOCALE: Partial<Record<Locale, Readonly<Record<str
       "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
     upgrade_perk_split_tunnel:
       "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+  },
+  uk: {
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    settings_killswitch_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+  },
+  ru: {
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    settings_killswitch_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+  },
+  tr: {
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    settings_killswitch_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    settings_section_plan:
+      "'Plan': the Turkish word is spelled the same (web upgrade_plan_aria 'Abonelik planı')",
+  },
+  sw: {
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    settings_killswitch_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+  },
+  id: {
+    connect_mode_multihop:
+      "'Multi-hop': the web catalog keeps multi-hop untranslated (multihop_summary_title)",
+    connect_ks_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    settings_killswitch_title:
+      "'Kill switch': no web string; VPN apps in this language keep the English term",
+    tier_premium:
+      "'PREMIUM': the tier name; the web catalog keeps PREMIUM in caps (connect_tier_premium)",
+    upgrade_crypto_price_label: "'Premium': the tier name, kept as in the web catalog",
+    connect_stat_ping: "'Ping': the network term this language uses unchanged in speed readouts",
+    settings_section_split:
+      "'Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    upgrade_perk_split_tunnel:
+      "'✓ Split tunneling': the web catalog keeps split tunneling untranslated (split_summary_title)",
+    connect_route_entry:
+      "'Entry': the web id catalog keeps entry/exit as loanwords (multihop_entry_label)",
+    connect_route_exit:
+      "'Exit': the web id catalog keeps entry/exit as loanwords (multihop_exit_label)",
   },
 };
 

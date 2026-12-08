@@ -1,21 +1,7 @@
 /** Locales whose catalog is still a copy of English. Translation tasks remove codes. */
 import type { Locale, Message } from '@cumulusvpn/core';
 
-export const STUB_LOCALES: readonly Locale[] = [
-  'uk',
-  'ru',
-  'tr',
-  'ar',
-  'fa',
-  'sw',
-  'hi',
-  'id',
-  'th',
-  'vi',
-  'zh',
-  'ja',
-  'ko',
-];
+export const STUB_LOCALES: readonly Locale[] = ['ar', 'fa', 'th', 'vi', 'zh', 'ja', 'ko'];
 
 /**
  * English as a stub for a language with no `one` plural category (id, th, vi,
