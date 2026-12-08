@@ -21,7 +21,7 @@ type Catalog = Readonly<Record<string, Message>>;
  * The locales that should still be stubs. Every translation task removes its
  * batch here and from `STUB_LOCALES`; the last one leaves this `[]`.
  */
-export const EXPECTED_STUBS: readonly Locale[] = ['ar', 'fa', 'th', 'vi', 'zh', 'ko'];
+export const EXPECTED_STUBS: readonly Locale[] = ['th', 'vi', 'zh', 'ko'];
 
 /** Long sentences that every translation must change. */
 export const SENTINEL_KEYS = [
