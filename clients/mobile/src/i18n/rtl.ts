@@ -1,6 +1,7 @@
 import { I18nManager } from 'react-native';
 import { RTL_LOCALES } from '@cumulusvpn/core';
 import type { Locale } from '@cumulusvpn/core';
+import { font } from '../theme/tokens';
 
 /**
  * Tell the platform whether this locale may lay out right-to-left. Never calls
@@ -47,4 +48,14 @@ const JOINED_SCRIPT_LOCALES: readonly Locale[] = [...RTL_LOCALES, 'hi'];
  */
 export function trackingFor(locale: Locale, spacing: number): number {
   return JOINED_SCRIPT_LOCALES.includes(locale) ? 0 : spacing;
+}
+
+/**
+ * Font for the monospace labels (Orb state, tier pill). Arabic-script locales
+ * (ar, fa) get the system face (undefined): the monospace face has no Arabic
+ * letters, so the platform falls back glyph by glyph and the label looks off.
+ * Every other locale keeps the monospace face.
+ */
+export function monoFontFor(locale: Locale): string | undefined {
+  return RTL_LOCALES.includes(locale) ? undefined : font.mono;
 }

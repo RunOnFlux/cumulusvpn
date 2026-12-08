@@ -1,5 +1,5 @@
 import { I18nManager } from 'react-native';
-import { syncLayoutDirection, trackingFor } from './rtl';
+import { monoFontFor, syncLayoutDirection, trackingFor } from './rtl';
 
 // RN's I18nManager is a JS wrapper over the native module, so spy on it.
 const allowRTL = jest.spyOn(I18nManager, 'allowRTL').mockImplementation(() => undefined);
@@ -47,5 +47,18 @@ describe('trackingFor', () => {
   });
   it('drops it for Devanagari (hi), which also joins its letters', () => {
     expect(trackingFor('hi', 0.9)).toBe(0);
+  });
+});
+
+describe('monoFontFor', () => {
+  it('keeps the monospace face outside Arabic script', () => {
+    for (const locale of ['en', 'de', 'hi', 'ja', 'th'] as const) {
+      expect(monoFontFor(locale)).toBe('Menlo');
+    }
+  });
+
+  it('uses the system face (undefined) for ar and fa', () => {
+    expect(monoFontFor('ar')).toBeUndefined();
+    expect(monoFontFor('fa')).toBeUndefined();
   });
 });

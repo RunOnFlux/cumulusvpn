@@ -75,3 +75,49 @@ describe('RTL catalogs mark Latin-led strings', () => {
     });
   }
 });
+
+/**
+ * A number with a Latin unit ("{n} ms", "100 KB/s", "~1.3–1.6×", "{price} FLUX")
+ * reads "ms 206" in right-to-left text unless it sits in a U+2066 ... U+2069
+ * left-to-right isolate (see isolateLtr in format.ts). English carries no isolate.
+ */
+describe('RTL catalogs keep number + unit in left-to-right order', () => {
+  const LRI = '\u2066';
+  const PDI = '\u2069';
+  /** A number or `{param}`, then (optionally a space and) a Latin unit or ×. */
+  const NUMBER_UNIT = /(?:[\d.,~–]+|\{[a-z]+\})(?: (?:ms|KB\/s|FLUX)\b|×)/g;
+  /** The text with every isolate's contents removed. */
+  const outsideIsolates = (text: string): string =>
+    text.replace(new RegExp(`${LRI}[^${PDI}]*${PDI}`, 'g'), '');
+
+  it('finds the values it guards', () => {
+    expect('{n} ms · 100 KB/s · ~1.3–1.6× · {price} FLUX'.match(NUMBER_UNIT)).toHaveLength(4);
+    expect(outsideIsolates(`a ${LRI}{n} ms${PDI} b`)).toBe('a  b');
+  });
+
+  for (const locale of RTL_LOCALES) {
+    it(`${locale}: ms, KB/s, × and FLUX prices sit in an LTR isolate`, () => {
+      const loose: string[] = [];
+      for (const [key, message] of Object.entries(CATALOGS[locale])) {
+        for (const [form, text] of forms(message as Message)) {
+          // The prepay sentence ("{total} FLUX = {n} months") is a sentence, not a value.
+          if (key === 'upgrade_crypto_prepay_tip') {
+            continue;
+          }
+          if (outsideIsolates(text).match(NUMBER_UNIT)) {
+            loose.push(`${key}${form ? `.${form}` : ''}`);
+          }
+        }
+      }
+      expect(loose).toEqual([]);
+    });
+  }
+
+  it('en has no isolates (English output unchanged)', () => {
+    for (const message of Object.values(CATALOGS.en)) {
+      for (const [, text] of forms(message as Message)) {
+        expect(text).not.toMatch(/[\u2066-\u2069]/);
+      }
+    }
+  });
+});

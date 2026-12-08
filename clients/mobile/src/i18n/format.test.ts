@@ -1,4 +1,4 @@
-import { formatNumber, formatShortDate } from './format';
+import { formatNumber, formatShortDate, isolateLtr } from './format';
 
 describe('formatNumber', () => {
   it('keeps English output identical to toFixed / String', () => {
@@ -44,5 +44,18 @@ describe('formatShortDate', () => {
     } finally {
       Intl.DateTimeFormat = real;
     }
+  });
+});
+
+describe('isolateLtr', () => {
+  it('leaves English and other left-to-right locales byte-identical', () => {
+    for (const locale of ['en', 'de', 'hi', 'ja'] as const) {
+      expect(isolateLtr('206 ms', locale)).toBe('206 ms');
+    }
+  });
+
+  it('wraps the value in a left-to-right isolate for ar and fa', () => {
+    expect(isolateLtr('1.2 MB/s', 'ar')).toBe('\u20661.2 MB/s\u2069');
+    expect(isolateLtr('١٠٠ KB/s', 'fa')).toBe('\u2066١٠٠ KB/s\u2069');
   });
 });

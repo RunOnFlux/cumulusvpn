@@ -68,4 +68,23 @@ describe('<TierPill />', () => {
     expect(text.props.minimumFontScale).toBeGreaterThanOrEqual(0.7);
     act(() => tree.unmount());
   });
+
+  it('uses the system font for Arabic script (ar, fa) and the monospace font elsewhere', () => {
+    const family = (locale: 'en' | 'de' | 'ar' | 'fa'): unknown => {
+      let tree!: ReactTestRenderer;
+      act(() => {
+        tree = create(withI18n(<TierPill tier="free" />, locale));
+      });
+      const style = Object.assign(
+        {},
+        ...[tree.root.findByType(Text).props.style].flat(Infinity).filter(Boolean),
+      );
+      act(() => tree.unmount());
+      return style.fontFamily;
+    };
+    expect(family('en')).toBe('Menlo');
+    expect(family('de')).toBe('Menlo');
+    expect(family('ar')).toBeUndefined();
+    expect(family('fa')).toBeUndefined();
+  });
 });

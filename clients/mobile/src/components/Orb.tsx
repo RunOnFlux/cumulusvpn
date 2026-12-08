@@ -9,10 +9,10 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './Text';
-import { color, font } from '../theme/tokens';
+import { color } from '../theme/tokens';
 import type { MessageKey } from '../i18n';
 import { useI18n } from '../i18n/I18nProvider';
-import { trackingFor } from '../i18n/rtl';
+import { monoFontFor, trackingFor } from '../i18n/rtl';
 import type { TunnelState } from '../native/CumulusTunnel';
 
 interface Props {
@@ -102,7 +102,11 @@ export function Orb({ state, onPress }: Props): React.JSX.Element {
           <Text
             style={[
               styles.state,
-              { color: on ? color.cyan : '#9FB2C4', letterSpacing: trackingFor(locale, 0.9) },
+              {
+                color: on ? color.cyan : '#9FB2C4',
+                fontFamily: monoFontFor(locale),
+                letterSpacing: trackingFor(locale, 0.9),
+              },
             ]}
             numberOfLines={2}
             adjustsFontSizeToFit
@@ -177,7 +181,7 @@ const styles = StyleSheet.create({
   coreOn: { backgroundColor: color.orbCoreOn, borderColor: 'rgba(52,228,218,0.4)' },
   coreOff: { backgroundColor: color.orbCoreOff, borderColor: color.hairlineStrong },
   state: {
-    fontFamily: font.mono,
+    // fontFamily comes from monoFontFor (system face for ar and fa).
     fontSize: 11,
     textTransform: 'uppercase',
     // Long (de) and tall-script (th, hi) labels: stay centered inside the core

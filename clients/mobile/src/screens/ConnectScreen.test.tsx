@@ -91,6 +91,8 @@ describe('<ConnectScreen />', () => {
     const brand = r.root.findAllByType(Text).find((n) => n.props.children === 'CumulusVPN');
     expect(brand?.props.numberOfLines).toBe(1);
     expect(brand?.props.adjustsFontSizeToFit).toBe(true);
+    // Same floor as the tier pill: shrinks, but stays legible.
+    expect(brand?.props.minimumFontScale).toBeGreaterThanOrEqual(0.7);
   });
 
   it('lets the tier pill and its row shrink so the gear stays on screen', () => {

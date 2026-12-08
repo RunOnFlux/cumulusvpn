@@ -60,4 +60,23 @@ describe('<Orb />', () => {
     expect(spacing('en')).toBe(0.9);
     expect(spacing('ar')).toBe(0);
   });
+
+  it('uses the system font for Arabic script (ar, fa) and the monospace font elsewhere', () => {
+    const family = (locale: 'en' | 'de' | 'ar' | 'fa'): unknown => {
+      let tree!: ReactTestRenderer;
+      act(() => {
+        tree = create(withI18n(<Orb state="disconnected" onPress={() => undefined} />, locale));
+      });
+      const style = Object.assign(
+        {},
+        ...[tree.root.findByType(Text).props.style].flat(Infinity).filter(Boolean),
+      );
+      act(() => tree.unmount());
+      return style.fontFamily;
+    };
+    expect(family('en')).toBe('Menlo');
+    expect(family('de')).toBe('Menlo');
+    expect(family('ar')).toBeUndefined();
+    expect(family('fa')).toBeUndefined();
+  });
 });

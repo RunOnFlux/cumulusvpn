@@ -5,9 +5,9 @@
 import { StyleSheet, View } from 'react-native';
 import { Text } from './Text';
 import type { Tier } from '@cumulusvpn/core';
-import { color, radius, font } from '../theme/tokens';
+import { color, radius } from '../theme/tokens';
 import { useI18n } from '../i18n/I18nProvider';
-import { trackingFor } from '../i18n/rtl';
+import { monoFontFor, trackingFor } from '../i18n/rtl';
 
 interface Props {
   readonly tier: Tier;
@@ -22,7 +22,7 @@ export function TierPill({ tier }: Props): React.JSX.Element {
         style={[
           styles.label,
           premium ? styles.premiumInk : styles.freeInk,
-          { letterSpacing: trackingFor(locale, 0.4) },
+          { fontFamily: monoFontFor(locale), letterSpacing: trackingFor(locale, 0.4) },
         ]}
         numberOfLines={1}
         adjustsFontSizeToFit
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   free: { backgroundColor: color.glassStrong },
   premium: { backgroundColor: color.premiumBg },
   label: {
-    fontFamily: font.mono,
+    // fontFamily comes from monoFontFor (system face for ar and fa).
     fontSize: 10.5,
     fontWeight: '600',
   },

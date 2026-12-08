@@ -1,3 +1,4 @@
+import { RTL_LOCALES } from '@cumulusvpn/core';
 import type { Locale } from '@cumulusvpn/core';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -45,4 +46,16 @@ export function formatShortDate(d: Date, locale: Locale): string {
     }
   }
   return englishShortDate(d);
+}
+
+/**
+ * A number with a Latin unit ("206 ms", "1.2 MB/s") kept in left-to-right order
+ * inside right-to-left text. In ar and fa the bidi algorithm would otherwise
+ * show it as "ms 206". Wraps the value in U+2066 LEFT-TO-RIGHT ISOLATE ...
+ * U+2069 POP DIRECTIONAL ISOLATE, which iOS and Android both honour. Other
+ * locales get the text unchanged. Catalog values that carry a unit next to a
+ * number (common_ping_ms, tier_free, ...) wrap it the same way in ar and fa.
+ */
+export function isolateLtr(text: string, locale: Locale): string {
+  return RTL_LOCALES.includes(locale) ? `\u2066${text}\u2069` : text;
 }

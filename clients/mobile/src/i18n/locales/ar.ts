@@ -57,7 +57,7 @@ export const ar: Catalog = {
     many: '{n} عقدةً',
     other: '{n} عقدة',
   },
-  common_ping_ms: '\u200F{n} ms',
+  common_ping_ms: '\u200F\u2066{n} ms\u2069',
   quality_excellent: 'ممتاز',
   quality_good: 'جيد',
   quality_fair: 'مقبول',
@@ -89,7 +89,8 @@ export const ar: Catalog = {
   connect_location_choose: 'اختر الموقع',
   connect_location_tap_to_pick: 'انقر لاختيار بلد',
   connect_location_nearest: 'الأقرب: {country}',
-  connect_location_summary: '\u200F{head} · {ping} ms · حمل {load}% · {verdict} · {nodes}',
+  connect_location_summary:
+    '\u200F{head} · \u2066{ping} ms\u2069 · حمل {load}% · {verdict} · {nodes}',
   connect_btn_disconnecting: 'جارٍ قطع الاتصال…',
   connect_btn_connecting: 'جارٍ الاتصال…',
   connect_btn_disconnect: 'قطع الاتصال',
@@ -98,7 +99,8 @@ export const ar: Catalog = {
   connect_mode_fast: 'سريع',
   connect_mode_multihop: 'تعدد القفزات',
   connect_mh_balanced_title: 'متوازن — البلد نفسه',
-  connect_mh_balanced_sub: 'الدخول ≠ الخروج، ولاية قضائية واحدة · زمن استجابة ~1.3–1.6×',
+  connect_mh_balanced_sub:
+    'الدخول ≠ الخروج، ولاية قضائية واحدة · زمن استجابة \u2066~1.3–1.6×\u2069',
   connect_mh_max_title: 'أقصى خصوصية — ولايتان قضائيتان',
   connect_mh_max_sub: 'بلدان ومشغّلان مختلفان · أعلى زمن استجابة',
   connect_hop_entry: 'الدخول · يرى عنوان IP',
@@ -116,7 +118,8 @@ export const ar: Catalog = {
   connect_blocked_sub:
     'انقطع اتصال VPN. لا يُرسَل أي شيء خارج VPN بينما يواصل CumulusVPN محاولة إعادة الاتصال.',
   connect_blocked_disconnect: 'اقطع الاتصال وأوقف VPN ‹',
-  connect_upsell: 'مجاني · 100 KB/s — <accent>انتقل إلى بريميوم للسرعة الكاملة ‹</accent>',
+  connect_upsell:
+    'مجاني · \u2066100 KB/s\u2069 — <accent>انتقل إلى بريميوم للسرعة الكاملة ‹</accent>',
   connect_duration_hours: '{h} س {m} د',
   connect_duration_minutes: '{m} د {s} ث',
   connect_duration_seconds: '{s} ث',
@@ -142,13 +145,13 @@ export const ar: Catalog = {
   picker_whole_country: 'البلد كله · الأفضل من {nodes}',
   picker_row_multi: '{cities} · {nodes}',
   picker_row_single: '{nodes} · {city}',
-  picker_quality_sub: '\u200F{ping} ms · حمل {load}%',
+  picker_quality_sub: '\u200F\u2066{ping} ms\u2069 · حمل {load}%',
   upgrade_title_plan: 'خطتك',
   upgrade_title_upgrade: 'الترقية إلى بريميوم',
   upgrade_done: 'تم',
   upgrade_current_tier: 'الفئة الحالية',
   upgrade_free_copy:
-    'النسخة المجانية محدودة بسرعة 100 KB/s. يفتح بريميوم السرعة الكاملة على كل بوابة — بلا حاجة إلى حساب.',
+    'النسخة المجانية محدودة بسرعة \u2066100 KB/s\u2069. يفتح بريميوم السرعة الكاملة على كل بوابة — بلا حاجة إلى حساب.',
   upgrade_status_active: 'نشط',
   upgrade_days_left: {
     zero: 'يوم متبقٍ',
@@ -229,9 +232,9 @@ export const ar: Catalog = {
     '\u200FFLUX أو بطاقة، مع تعبئة هذا الجهاز مسبقًا — ويُفعَّل بريميوم هنا تلقائيًا.',
   upgrade_web_btn_checkout: 'فتح صفحة الدفع',
   upgrade_crypto_free_copy:
-    'النسخة المجانية محدودة بسرعة 100 KB/s. يفتح بريميوم السرعة الكاملة على كل بوابة — بلا حساب، بدفعة واحدة بعملة FLUX لمدة 30 يومًا.',
+    'النسخة المجانية محدودة بسرعة \u2066100 KB/s\u2069. يفتح بريميوم السرعة الكاملة على كل بوابة — بلا حساب، بدفعة واحدة بعملة FLUX لمدة 30 يومًا.',
   upgrade_crypto_price_label: 'بريميوم',
-  upgrade_crypto_price: '\u200F{price} FLUX <unit>/ 30 يومًا</unit>',
+  upgrade_crypto_price: '\u200F\u2066{price} FLUX\u2069 <unit>/ 30 يومًا</unit>',
   upgrade_crypto_title_add: 'أضف مزيدًا من الوقت',
   upgrade_crypto_title_pay: 'ادفع بـ FLUX',
   upgrade_crypto_qr_label: 'رمز QR للدفع',
@@ -240,7 +243,7 @@ export const ar: Catalog = {
   upgrade_crypto_error_no_wallet:
     'لم يُعثر على محفظة FLUX. ثبّت Zelcore أو SSP Wallet، أو امسح رمز QR / انسخ التفاصيل أدناه.',
   upgrade_crypto_field_amount: 'المبلغ',
-  upgrade_crypto_amount: '\u200F{price} FLUX',
+  upgrade_crypto_amount: '\u200F\u2066{price} FLUX\u2069',
   upgrade_crypto_field_address: 'عنوان الدفع',
   upgrade_crypto_field_memo: 'الرسالة (مطلوبة)',
   upgrade_crypto_how_title: 'كيف يعمل',
@@ -272,8 +275,8 @@ export const ar: Catalog = {
   settings_section_plan: 'الخطة',
   settings_plan_manage_label: 'إدارة خطة بريميوم',
   settings_plan_upgrade_label: 'الترقية إلى بريميوم',
-  settings_plan_limited_upgrade: 'محدود بسرعة 100 KB/s — انقر للترقية',
-  settings_plan_limited: 'محدود بسرعة 100 KB/s',
+  settings_plan_limited_upgrade: 'محدود بسرعة \u2066100 KB/s\u2069 — انقر للترقية',
+  settings_plan_limited: 'محدود بسرعة \u2066100 KB/s\u2069',
   settings_plan_active_until: {
     zero: 'نشط حتى {date} · {n} يوم متبقٍ',
     one: 'نشط حتى {date} · {n} يوم متبقٍ',

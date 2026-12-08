@@ -11,7 +11,7 @@ import { gatewayQuality } from '@cumulusvpn/core';
 import type { Locale, RouteStyle } from '@cumulusvpn/core';
 import type { Country } from '../lib/gateways';
 import { countryName } from '../i18n/countries';
-import { formatNumber } from '../i18n/format';
+import { formatNumber, isolateLtr } from '../i18n/format';
 import { useI18n } from '../i18n/I18nProvider';
 import { arrowFor, chevronFor } from '../i18n/rtl';
 import type { I18n } from '../i18n/I18nProvider';
@@ -95,7 +95,7 @@ export function ConnectScreen({
       bounces={false}
     >
       <View style={styles.top}>
-        <Text style={styles.brand} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>
+        <Text style={styles.brand} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
           CumulusVPN
         </Text>
         <View style={styles.topRight}>
@@ -185,8 +185,8 @@ export function ConnectScreen({
             {vpn.status ? (
               <Text style={styles.dataLine}>
                 {t('connect_data_used', {
-                  down: formatBytes(vpn.status.rxBytes, locale),
-                  up: formatBytes(vpn.status.txBytes, locale),
+                  down: isolateLtr(formatBytes(vpn.status.rxBytes, locale), locale),
+                  up: isolateLtr(formatBytes(vpn.status.txBytes, locale), locale),
                 })}
               </Text>
             ) : null}
@@ -539,9 +539,9 @@ function formatBytes(n: number, locale: Locale): string {
   return `${formatNumber(v, locale, 1)} ${units[i]}`;
 }
 
-/** A transfer speed, e.g. "1.2 MB/s". */
+/** A transfer speed, e.g. "1.2 MB/s" (isolated left to right in ar and fa). */
 function formatSpeed(bytesPerSecond: number, locale: Locale): string {
-  return `${formatBytes(bytesPerSecond, locale)}/s`;
+  return isolateLtr(`${formatBytes(bytesPerSecond, locale)}/s`, locale);
 }
 
 /** Compact elapsed duration: "45s", "12m 03s", "2h 09m" (digits in the locale's own script). */
