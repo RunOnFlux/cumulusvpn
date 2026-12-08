@@ -78,4 +78,10 @@ describe('checkCatalogParity', () => {
     expect(problems.length).toBeGreaterThan(0);
     expect(problems.every((p) => p.includes('rich'))).toBe(true);
   });
+
+  it('flags a tag nested inside another tag, whose label would show it literally', () => {
+    const problems = checkCatalogParity({ a: '<b>x</b><br/>y' }, { a: '<b>x<br/></b>y' }, 'de');
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('de.a');
+  });
 });

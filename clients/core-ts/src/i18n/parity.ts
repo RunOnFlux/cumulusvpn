@@ -120,7 +120,7 @@ export function checkCatalogParity(source: Catalog, target: Catalog, locale: Loc
 
     for (const form of forms(msg)) {
       const text = tokenizeRich(formatMessage({ [key]: form }, locale, key, dummyParams(form)))
-        .flatMap((s) => (s.kind === 'text' ? [s.text] : []))
+        .map((s) => (s.kind === 'text' ? s.text : s.label))
         .join('');
       if (/\{\w+\}/.test(text)) {
         problems.push(`${locale}.${key}: a {placeholder} is left after rendering`);
