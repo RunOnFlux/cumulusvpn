@@ -903,12 +903,12 @@ __metadata:
 
 "@cumulusvpn/core@file:../core-ts::locator=%40cumulusvpn%2Fmobile%40workspace%3A.":
   version: 0.1.0
-  resolution: "@cumulusvpn/core@file:../core-ts#../core-ts::hash=bed468&locator=%40cumulusvpn%2Fmobile%40workspace%3A."
+  resolution: "@cumulusvpn/core@file:../core-ts#../core-ts::hash=8be636&locator=%40cumulusvpn%2Fmobile%40workspace%3A."
   dependencies:
     "@noble/curves": "npm:2.4.0"
     "@noble/hashes": "npm:2.4.0"
     "@scure/base": "npm:2.4.0"
-  checksum: 10c0/c02ba3572014b639d3816995b295fed238a6677f9102b805c895161acef1ece2c2f9ed8a5beba34c6e4004df55d845fb012baf65d1fd172fae83b49112c7f0b0
+  checksum: 10c0/91f02c459eb495a9df73a5ca6a906707a72074266722ac0129b9dcb73925e66a098b8f81d85329e563ce52611bdd4690c0ce188711627cfdf9faa5f6bd9f53af
   languageName: node
   linkType: hard
 
