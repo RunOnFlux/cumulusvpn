@@ -144,4 +144,162 @@ export const en = {
   picker_row_multi: '{cities} · {nodes}',
   picker_row_single: '{nodes} · {city}',
   picker_quality_sub: '{ping} ms · {load}% load',
+
+  // ---- Upgrade screen ----
+  // Always shown. Sections behind a remote flag use their own prefix, which the
+  // store-compliance test scans: upgrade_crypto_* (inAppUpgrade), upgrade_voucher_*
+  // (voucherRedeem), upgrade_web_* (webPayLink); upgrade_iap_* is the store billing.
+  upgrade_title_plan: 'Your plan',
+  upgrade_title_upgrade: 'Upgrade to Premium',
+  upgrade_done: 'Done',
+  upgrade_current_tier: 'Current tier',
+  upgrade_free_copy:
+    'Free is capped at 100 KB/s. Premium unlocks full speed on every gateway — no account needed.',
+  upgrade_status_active: 'Active',
+  upgrade_days_left: { one: 'day left', other: 'days left' },
+  upgrade_active_until: 'Active until {date}',
+  upgrade_full_speed_everywhere: 'Full speed on every server.',
+  upgrade_perk_full_speed: '✓ Full speed',
+  upgrade_perk_every_server: '✓ Every server',
+  upgrade_perk_split_tunnel: '✓ Split tunneling',
+  upgrade_paid_once_add_time: 'Paid once — add time below any time; it stacks on your end date.',
+  upgrade_paid_once: 'Paid once — it stays active until the date above.',
+  // Store subscription (iapPurchase) and the store's own offer codes
+  upgrade_iap_checking: 'Checking your subscription…',
+  upgrade_iap_renews: 'Renews automatically',
+  upgrade_iap_cancelled_until: 'Cancelled — premium stays until {date}',
+  upgrade_iap_cancelled_until_period_end:
+    'Cancelled — premium stays until the end of the paid period',
+  upgrade_iap_manage: 'Manage',
+  upgrade_iap_resubscribe: 'Resubscribe',
+  upgrade_iap_done:
+    'Subscribed — this device now gets full speed on every server. Manage or cancel any time in your store account.',
+  upgrade_iap_section_renew: 'Renew automatically',
+  upgrade_iap_section_subscribe: 'Subscribe',
+  upgrade_iap_renew_note:
+    'Your premium was paid once. Subscribe to keep it going automatically — each payment adds its time on top of your current end date, so nothing you already paid is lost.',
+  upgrade_iap_loading: 'Loading plans…',
+  upgrade_iap_activating:
+    'Activating on the decentralized network… this device unlocks full speed on every server within a minute. You can leave this screen.',
+  upgrade_iap_pending_store:
+    'Waiting for your payment to be approved by the store. Premium activates automatically once it completes.',
+  upgrade_iap_plan_monthly: 'Monthly',
+  upgrade_iap_plan_annual: 'Annual',
+  upgrade_iap_unit_month: '/ month',
+  upgrade_iap_unit_year: '/ year',
+  upgrade_iap_save_badge: 'Save {pct}%',
+  upgrade_iap_btn_subscribe: 'Subscribe',
+  upgrade_iap_btn_opening: 'Opening store…',
+  upgrade_iap_note:
+    'Auto-renews until cancelled; cancel any time in your store account. Payment is handled by the store — we never see your card. Your Premium belongs to this device’s key, not to one device: save your recovery key (Settings) to restore it on any phone, tablet or computer — it works best on one device at a time.',
+  upgrade_iap_restore: 'Restore Purchases',
+  upgrade_iap_manage_subscription: 'Manage Subscription',
+  upgrade_iap_privacy: 'Privacy Policy',
+  upgrade_iap_terms: 'Terms of Use',
+  upgrade_iap_transfer_copy:
+    'Your store account has a CumulusVPN subscription that belongs to another identity — this device before it was reinstalled, or another phone. Move it to this device?',
+  upgrade_iap_transfer_note:
+    'The rest of the current period and all renewals then unlock this device. The other identity keeps premium until its current period ends. A subscription can move once every 30 days.',
+  upgrade_iap_transfer_btn: 'Move it here',
+  upgrade_iap_transfer_dismiss: 'Not now',
+  upgrade_iap_offer_ios: 'Have an App Store offer code?',
+  upgrade_iap_offer_android: 'Have a Google Play promo code?',
+  upgrade_iap_offer_redeem: 'Redeem it',
+  // Redeem a voucher code (voucherRedeem)
+  upgrade_voucher_title: 'Redeem a code',
+  upgrade_voucher_placeholder: 'CVPN-XXXXX-XXXXX',
+  upgrade_voucher_btn_redeem: 'Redeem',
+  upgrade_voucher_btn_checking: 'Checking…',
+  upgrade_voucher_activating: {
+    one: '{n} day of Premium is activating on the decentralized network — it unlocks on every gateway within a minute.',
+    other:
+      '{n} days of Premium is activating on the decentralized network — it unlocks on every gateway within a minute.',
+  },
+  upgrade_voucher_error_discount:
+    'This is a card-discount code — apply it at checkout on cumulusvpn.com.',
+  upgrade_voucher_error_expired: 'This code has expired.',
+  upgrade_voucher_error_exhausted: 'This code has already been fully used.',
+  upgrade_voucher_error_already_redeemed: 'This device has already redeemed this code.',
+  upgrade_voucher_error_unavailable:
+    'Redemption is briefly unavailable — try again in a few minutes.',
+  upgrade_voucher_error_invalid: 'That code isn’t valid. Check for typos and try again.',
+  // Pay on the website (webPayLink)
+  upgrade_web_title: 'Pay on the website',
+  upgrade_web_copy:
+    'FLUX or a card, with this device already filled in — premium unlocks here automatically.',
+  upgrade_web_btn_checkout: 'Open checkout',
+  // Pay with FLUX in the app (inAppUpgrade)
+  upgrade_crypto_free_copy:
+    'Free is capped at 100 KB/s. Premium unlocks full speed on every gateway — no account, paid once with FLUX for 30 days.',
+  upgrade_crypto_price_label: 'Premium',
+  upgrade_crypto_price: '{price} FLUX <unit>/ 30 days</unit>',
+  upgrade_crypto_title_add: 'Add more time',
+  upgrade_crypto_title_pay: 'Pay with FLUX',
+  upgrade_crypto_qr_label: 'Payment QR code',
+  upgrade_crypto_scan_caption: 'Scan with Zelcore / SSP Wallet',
+  upgrade_crypto_btn_open_wallet: 'Open in wallet →',
+  upgrade_crypto_error_no_wallet:
+    'No FLUX wallet found. Install Zelcore or SSP Wallet, or scan the QR / copy the details below.',
+  upgrade_crypto_field_amount: 'Amount',
+  upgrade_crypto_amount: '{price} FLUX',
+  upgrade_crypto_field_address: 'Pay-to address',
+  upgrade_crypto_field_memo: 'Message (required)',
+  upgrade_crypto_how_title: 'How it works',
+  upgrade_crypto_step_1:
+    'Tap “Open in wallet” (or scan the QR) — your FLUX wallet opens with the amount, address and message prefilled.',
+  upgrade_crypto_step_2:
+    'Send the transfer. The message is what ties it to this device — don’t remove it.',
+  upgrade_crypto_step_3_add:
+    'Another 30 days is added on top of your current expiry within ~1 minute, on every gateway at once.',
+  upgrade_crypto_step_3_unlock:
+    'This device unlocks automatically within ~1 minute, on every gateway at once.',
+  upgrade_crypto_prepay_tip: {
+    one: '<lead>Prepay ahead: </lead>send a multiple of the amount to add that many months at once — e.g. {total} FLUX = {n} month. Extra months stack (up to 24), so you can top up any time.',
+    other:
+      '<lead>Prepay ahead: </lead>send a multiple of the amount to add that many months at once — e.g. {total} FLUX = {n} months. Extra months stack (up to 24), so you can top up any time.',
+  },
+  upgrade_crypto_note:
+    'Payment is verified on the Flux blockchain and tied to this device’s key — we never see who you are, and there’s no account to create. Tap-and-hold any field to copy it.',
+
+  // ---- Recovery-key reminder (TransferNoticeSheet) ----
+  transfer_notice_title: 'Save your recovery key',
+  transfer_notice_body:
+    'Your Premium belongs to this device’s identity. With its recovery key, you can bring it back after reinstalling the app or on a new phone. A password manager is a good place to keep it.',
+  transfer_notice_show_key: 'Show recovery key',
+  transfer_notice_dismiss: 'Not now',
+
+  // ---- Data disclosure (App Store 5.4) ----
+  disclosure_title: 'Before you connect',
+  disclosure_done: 'Done',
+  disclosure_lede:
+    'CumulusVPN is a decentralized VPN. Here is exactly what is collected and how it is used — in full, before you use the service.',
+  disclosure_collect_title: 'What we collect',
+  disclosure_collect_1: 'No activity, traffic, DNS or connection logs. Ever.',
+  disclosure_collect_2:
+    'No account, email address or phone number is required — your identity is just a key.',
+  disclosure_collect_3:
+    'No third-party analytics, advertising or tracking SDKs are bundled in this app.',
+  disclosure_device_title: 'What stays on this device',
+  disclosure_device_1:
+    'Your WireGuard keypair is generated on this device. The private key is never sent to us or to any gateway.',
+  disclosure_device_backup_ios:
+    'A copy of the key is kept in this iPhone’s Keychain, so deleting and reinstalling the app keeps your identity and plan. You can turn this off in Settings.',
+  disclosure_device_backup_android:
+    'A copy of the key is backed up with Google’s Block Store — end-to-end encrypted with your screen lock, so neither Google nor we can read it — so reinstalling or moving to a new phone keeps your identity and plan. You can turn this off in Settings.',
+  disclosure_device_3:
+    'Your preferences, favourite countries and a cached gateway list are stored locally only.',
+  disclosure_gateway_title: 'What a gateway necessarily sees',
+  disclosure_gateway_1:
+    'Your IP address and encrypted packets — this is unavoidable, it is how traffic is routed to you.',
+  disclosure_gateway_2:
+    'It is used only to carry your session and is not retained after the session ends.',
+  disclosure_gateway_3: 'Gateways are run by independent Flux node operators, not by us.',
+  disclosure_plan_title: 'Your plan',
+  disclosure_plan_1:
+    'Premium is optional. If you subscribe in the app, payment is handled entirely by your app store — we never see your card or your identity, only the confirmation that unlocks premium.',
+  disclosure_plan_2:
+    'Your plan is checked using your public key alone — no account, no email, no personal details stored.',
+  disclosure_privacy_link: 'Read the full privacy policy',
+  disclosure_continue: 'Continue',
+  disclosure_continue_label: 'Continue to CumulusVPN',
 } satisfies Record<string, Message>;

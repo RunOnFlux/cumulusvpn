@@ -69,15 +69,11 @@ const TEXT_PROPS = new Set([
 
 /** Files later tasks still have to extract (repo-relative, forward slashes). */
 export const PENDING_FILES: readonly string[] = [
-  'src/screens/DisclosureScreen.tsx',
   'src/screens/SettingsScreen.tsx',
-  'src/screens/UpgradeScreen.tsx',
   'src/components/DnsSection.tsx',
   'src/components/IdentitySection.tsx',
   'src/components/PoweredByFlux.tsx',
   'src/components/SplitTunnelingSection.tsx',
-  'src/components/TransferNoticeSheet.tsx',
-  'src/components/Qr.tsx',
 ];
 
 const hasLetters = (s: string): boolean => /[A-Za-z]/.test(s);

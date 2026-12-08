@@ -25,6 +25,7 @@ import { SplitTunnelingSection } from '../components/SplitTunnelingSection';
 import { TierPill } from '../components/TierPill';
 import { Toggle } from '../components/Toggle';
 import { formatExpiry } from './UpgradeScreen';
+import { useI18n } from '../i18n/I18nProvider';
 import { color, font, radius, space } from '../theme/tokens';
 
 /** App version — Babel inlines this from package.json at build time (see
@@ -75,7 +76,8 @@ export function SettingsScreen({
       scrollRef.current?.scrollTo({ y: e.nativeEvent.layout.y, animated: false });
     }
   };
-  const expiry = formatExpiry(vpn.paidUntil);
+  const { locale } = useI18n();
+  const expiry = formatExpiry(vpn.paidUntil, locale);
   // Transport and routing choices are read when a tunnel is BUILT. Stealth
   // re-routes a live session in place, so it is only paused mid-transition;
   // node diversity applies from the next connect, so it stays locked while a

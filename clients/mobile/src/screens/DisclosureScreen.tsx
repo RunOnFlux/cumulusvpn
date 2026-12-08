@@ -13,6 +13,7 @@
  * If the substance changes, bump DISCLOSURE_VERSION so users see it again.
  */
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useI18n } from '../i18n/I18nProvider';
 import { color, radius, space } from '../theme/tokens';
 
 const PRIVACY_URL = 'https://cumulusvpn.com/privacy';
@@ -46,67 +47,54 @@ function Group({
 }
 
 export function DisclosureScreen({ onAccept, onClose }: Props): React.JSX.Element {
+  const { t } = useI18n();
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.title}>Before you connect</Text>
+        <Text style={styles.title}>{t('disclosure_title')}</Text>
         {onClose ? (
           <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
-            <Text style={styles.done}>Done</Text>
+            <Text style={styles.done}>{t('disclosure_done')}</Text>
           </Pressable>
         ) : null}
       </View>
 
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-        <Text style={styles.lede}>
-          CumulusVPN is a decentralized VPN. Here is exactly what is collected and how it is used —
-          in full, before you use the service.
-        </Text>
+        <Text style={styles.lede}>{t('disclosure_lede')}</Text>
 
         <Group
-          title="What we collect"
-          points={[
-            'No activity, traffic, DNS or connection logs. Ever.',
-            'No account, email address or phone number is required — your identity is just a key.',
-            'No third-party analytics, advertising or tracking SDKs are bundled in this app.',
-          ]}
+          title={t('disclosure_collect_title')}
+          points={[t('disclosure_collect_1'), t('disclosure_collect_2'), t('disclosure_collect_3')]}
         />
 
         <Group
-          title="What stays on this device"
+          title={t('disclosure_device_title')}
           points={[
-            'Your WireGuard keypair is generated on this device. The private key is never sent to us or to any gateway.',
+            t('disclosure_device_1'),
             Platform.OS === 'ios'
-              ? 'A copy of the key is kept in this iPhone’s Keychain, so deleting and reinstalling the app keeps your identity and plan. You can turn this off in Settings.'
-              : 'A copy of the key is backed up with Google’s Block Store — end-to-end encrypted with your screen lock, so neither Google nor we can read it — so reinstalling or moving to a new phone keeps your identity and plan. You can turn this off in Settings.',
-            'Your preferences, favourite countries and a cached gateway list are stored locally only.',
+              ? t('disclosure_device_backup_ios')
+              : t('disclosure_device_backup_android'),
+            t('disclosure_device_3'),
           ]}
         />
 
         <Group
-          title="What a gateway necessarily sees"
-          points={[
-            'Your IP address and encrypted packets — this is unavoidable, it is how traffic is routed to you.',
-            'It is used only to carry your session and is not retained after the session ends.',
-            'Gateways are run by independent Flux node operators, not by us.',
-          ]}
+          title={t('disclosure_gateway_title')}
+          points={[t('disclosure_gateway_1'), t('disclosure_gateway_2'), t('disclosure_gateway_3')]}
         />
 
         <Group
-          title="Your plan"
-          points={[
-            'Premium is optional. If you subscribe in the app, payment is handled entirely by your app store — we never see your card or your identity, only the confirmation that unlocks premium.',
-            'Your plan is checked using your public key alone — no account, no email, no personal details stored.',
-          ]}
+          title={t('disclosure_plan_title')}
+          points={[t('disclosure_plan_1'), t('disclosure_plan_2')]}
         />
 
         <Pressable
           style={styles.linkRow}
           onPress={() => void Linking.openURL(PRIVACY_URL)}
           accessibilityRole="link"
-          accessibilityLabel="Read the full privacy policy"
+          accessibilityLabel={t('disclosure_privacy_link')}
         >
-          <Text style={styles.linkText}>Read the full privacy policy</Text>
+          <Text style={styles.linkText}>{t('disclosure_privacy_link')}</Text>
           <Text style={styles.chev}>›</Text>
         </Pressable>
       </ScrollView>
@@ -117,9 +105,9 @@ export function DisclosureScreen({ onAccept, onClose }: Props): React.JSX.Elemen
             style={styles.cta}
             onPress={onAccept}
             accessibilityRole="button"
-            accessibilityLabel="Continue to CumulusVPN"
+            accessibilityLabel={t('disclosure_continue_label')}
           >
-            <Text style={styles.ctaText}>Continue</Text>
+            <Text style={styles.ctaText}>{t('disclosure_continue')}</Text>
           </Pressable>
         </View>
       ) : null}

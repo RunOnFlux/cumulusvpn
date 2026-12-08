@@ -6,6 +6,7 @@
 import { useMemo } from 'react';
 import { View } from 'react-native';
 import qrcode from 'qrcode-generator';
+import { useI18n } from '../i18n/I18nProvider';
 
 interface Props {
   readonly value: string;
@@ -22,6 +23,7 @@ const QUIET_MODULES = 2; // white "quiet zone" border, in modules
 const BLEED = 0.5;
 
 export function Qr({ value, size = 190 }: Props): React.JSX.Element {
+  const { t } = useI18n();
   const { runs, cell, dim } = useMemo(() => {
     const qr = qrcode(0, 'M'); // auto version, medium error correction
     qr.addData(value);
@@ -58,7 +60,7 @@ export function Qr({ value, size = 190 }: Props): React.JSX.Element {
   return (
     <View
       style={{ width: dim, height: dim, backgroundColor: '#fff', borderRadius: 12 }}
-      accessibilityLabel="Payment QR code"
+      accessibilityLabel={t('upgrade_crypto_qr_label')}
     >
       {runs.map((run, i) => (
         <View
