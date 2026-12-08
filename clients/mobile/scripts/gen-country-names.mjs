@@ -21,6 +21,7 @@ if (major < 23 || (major === 23 && minor < 6)) {
   process.exit(1);
 }
 
+const SHORT_STYLE_CODES = new Set(['HK']);
 const OUT = new URL('../src/i18n/countryNames.generated.ts', import.meta.url);
 const codes = Object.keys(EN_COUNTRY_NAMES);
 const locales = SUPPORTED_LOCALES.filter((l) => l !== 'en');
@@ -34,10 +35,18 @@ function quote(text) {
 
 let body = '';
 for (const locale of locales) {
-  const dn = new Intl.DisplayNames([locale], { type: 'region', fallback: 'none' });
+  const long = new Intl.DisplayNames([locale], { type: 'region', fallback: 'none' });
+  const short = new Intl.DisplayNames([locale], {
+    type: 'region',
+    style: 'short',
+    fallback: 'none',
+  });
   body += `  ${locale}: {\n`;
   for (const code of codes) {
-    const name = dn.of(code);
+    // CLDR's long Hong Kong name is clumsy ("Sonderverwaltungsregion Hongkong").
+    // Short form only for HK: short US/GB read "USA"/"UK". Keep in step with
+    // SHORT_STYLE_CODES in src/i18n/countries.ts.
+    const name = (SHORT_STYLE_CODES.has(code) ? short : long).of(code);
     if (!name || name === code) {
       throw new Error(`No CLDR region name for ${code} in ${locale}`);
     }

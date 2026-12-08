@@ -30,6 +30,12 @@ describe('countryName', () => {
       expect(countryName('JP', 'ja')).toBe('日本');
     });
 
+    it('uses the short Hong Kong name, and the long form for other codes', () => {
+      expect(countryName('HK', 'de')).toBe('Hongkong');
+      expect(countryName('HK', 'ja')).toBe('香港');
+      expect(countryName('US', 'de')).toBe('Vereinigte Staaten');
+    });
+
     it('falls back to the English name, then the upper-case code', () => {
       expect(countryName('XX', 'fr')).toBe('XX');
       expect(countryName('xx', 'fr')).toBe('XX');
@@ -48,6 +54,31 @@ describe('countryName', () => {
     });
     try {
       expect(countryName('DE', 'de')).toBe('from-intl');
+    } finally {
+      Object.defineProperty(Intl, 'DisplayNames', { value: original, configurable: true });
+    }
+  });
+
+  it('asks Intl.DisplayNames for the short style for Hong Kong only', () => {
+    const original = Intl.DisplayNames;
+    const styles: Record<string, string | undefined> = {};
+    Object.defineProperty(Intl, 'DisplayNames', {
+      value: class {
+        private readonly style: string | undefined;
+        constructor(_locales: unknown, options: { style?: string }) {
+          this.style = options.style;
+        }
+        of(code: string): string {
+          styles[code] = this.style;
+          return code;
+        }
+      },
+      configurable: true,
+    });
+    try {
+      countryName('HK', 'de');
+      countryName('US', 'de');
+      expect(styles).toEqual({ HK: 'short', US: 'long' });
     } finally {
       Object.defineProperty(Intl, 'DisplayNames', { value: original, configurable: true });
     }

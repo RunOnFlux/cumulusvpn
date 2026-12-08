@@ -20,7 +20,7 @@ import {
 import { gatewayQuality } from '@cumulusvpn/core';
 import type { QualityTone } from '@cumulusvpn/core';
 import type { Country } from '../lib/gateways';
-import { countryName, foldForSearch, matchesCountryQuery } from '../i18n/countries';
+import { compareNames, countryName, foldForSearch, matchesCountryQuery } from '../i18n/countries';
 import { formatNumber } from '../i18n/format';
 import { useI18n } from '../i18n/I18nProvider';
 import { qualityKey } from '../i18n/quality';
@@ -143,7 +143,10 @@ export function CountryPickerScreen({
             citiesFor(c.code).some((l) => foldForSearch(l.city).includes(q)),
         )
       : countries;
-    const sorted = [...matched].sort((a, b) => a.name.localeCompare(b.name));
+    // A-Z in the displayed language (cities stay English, so level 2 is unchanged).
+    const sorted = [...matched].sort((a, b) =>
+      compareNames(countryName(a.code, locale), countryName(b.code, locale), locale),
+    );
     const fav = sorted.filter((c) => favorites.includes(c.code));
     const rest = sorted.filter((c) => !favorites.includes(c.code));
     return [...fav, ...rest];

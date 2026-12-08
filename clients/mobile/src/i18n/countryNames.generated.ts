@@ -34,7 +34,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Sudáfrica',
     RU: 'Rusia',
     MY: 'Malasia',
-    HK: 'RAE de Hong Kong (China)',
+    HK: 'Hong Kong',
     AE: 'Emiratos Árabes Unidos',
   },
   pt: {
@@ -62,7 +62,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'África do Sul',
     RU: 'Rússia',
     MY: 'Malásia',
-    HK: 'Hong Kong, RAE da China',
+    HK: 'Hong Kong',
     AE: 'Emirados Árabes Unidos',
   },
   fr: {
@@ -90,7 +90,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Afrique du Sud',
     RU: 'Russie',
     MY: 'Malaisie',
-    HK: 'R.A.S. chinoise de Hong Kong',
+    HK: 'Hong Kong',
     AE: 'Émirats arabes unis',
   },
   de: {
@@ -118,7 +118,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Südafrika',
     RU: 'Russland',
     MY: 'Malaysia',
-    HK: 'Sonderverwaltungsregion Hongkong',
+    HK: 'Hongkong',
     AE: 'Vereinigte Arabische Emirate',
   },
   it: {
@@ -146,7 +146,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Sudafrica',
     RU: 'Russia',
     MY: 'Malaysia',
-    HK: 'RAS di Hong Kong',
+    HK: 'Hong Kong',
     AE: 'Emirati Arabi Uniti',
   },
   nl: {
@@ -174,7 +174,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Zuid-Afrika',
     RU: 'Rusland',
     MY: 'Maleisië',
-    HK: 'Hongkong SAR van China',
+    HK: 'Hongkong',
     AE: 'Verenigde Arabische Emiraten',
   },
   pl: {
@@ -202,7 +202,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Republika Południowej Afryki',
     RU: 'Rosja',
     MY: 'Malezja',
-    HK: 'SRA Hongkong (Chiny)',
+    HK: 'Hongkong',
     AE: 'Zjednoczone Emiraty Arabskie',
   },
   el: {
@@ -230,7 +230,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Νότια Αφρική',
     RU: 'Ρωσία',
     MY: 'Μαλαισία',
-    HK: 'Χονγκ Κονγκ ΕΔΠ Κίνας',
+    HK: 'Χονγκ Κονγκ',
     AE: 'Ηνωμένα Αραβικά Εμιράτα',
   },
   uk: {
@@ -258,7 +258,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Південно-Африканська Республіка',
     RU: 'Росія',
     MY: 'Малайзія',
-    HK: 'Гонконг, ОАР Китаю',
+    HK: 'Гонконг',
     AE: 'Обʼєднані Арабські Емірати',
   },
   ru: {
@@ -286,7 +286,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Южно-Африканская Республика',
     RU: 'Россия',
     MY: 'Малайзия',
-    HK: 'Гонконг (САР)',
+    HK: 'Гонконг',
     AE: 'ОАЭ',
   },
   tr: {
@@ -314,7 +314,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Güney Afrika',
     RU: 'Rusya',
     MY: 'Malezya',
-    HK: 'Çin Hong Kong ÖİB',
+    HK: 'Hong Kong',
     AE: 'Birleşik Arap Emirlikleri',
   },
   sv: {
@@ -342,7 +342,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Sydafrika',
     RU: 'Ryssland',
     MY: 'Malaysia',
-    HK: 'Hongkong SAR',
+    HK: 'Hongkong',
     AE: 'Förenade Arabemiraten',
   },
   da: {
@@ -370,7 +370,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Sydafrika',
     RU: 'Rusland',
     MY: 'Malaysia',
-    HK: 'SAR Hongkong',
+    HK: 'Hongkong',
     AE: 'De Forenede Arabiske Emirater',
   },
   nb: {
@@ -398,7 +398,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Sør-Afrika',
     RU: 'Russland',
     MY: 'Malaysia',
-    HK: 'Hongkong SAR Kina',
+    HK: 'Hongkong',
     AE: 'De forente arabiske emirater',
   },
   fi: {
@@ -426,7 +426,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Etelä-Afrikka',
     RU: 'Venäjä',
     MY: 'Malesia',
-    HK: 'Hongkong – Kiinan erityishallintoalue',
+    HK: 'Hongkong',
     AE: 'Arabiemiirikunnat',
   },
   ar: {
@@ -454,7 +454,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'جنوب أفريقيا',
     RU: 'روسيا',
     MY: 'ماليزيا',
-    HK: 'هونغ كونغ الصينية (منطقة إدارية خاصة)',
+    HK: 'هونغ كونغ',
     AE: 'الإمارات العربية المتحدة',
   },
   fa: {
@@ -482,7 +482,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'افریقای جنوبی',
     RU: 'روسیه',
     MY: 'مالزی',
-    HK: 'هنگ‌کنگ، منطقهٔ ویژهٔ اداری چین',
+    HK: 'هنگ‌کنگ',
     AE: 'امارات متحدهٔ عربی',
   },
   sw: {
@@ -510,7 +510,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Afrika Kusini',
     RU: 'Urusi',
     MY: 'Malesia',
-    HK: 'Hong Kong SAR China',
+    HK: 'Hong Kong',
     AE: 'Falme za Kiarabu',
   },
   hi: {
@@ -538,7 +538,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'दक्षिण अफ़्रीका',
     RU: 'रूस',
     MY: 'मलेशिया',
-    HK: 'हाँग काँग (चीन विशेष प्रशासनिक क्षेत्र)',
+    HK: 'हाँग काँग',
     AE: 'संयुक्त अरब अमीरात',
   },
   id: {
@@ -566,7 +566,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Afrika Selatan',
     RU: 'Rusia',
     MY: 'Malaysia',
-    HK: 'Hong Kong DAK Tiongkok',
+    HK: 'Hong Kong',
     AE: 'Uni Emirat Arab',
   },
   th: {
@@ -594,7 +594,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'แอฟริกาใต้',
     RU: 'รัสเซีย',
     MY: 'มาเลเซีย',
-    HK: 'เขตปกครองพิเศษฮ่องกงแห่งสาธารณรัฐประชาชนจีน',
+    HK: 'ฮ่องกง',
     AE: 'สหรัฐอาหรับเอมิเรตส์',
   },
   vi: {
@@ -622,7 +622,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: 'Nam Phi',
     RU: 'Nga',
     MY: 'Malaysia',
-    HK: 'Đặc khu Hành chính Hồng Kông, Trung Quốc',
+    HK: 'Hồng Kông',
     AE: 'Các Tiểu Vương quốc Ả Rập Thống nhất',
   },
   zh: {
@@ -650,7 +650,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: '南非',
     RU: '俄罗斯',
     MY: '马来西亚',
-    HK: '中国香港特别行政区',
+    HK: '香港',
     AE: '阿拉伯联合酋长国',
   },
   ja: {
@@ -678,7 +678,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: '南アフリカ',
     RU: 'ロシア',
     MY: 'マレーシア',
-    HK: '中華人民共和国香港特別行政区',
+    HK: '香港',
     AE: 'アラブ首長国連邦',
   },
   ko: {
@@ -706,7 +706,7 @@ export const COUNTRY_NAMES_BY_LOCALE: Record<Exclude<Locale, 'en'>, Record<strin
     ZA: '남아프리카',
     RU: '러시아',
     MY: '말레이시아',
-    HK: '홍콩(중국 특별행정구)',
+    HK: '홍콩',
     AE: '아랍에미리트',
   },
 };

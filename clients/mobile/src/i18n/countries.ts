@@ -10,26 +10,35 @@ import { EN_COUNTRY_NAMES } from '../lib/countryNamesEn';
 import { COUNTRY_NAMES_BY_LOCALE } from './countryNames.generated';
 
 type RegionNames = { of(code: string): string | undefined };
+type RegionStyle = 'long' | 'short';
 
-/** One `Intl.DisplayNames` per locale, rebuilt if the engine's constructor changes. */
-const displayNamesCache = new Map<Locale, { ctor: unknown; names: RegionNames | null }>();
+/**
+ * Codes shown in the short CLDR style: the long Hong Kong name is clumsy
+ * ("Sonderverwaltungsregion Hongkong"). Short US/GB read "USA"/"UK", so every
+ * other code stays long. Keep in step with the generator.
+ */
+const SHORT_STYLE_CODES: ReadonlySet<string> = new Set(['HK']);
+
+/** One `Intl.DisplayNames` per locale and style, rebuilt if the engine's constructor changes. */
+const displayNamesCache = new Map<string, { ctor: unknown; names: RegionNames | null }>();
 
 /** An `Intl.DisplayNames` for regions in `locale`, or null when the engine has none. */
-function regionDisplayNames(locale: Locale): RegionNames | null {
+function regionDisplayNames(locale: Locale, style: RegionStyle): RegionNames | null {
   const ctor = typeof Intl === 'undefined' ? undefined : Intl.DisplayNames;
-  const cached = displayNamesCache.get(locale);
+  const cacheKey = `${locale}:${style}`;
+  const cached = displayNamesCache.get(cacheKey);
   if (cached && cached.ctor === ctor) {
     return cached.names;
   }
   let names: RegionNames | null = null;
   try {
     if (typeof ctor === 'function') {
-      names = new Intl.DisplayNames([locale], { type: 'region', fallback: 'none' });
+      names = new Intl.DisplayNames([locale], { type: 'region', style, fallback: 'none' });
     }
   } catch {
     names = null;
   }
-  displayNamesCache.set(locale, { ctor, names });
+  displayNamesCache.set(cacheKey, { ctor, names });
   return names;
 }
 
@@ -46,7 +55,8 @@ export function countryName(code: string, locale: Locale): string {
     return english ?? cc;
   }
   try {
-    const fromIntl = regionDisplayNames(locale)?.of(cc);
+    const style = SHORT_STYLE_CODES.has(cc) ? 'short' : 'long';
+    const fromIntl = regionDisplayNames(locale, style)?.of(cc);
     if (fromIntl) {
       return fromIntl;
     }
@@ -75,4 +85,16 @@ export function matchesCountryQuery(code: string, query: string, locale: Locale)
   return [countryName(cc, locale), EN_COUNTRY_NAMES[cc] ?? '', cc].some((candidate) =>
     foldForSearch(candidate).includes(q),
   );
+}
+
+/**
+ * Order two names for a list in `locale` (A-Z in that language). Falls back to
+ * the plain comparison if the engine rejects the locale argument.
+ */
+export function compareNames(a: string, b: string, locale: Locale): number {
+  try {
+    return a.localeCompare(b, locale);
+  } catch {
+    return a.localeCompare(b);
+  }
 }

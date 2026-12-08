@@ -25,6 +25,7 @@ const countries = [
   country('DE', 'Germany', 'Frankfurt'),
   country('AT', 'Austria', 'Vienna', { nodeCount: 1, latencyMs: null }),
   country('JP', 'Japan', 'Tokyo'),
+  country('FR', 'France', 'Paris'),
 ];
 
 const mounted: ReactTestRenderer[] = [];
@@ -70,7 +71,7 @@ describe('<CountryPickerScreen />', () => {
   it('renders the English strings and row lines unchanged', async () => {
     const r = await render();
     const lines = texts(r);
-    expect(r.root.findByType(TextInput).props.placeholder).toBe('Search 3 countries…');
+    expect(r.root.findByType(TextInput).props.placeholder).toBe('Search 4 countries…');
     expect(lines).toContain('Choose location');
     expect(lines).toContain('Automatic');
     expect(lines).toContain('2 nodes · Frankfurt');
@@ -78,6 +79,30 @@ describe('<CountryPickerScreen />', () => {
     expect(lines).toContain('40 ms · 50% load');
     expect(lines).toContain('— ms · 50% load');
     expect(lines).toContain('Untested');
+  });
+
+  /** The country names in the order the list shows them. */
+  const order = (r: ReactTestRenderer, names: readonly string[]): string[] =>
+    texts(r).filter((line) => names.includes(line));
+
+  it('sorts A-Z in English, unchanged', async () => {
+    const r = await render('en');
+    expect(order(r, ['Austria', 'France', 'Germany', 'Japan'])).toEqual([
+      'Austria',
+      'France',
+      'Germany',
+      'Japan',
+    ]);
+  });
+
+  it('sorts A-Z by the displayed name: Deutschland is among the D, before Frankreich', async () => {
+    const r = await render('de');
+    expect(order(r, ['Deutschland', 'Frankreich', 'Japan', 'Österreich'])).toEqual([
+      'Deutschland',
+      'Frankreich',
+      'Japan',
+      'Österreich',
+    ]);
   });
 
   it('lists countries in the app language', async () => {
