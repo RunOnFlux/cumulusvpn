@@ -45,4 +45,7 @@ describe('trackingFor', () => {
     expect(trackingFor('ar', 0.9)).toBe(0);
     expect(trackingFor('fa', 0.4)).toBe(0);
   });
+  it('drops it for Devanagari (hi), which also joins its letters', () => {
+    expect(trackingFor('hi', 0.9)).toBe(0);
+  });
 });

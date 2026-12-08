@@ -1,7 +1,8 @@
-import { act, create, type ReactTestRenderer } from 'react-test-renderer';
-import { Text } from 'react-native';
+import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+import { Text, View } from 'react-native';
 import type { GatewayInfo } from '@cumulusvpn/core';
 import { ConnectScreen } from './ConnectScreen';
+import { TierPill } from '../components/TierPill';
 import type { Country, RouteEndpoint } from '../lib/gateways';
 import type { VpnActions, VpnModel } from '../state/useVpn';
 import type { Locale } from '../i18n';
@@ -90,6 +91,39 @@ describe('<ConnectScreen />', () => {
     const brand = r.root.findAllByType(Text).find((n) => n.props.children === 'CumulusVPN');
     expect(brand?.props.numberOfLines).toBe(1);
     expect(brand?.props.adjustsFontSizeToFit).toBe(true);
+  });
+
+  it('lets the tier pill and its row shrink so the gear stays on screen', () => {
+    let r!: ReactTestRenderer;
+    act(() => {
+      r = create(
+        withI18n(
+          <ConnectScreen
+            vpn={makeVpn({})}
+            onOpenCountries={() => undefined}
+            onOpenEntry={() => undefined}
+            onOpenExit={() => undefined}
+            onOpenSettings={() => undefined}
+            onOpenUpgrade={() => undefined}
+          />,
+          'de',
+        ),
+      );
+    });
+    const flat = (node: ReactTestInstance): Record<string, unknown> =>
+      Object.assign({}, ...[node.props.style].flat(Infinity).filter(Boolean));
+    // The pressable around the pill, then the row that holds pill and gear.
+    let pillPress = r.root.findByType(TierPill).parent;
+    while (pillPress && typeof pillPress.props.onPress !== 'function') {
+      pillPress = pillPress.parent;
+    }
+    expect(flat(pillPress!).flexShrink).toBe(1);
+    let row = pillPress!.parent;
+    while (row && row.type !== View) {
+      row = row.parent;
+    }
+    expect(flat(row!).flexShrink).toBe(1);
+    act(() => r.unmount());
   });
 
   it('says untested, with a dash for the ping, before the first measurement', () => {

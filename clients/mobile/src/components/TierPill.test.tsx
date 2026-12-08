@@ -64,6 +64,8 @@ describe('<TierPill />', () => {
     const text = tree.root.findByType(Text);
     expect(text.props.numberOfLines).toBe(1);
     expect(text.props.adjustsFontSizeToFit).toBe(true);
+    // Never shrinks below 70 % of the chosen size, so it stays readable.
+    expect(text.props.minimumFontScale).toBeGreaterThanOrEqual(0.7);
     act(() => tree.unmount());
   });
 });

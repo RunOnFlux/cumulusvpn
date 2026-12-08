@@ -428,7 +428,7 @@ export const de: Catalog = {
     'Gateways werden von unabhängigen Flux-Knotenbetreibern betrieben, nicht von uns.',
   disclosure_plan_title: 'Dein Tarif',
   disclosure_plan_1:
-    'Premium ist optional. Wenn du in der App abonnierst, wickelt dein App Store die Zahlung komplett ab – wir sehen nie deine Karte oder deine Identität, nur die Bestätigung, die Premium freischaltet.',
+    'Premium ist optional. Wenn du in der App abonnierst, wickelt der App-Store deines Geräts die Zahlung komplett ab – wir sehen nie deine Karte oder deine Identität, nur die Bestätigung, die Premium freischaltet.',
   disclosure_plan_2:
     'Dein Tarif wird allein anhand deines öffentlichen Schlüssels geprüft – kein Konto, keine E-Mail, keine gespeicherten persönlichen Daten.',
   disclosure_privacy_link: 'Vollständige Datenschutzerklärung lesen',

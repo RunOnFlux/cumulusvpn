@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
     marginBottom: space.md,
   },
   title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
-  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
   back: { color: color.cyan, fontSize: 28, fontWeight: '400', marginTop: -2 },
   sectionLabel: {
     color: color.inkFaint,

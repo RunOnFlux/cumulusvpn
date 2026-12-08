@@ -34,6 +34,19 @@ function canon(message: Message): string {
   );
 }
 
+/**
+ * A mobile message without the leading U+200F RIGHT-TO-LEFT MARK that ar and fa
+ * put before a Latin-led string (see rtlText.test.ts). The mark sets the
+ * paragraph direction only; the words still have to match the web exactly.
+ */
+function withoutLeadingRlm(message: Message): Message {
+  const strip = (text: string): string => text.replace(/^\u200F/, '');
+  if (typeof message === 'string') return strip(message);
+  return Object.fromEntries(
+    Object.entries(message).map(([form, text]) => [form, strip(text)]),
+  ) as Message;
+}
+
 /** The web catalog of a locale, loaded only when asked for. */
 function webCatalog(locale: Locale): Catalog {
   const mod = jest.requireActual<Record<string, Catalog>>(
@@ -78,7 +91,7 @@ export function webReuseViolations(
     if (mine === undefined) continue;
     const accepted = webKeys.map((webKey) => web[webKey]).filter((m) => m !== undefined);
     if (accepted.length === 0) continue;
-    if (!accepted.some((m) => canon(m) === canon(mine))) {
+    if (!accepted.some((m) => canon(m) === canon(withoutLeadingRlm(mine)))) {
       problems.push(
         `${locale}.${key}: differs from the web translation (web ${webKeys.join(', ')}): ` +
           `mobile ${canon(mine)}, web ${accepted.map((m) => canon(m)).join(' or ')}`,

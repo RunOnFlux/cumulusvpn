@@ -67,6 +67,63 @@ async function search(r: ReactTestRenderer, query: string): Promise<void> {
   });
 }
 
+describe('<CountryPickerScreen /> headers', () => {
+  const flat = (style: unknown): Record<string, unknown> =>
+    Object.assign({}, ...[style].flat(Infinity).filter(Boolean));
+
+  it('lets the list title wrap to two lines and shrink', async () => {
+    const r = await render();
+    const title = r.root.findAllByType(Text).find((n) => n.props.children === 'Choose location');
+    expect(title?.props.numberOfLines).toBe(2);
+    expect(title?.props.adjustsFontSizeToFit).toBe(true);
+    expect(flat(title?.props.style).flexShrink).toBe(1);
+  });
+
+  it('city view: the back button and its title shrink, so Done stays on screen', async () => {
+    let r!: ReactTestRenderer;
+    await act(async () => {
+      r = create(
+        withI18n(
+          <CountryPickerScreen
+            countries={countries}
+            locations={[
+              country('DE', 'Germany', 'Frankfurt', { id: 'DE:fra' }),
+              country('DE', 'Germany', 'Berlin', { id: 'DE:ber' }),
+            ]}
+            selectedCode={null}
+            onSelect={() => undefined}
+            onClose={() => undefined}
+            onRefresh={async () => undefined}
+            favorites={[]}
+            onToggleFavorite={() => undefined}
+          />,
+        ),
+      );
+    });
+    mounted.push(r);
+    const row = r.root.findAllByType(Text).find((n) => n.props.children === 'Germany');
+    let pressable = row?.parent;
+    while (pressable && typeof pressable.props.onPress !== 'function') {
+      pressable = pressable.parent;
+    }
+    const open = pressable!.props.onPress as () => void;
+    await act(async () => open());
+
+    const title = r.root
+      .findAllByType(Text)
+      .find((n) => [n.props.children].flat().join('').endsWith('Germany'));
+    expect(title?.props.numberOfLines).toBe(2);
+    expect(title?.props.adjustsFontSizeToFit).toBe(true);
+    expect(flat(title?.props.style).flexShrink).toBe(1);
+    let back = title?.parent;
+    while (back && typeof back.props.onPress !== 'function') {
+      back = back.parent;
+    }
+    expect(flat(back?.props.style).flexShrink).toBe(1);
+    expect(r.root.findAllByType(Text).some((n) => n.props.children === 'Done')).toBe(true);
+  });
+});
+
 describe('<CountryPickerScreen />', () => {
   it('renders the English strings and row lines unchanged', async () => {
     const r = await render();

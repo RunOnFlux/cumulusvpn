@@ -4,9 +4,11 @@ import type { Locale } from '@cumulusvpn/core';
 
 /**
  * Tell the platform whether this locale may lay out right-to-left. Never calls
- * `forceRTL`: the native layout direction follows the system language and only
- * changes on the next launch, so a language switched while the app is running
- * gets its text at once and its mirrored layout after a restart.
+ * `forceRTL`: the native layout direction follows the system language (on
+ * Android, MainApplication sets it from the app's language before React Native
+ * starts, see AppLocale.kt) and only changes on the next launch, so a language
+ * switched while the app is running gets its text at once and its mirrored
+ * layout after a restart.
  *
  * Returns true when the live direction differs from the wanted one, that is a
  * restart is needed for the layout to follow.
@@ -35,10 +37,14 @@ export function endAlign(isRtl: boolean): 'left' | 'right' {
   return isRtl ? 'left' : 'right';
 }
 
+/** Scripts that join their letters: Arabic (ar, fa) and Devanagari (hi). */
+const JOINED_SCRIPT_LOCALES: readonly Locale[] = [...RTL_LOCALES, 'hi'];
+
 /**
- * Letter spacing for a tracked label. Arabic script (ar, fa) joins its letters;
- * any tracking breaks the joins on iOS, so those locales get none.
+ * Letter spacing for a tracked label. Joined scripts (Arabic for ar and fa,
+ * Devanagari for hi) break their joins on iOS under any tracking, so those
+ * locales get none.
  */
 export function trackingFor(locale: Locale, spacing: number): number {
-  return RTL_LOCALES.includes(locale) ? 0 : spacing;
+  return JOINED_SCRIPT_LOCALES.includes(locale) ? 0 : spacing;
 }

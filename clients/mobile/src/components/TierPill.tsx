@@ -25,7 +25,7 @@ export function TierPill({ tier }: Props): React.JSX.Element {
         ]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.5}
+        minimumFontScale={0.7}
       >
         {premium ? t('tier_premium') : t('tier_free')}
       </Text>

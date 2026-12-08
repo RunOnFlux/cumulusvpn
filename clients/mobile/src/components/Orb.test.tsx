@@ -36,7 +36,11 @@ describe('<Orb />', () => {
     expect(text.props.adjustsFontSizeToFit).toBe(true);
     const style = Object.assign({}, ...[text.props.style].flat(Infinity).filter(Boolean));
     expect(style.textAlign).toBe('center');
-    expect(style.maxWidth).toBeLessThanOrEqual(100);
+    // Room for the longest English label on one line (Menlo 11 pt, ~0.602 em advance +
+    // 0.9 tracking per character), inside the 118 pt inner core.
+    const longestEnglish = Math.max('Tap to connect'.length, 'Disconnecting…'.length);
+    expect(style.maxWidth).toBeGreaterThanOrEqual(longestEnglish * (0.602 * 11 + 0.9));
+    expect(style.maxWidth).toBeLessThanOrEqual(118);
     act(() => tree.unmount());
   });
 

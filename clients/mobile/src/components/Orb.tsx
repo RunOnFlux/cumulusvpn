@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     // Long (de) and tall-script (th, hi) labels: stay centered inside the core
     // circle; wrap to two lines, then shrink, rather than spill past its edge.
     textAlign: 'center',
-    maxWidth: 100,
+    maxWidth: 112,
   },
   glyph: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center' },
   glyphArc: {

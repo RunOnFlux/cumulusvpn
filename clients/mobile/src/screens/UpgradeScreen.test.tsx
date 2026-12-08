@@ -135,6 +135,16 @@ describe('<UpgradeScreen /> English output', () => {
     jest.useRealTimers();
   });
 
+  it('lets a long title wrap to two lines and shrink, keeping Done on screen', () => {
+    const r = render();
+    const title = r.root.findAllByType(Text).find((n) => n.props.children === 'Upgrade to Premium');
+    expect(title?.props.numberOfLines).toBe(2);
+    expect(title?.props.adjustsFontSizeToFit).toBe(true);
+    const style = Object.assign({}, ...[title?.props.style].flat(Infinity).filter(Boolean));
+    expect(style.flexShrink).toBe(1);
+    act(() => r.unmount());
+  });
+
   it('free tier without any purchase flag', () => {
     const r = render();
     expect(texts(r)).toEqual(
