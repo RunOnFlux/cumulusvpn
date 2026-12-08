@@ -134,8 +134,8 @@ export const ja: Catalog = {
   picker_city_count: {
     other: '{n} 都市',
   },
-  picker_any_city: 'すべての都市',
-  picker_any_city_in: '{country} のすべての都市',
+  picker_any_city: 'どの都市でも',
+  picker_any_city_in: '{country} のどの都市でも',
   picker_whole_country: '国全体 · {nodes} から最適',
   picker_row_multi: '{cities} · {nodes}',
   picker_row_single: '{nodes} · {city}',
@@ -164,7 +164,7 @@ export const ja: Catalog = {
   upgrade_iap_cancelled_until_period_end:
     '解約済み — 支払い済みの期間が終わるまでプレミアムを利用できます',
   upgrade_iap_manage: '管理',
-  upgrade_iap_resubscribe: '再登録',
+  upgrade_iap_resubscribe: '再購読',
   upgrade_iap_done:
     '登録が完了しました。この端末はすべてのサーバーでフルスピードになります。管理や解約は、ストアのアカウントからいつでもできます。',
   upgrade_iap_section_renew: '自動更新にする',

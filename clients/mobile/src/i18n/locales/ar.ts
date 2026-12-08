@@ -21,7 +21,7 @@ export const ar: Catalog = {
   error_identity_replace_failed: 'تعذّر استبدال النسخة الاحتياطية.',
   error_split_invalid: 'عنوان IP أو نطاق CIDR غير صالح.',
   error_killswitch_blocked:
-    'مفتاح القطع مفعّل: كل حركة الإنترنت محظورة حتى يعود اتصال VPN. اقطع الاتصال لإيقافه.',
+    'مفتاح الإيقاف الفوري مفعّل: كل حركة الإنترنت محظورة حتى يعود اتصال VPN. اقطع الاتصال لإيقافه.',
   error_connect_timeout: 'انتهت مهلة الاتصال. جرّب موقعًا آخر.',
   error_vpn_permission: 'يلزم إذن VPN للاتصال.',
   error_no_gateways: 'لا يمكن الوصول إلى أي بوابة',
@@ -82,7 +82,7 @@ export const ar: Catalog = {
   connect_not_connected: 'غير متصل',
   connect_stat_download: 'التنزيل',
   connect_stat_upload: 'الرفع',
-  connect_stat_ping: 'زمن الاستجابة',
+  connect_stat_ping: 'بينغ',
   connect_data_used: 'البيانات المستخدمة ↓ {down} · ↑ {up}',
   connect_updating_servers: 'جارٍ تحديث الخوادم من شبكة Flux…',
   connect_location_auto: 'تلقائي',
@@ -96,7 +96,7 @@ export const ar: Catalog = {
   connect_btn_reconnect: 'إعادة الاتصال',
   connect_btn_connect: 'اتصل',
   connect_mode_fast: 'سريع',
-  connect_mode_multihop: 'متعدد القفزات',
+  connect_mode_multihop: 'تعدد القفزات',
   connect_mh_balanced_title: 'متوازن — البلد نفسه',
   connect_mh_balanced_sub: 'الدخول ≠ الخروج، ولاية قضائية واحدة · زمن استجابة ~1.3–1.6×',
   connect_mh_max_title: 'أقصى خصوصية — ولايتان قضائيتان',
@@ -106,13 +106,13 @@ export const ar: Catalog = {
   connect_hop_auto: 'تلقائي',
   connect_mh_tradeoff:
     'أبطأ — توقّع زمن استجابة أعلى بنحو الضعف وسرعة قصوى أقل. في المقابل، لا يرى أي خادم بمفرده هويتك ووجهتك معًا.',
-  connect_ks_title: 'مفتاح القطع',
+  connect_ks_title: 'مفتاح الإيقاف الفوري',
   connect_ks_sub_off: 'يحظر كل حركة المرور إذا انقطع اتصال VPN في أي وقت',
   connect_ks_sub_on: 'مفعّل — يحظر كل حركة المرور إذا انقطع اتصال VPN',
   connect_ks_sub_on_android:
     'مفعّل — يحظر كل حركة المرور إذا انقطع اتصال VPN. فعّل أيضًا «حظر الاتصالات بدون شبكة VPN» لتبقى محميًا عندما يكون التطبيق مغلقًا',
   connect_ks_open_settings: 'فتح إعدادات VPN ‹',
-  connect_blocked_title: 'الإنترنت محظور بواسطة مفتاح القطع',
+  connect_blocked_title: 'الإنترنت محظور بواسطة مفتاح الإيقاف الفوري',
   connect_blocked_sub:
     'انقطع اتصال VPN. لا يُرسَل أي شيء خارج VPN بينما يواصل CumulusVPN محاولة إعادة الاتصال.',
   connect_blocked_disconnect: 'اقطع الاتصال وأوقف VPN ‹',
@@ -185,8 +185,8 @@ export const ar: Catalog = {
     'بانتظار موافقة المتجر على دفعتك. يُفعَّل بريميوم تلقائيًا فور اكتمالها.',
   upgrade_iap_plan_monthly: 'شهري',
   upgrade_iap_plan_annual: 'سنوي',
-  upgrade_iap_unit_month: '/ شهريًا',
-  upgrade_iap_unit_year: '/ سنويًا',
+  upgrade_iap_unit_month: '/ شهر',
+  upgrade_iap_unit_year: '/ سنة',
   upgrade_iap_save_badge: 'وفّر {pct}%',
   upgrade_iap_btn_subscribe: 'اشترك',
   upgrade_iap_btn_opening: 'جارٍ فتح المتجر…',
@@ -199,7 +199,7 @@ export const ar: Catalog = {
   upgrade_iap_transfer_copy:
     'في حساب المتجر اشتراك CumulusVPN مرتبط بهوية أخرى — هذا الجهاز قبل إعادة تثبيت التطبيق، أو هاتف آخر. هل تنقله إلى هذا الجهاز؟',
   upgrade_iap_transfer_note:
-    'عندها يفتح باقي الفترة الحالية وكل التجديدات هذا الجهاز. وتحتفظ الهوية الأخرى ببريميوم حتى نهاية فترتها الحالية. يمكن نقل الاشتراك مرة كل 30 يومًا.',
+    'عندها يُفعَّل بريميوم على هذا الجهاز لبقية الفترة الحالية ولكل التجديدات. وتحتفظ الهوية الأخرى ببريميوم حتى نهاية فترتها الحالية. يمكن نقل الاشتراك مرة كل 30 يومًا.',
   upgrade_iap_transfer_btn: 'انقله إلى هنا',
   upgrade_iap_transfer_dismiss: 'ليس الآن',
   upgrade_iap_offer_ios: 'هل لديك رمز عرض من App Store؟',
@@ -210,13 +210,13 @@ export const ar: Catalog = {
   upgrade_voucher_btn_redeem: 'استرداد',
   upgrade_voucher_btn_checking: 'جارٍ التحقق…',
   upgrade_voucher_activating: {
-    zero: '{n} يوم من بريميوم قيد التفعيل على الشبكة اللامركزية — وتُفعَّل على كل البوابات خلال دقيقة.',
-    one: '{n} يوم من بريميوم قيد التفعيل على الشبكة اللامركزية — وتُفعَّل على كل البوابات خلال دقيقة.',
-    two: '{n} يومان من بريميوم قيد التفعيل على الشبكة اللامركزية — وتُفعَّل على كل البوابات خلال دقيقة.',
-    few: '{n} أيام من بريميوم قيد التفعيل على الشبكة اللامركزية — وتُفعَّل على كل البوابات خلال دقيقة.',
-    many: '{n} يومًا من بريميوم قيد التفعيل على الشبكة اللامركزية — وتُفعَّل على كل البوابات خلال دقيقة.',
+    zero: '{n} يوم من بريميوم قيد التفعيل على الشبكة اللامركزية — ويُفعَّل على كل البوابات خلال دقيقة.',
+    one: '{n} يوم من بريميوم قيد التفعيل على الشبكة اللامركزية — ويُفعَّل على كل البوابات خلال دقيقة.',
+    two: '{n} يومان من بريميوم قيد التفعيل على الشبكة اللامركزية — ويُفعَّل على كل البوابات خلال دقيقة.',
+    few: '{n} أيام من بريميوم قيد التفعيل على الشبكة اللامركزية — ويُفعَّل على كل البوابات خلال دقيقة.',
+    many: '{n} يومًا من بريميوم قيد التفعيل على الشبكة اللامركزية — ويُفعَّل على كل البوابات خلال دقيقة.',
     other:
-      '{n} يوم من بريميوم قيد التفعيل على الشبكة اللامركزية — وتُفعَّل على كل البوابات خلال دقيقة.',
+      '{n} يوم من بريميوم قيد التفعيل على الشبكة اللامركزية — ويُفعَّل على كل البوابات خلال دقيقة.',
   },
   upgrade_voucher_error_discount: 'هذا رمز خصم للبطاقة — استخدمه عند الدفع على cumulusvpn.com.',
   upgrade_voucher_error_expired: 'انتهت صلاحية هذا الرمز.',
@@ -285,7 +285,7 @@ export const ar: Catalog = {
   settings_section_connection: 'الاتصال',
   settings_autoconnect_title: 'الاتصال التلقائي عند التشغيل',
   settings_autoconnect_sub: 'الاتصال تلقائيًا عند فتح التطبيق',
-  settings_killswitch_title: 'مفتاح القطع',
+  settings_killswitch_title: 'مفتاح الإيقاف الفوري',
   settings_killswitch_sub: 'حظر كل حركة المرور إذا انقطع اتصال VPN',
   settings_stealth_title: 'وضع التخفي',
   settings_stealth_sub: 'إخفاء حركة VPN لتجاوز الحجب. أبطأ.',
@@ -329,12 +329,13 @@ export const ar: Catalog = {
   split_mode_off: 'إيقاف',
   split_mode_exclude: 'استبعاد المُدرجة',
   split_mode_include: 'هذه فقط',
-  split_premium_upsell: 'تقسيم النفق ميزة في بريميوم — رقِّ لتوجيه حركة المرور التي تختارها فقط.',
+  split_premium_upsell:
+    'تقسيم النفق ميزة في بريميوم — قم بالترقية لتوجيه حركة المرور التي تختارها فقط.',
   split_warn_exclude_device:
     'الحركة المستبعدة تغادر هذا الجهاز دون حماية وتُظهر عنوان IP الحقيقي الخاص بك.',
   split_warn_include: 'الوجهات المُدرجة فقط محمية — كل ما عداها يُظهر عنوان IP الحقيقي الخاص بك.',
   split_ios_kill_switch:
-    'يوجّه مفتاح القطع كل حركة المرور عبر VPN، لذا لا تُطبَّق هذه القواعد ما دام مفعّلًا. أوقف مفتاح القطع لاستخدام تقسيم النفق.',
+    'يوجّه مفتاح الإيقاف الفوري كل حركة المرور عبر VPN، لذا لا تُطبَّق هذه القواعد ما دام مفعّلًا. أوقف مفتاح الإيقاف الفوري لاستخدام تقسيم النفق.',
   split_lan_label: 'السماح بالوصول إلى الشبكة المحلية (طابعات، NAS، بث)',
   split_ios_no_apps:
     'قواعد التطبيقات غير متاحة على iPhone وiPad — تقصر Apple توجيه VPN لكل تطبيق على الأجهزة التي تديرها مؤسسة. قواعد IP أدناه تعمل بشكل طبيعي.',
@@ -393,7 +394,7 @@ export const ar: Catalog = {
   identity_restore_title: 'استعادة هذه الهوية؟',
   identity_restore_body: 'ينتقل هذا الجهاز إلى الهوية {next} وينقطع اتصال VPN.',
   identity_restore_body_with_current:
-    'ينتقل هذا الجهاز إلى الهوية {next} وينقطع اتصال VPN. يبقى بريميوم المدفوع للهوية الحالية ({current}) معها — احفظ مفتاح استعادتها أولًا إن كان عليها اشتراك.',
+    'ينتقل هذا الجهاز إلى الهوية {next} وينقطع اتصال VPN. يبقى بريميوم المدفوع للهوية الحالية ({current}) معها — احفظ مفتاح استعادتها أولًا إن كان عليها بريميوم.',
   identity_restored_ok: 'تمت الاستعادة. يظهر بريميوم هذه الهوية خلال دقيقة.',
   identity_switch_title: 'تبديل الهوية؟',
   identity_switch_body: 'ينتقل هذا الجهاز إلى الهوية المحفوظة احتياطيًا {other} وينقطع اتصال VPN.',
