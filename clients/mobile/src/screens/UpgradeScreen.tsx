@@ -865,7 +865,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   fieldValue: { color: color.ink, fontSize: 14, fontWeight: '600' },
-  fieldMono: { fontFamily: font.mono, fontSize: 12.5, fontWeight: '400' },
+  fieldMono: { fontFamily: font.mono, fontSize: 12.5, fontWeight: '400', writingDirection: 'ltr' },
   section: {
     color: color.inkFaint,
     fontSize: 11,

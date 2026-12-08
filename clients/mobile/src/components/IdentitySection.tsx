@@ -324,7 +324,13 @@ const styles = StyleSheet.create({
   },
   btnDisabled: { opacity: 0.45 },
   btnText: { color: color.ink, fontSize: 13, fontWeight: '600' },
-  key: { color: color.ink, fontFamily: font.mono, fontSize: 13, lineHeight: 19 },
+  key: {
+    color: color.ink,
+    fontFamily: font.mono,
+    fontSize: 13,
+    lineHeight: 19,
+    writingDirection: 'ltr',
+  },
   restoreRow: { gap: space.xs },
   input: {
     borderColor: color.hairline,

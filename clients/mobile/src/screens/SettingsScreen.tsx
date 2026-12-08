@@ -26,6 +26,7 @@ import { TierPill } from '../components/TierPill';
 import { Toggle } from '../components/Toggle';
 import { formatExpiry } from './UpgradeScreen';
 import { useI18n } from '../i18n/I18nProvider';
+import { chevronFor, endAlign } from '../i18n/rtl';
 import { color, font, radius, space } from '../theme/tokens';
 
 /** App version — Babel inlines this from package.json at build time (see
@@ -76,7 +77,7 @@ export function SettingsScreen({
       scrollRef.current?.scrollTo({ y: e.nativeEvent.layout.y, animated: false });
     }
   };
-  const { locale, t } = useI18n();
+  const { locale, t, isRtl } = useI18n();
   const expiry = formatExpiry(vpn.paidUntil, locale);
   /** Premium status line: expiry when known, else the generic full-speed fact. */
   const planStatus = (e: typeof expiry): string =>
@@ -126,7 +127,7 @@ export function SettingsScreen({
                 {premium ? planStatus(expiry) : t('settings_plan_limited_upgrade')}
               </Text>
             </View>
-            <Text style={styles.chev}>›</Text>
+            <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
           </Pressable>
         ) : (
           /* No purchase flow in this build: the plan is a plain status fact. */
@@ -230,7 +231,7 @@ export function SettingsScreen({
           accessibilityLabel={t('settings_privacy_data_label')}
         >
           <Text style={styles.linkText}>{t('settings_privacy_data')}</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
         <Pressable
           style={styles.linkRow}
@@ -238,7 +239,7 @@ export function SettingsScreen({
           accessibilityRole="link"
         >
           <Text style={styles.linkText}>{t('settings_privacy_policy')}</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
         <Pressable
           style={styles.linkRow}
@@ -246,7 +247,7 @@ export function SettingsScreen({
           accessibilityRole="link"
         >
           <Text style={styles.linkText}>{t('settings_terms')}</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
         <Pressable
           style={styles.linkRow}
@@ -254,7 +255,7 @@ export function SettingsScreen({
           accessibilityRole="link"
         >
           <Text style={styles.linkText}>{t('settings_support')}</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
 
         <Text style={styles.section}>{t('settings_section_about')}</Text>
@@ -277,7 +278,7 @@ export function SettingsScreen({
           accessibilityRole="link"
         >
           <Text style={styles.linkText}>cumulusvpn.com</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
 
         <Text style={styles.footer}>{t('settings_footer')}</Text>
@@ -321,7 +322,7 @@ function ToggleRow({
  * for, or get support for, this device. Long-press still opens the share sheet.
  */
 function DeviceCodeRow({ code }: { readonly code: string }): React.JSX.Element {
-  const { t } = useI18n();
+  const { t, isRtl } = useI18n();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) {
@@ -338,7 +339,16 @@ function DeviceCodeRow({ code }: { readonly code: string }): React.JSX.Element {
       accessibilityLabel={t('settings_device_code')}
     >
       <Text style={styles.rowTitle}>{t('settings_device_code')}</Text>
-      <Text style={[styles.infoValue, styles.infoMono, styles.codeValue]}>{code}</Text>
+      <Text
+        style={[
+          styles.infoValue,
+          { textAlign: endAlign(isRtl) },
+          styles.infoMono,
+          styles.codeValue,
+        ]}
+      >
+        {code}
+      </Text>
       <Pressable
         onPress={() => {
           Clipboard.setString(code);
@@ -363,10 +373,13 @@ function InfoRow({
   readonly value: string;
   readonly mono?: boolean;
 }): React.JSX.Element {
+  const { isRtl } = useI18n();
   return (
     <View style={styles.row}>
       <Text style={styles.rowTitle}>{label}</Text>
-      <Text style={[styles.infoValue, mono && styles.infoMono]}>{value}</Text>
+      <Text style={[styles.infoValue, { textAlign: endAlign(isRtl) }, mono && styles.infoMono]}>
+        {value}
+      </Text>
     </View>
   );
 }
@@ -424,8 +437,8 @@ const styles = StyleSheet.create({
   rowMeta: { flex: 1 },
   rowTitle: { color: color.ink, fontSize: 15, fontWeight: '600' },
   rowSub: { color: color.inkDim, fontSize: 12, marginTop: 2 },
-  infoValue: { color: color.inkMuted, fontSize: 13, flexShrink: 1, textAlign: 'right' },
-  infoMono: { fontFamily: font.mono, fontSize: 11.5 },
+  infoValue: { color: color.inkMuted, fontSize: 13, flexShrink: 1 },
+  infoMono: { fontFamily: font.mono, fontSize: 11.5, writingDirection: 'ltr' },
   codeValue: { flex: 1 },
   copy: { color: color.cyan, fontSize: 13, fontWeight: '600' },
   linkRow: {

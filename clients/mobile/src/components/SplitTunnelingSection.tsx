@@ -462,7 +462,13 @@ const pickerStyles = StyleSheet.create({
   },
   rowChosen: { opacity: 0.4 },
   label: { color: color.ink, fontSize: 15 },
-  pkg: { color: color.inkFaint, fontFamily: font.mono, fontSize: 11, marginTop: 1 },
+  pkg: {
+    color: color.inkFaint,
+    fontFamily: font.mono,
+    fontSize: 11,
+    marginTop: 1,
+    writingDirection: 'ltr',
+  },
   empty: { color: color.inkFaint, fontSize: 13, textAlign: 'center', marginTop: space.xl },
 });
 
@@ -538,6 +544,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.sm,
     paddingVertical: 8,
   },
-  ruleText: { color: color.inkDim, fontFamily: font.mono, fontSize: 13 },
+  ruleText: { color: color.inkDim, fontFamily: font.mono, fontSize: 13, writingDirection: 'ltr' },
   remove: { color: color.inkFaint, fontSize: 18, paddingHorizontal: 4 },
 });

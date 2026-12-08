@@ -36,5 +36,6 @@ export function ErrorMessage({
 }
 
 const styles = StyleSheet.create({
-  detail: { fontSize: 11, marginTop: 2, opacity: 0.75 },
+  // The raw detail is English (or a native code), so it keeps its own direction.
+  detail: { fontSize: 11, marginTop: 2, opacity: 0.75, writingDirection: 'ltr' },
 });

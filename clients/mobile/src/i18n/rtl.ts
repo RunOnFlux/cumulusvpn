@@ -16,3 +16,21 @@ export function syncLayoutDirection(locale: Locale): boolean {
   I18nManager.allowRTL(wantRtl);
   return I18nManager.isRTL !== wantRtl;
 }
+
+/**
+ * The chevron that points toward the end of a row (›, or ‹ when the layout runs
+ * right to left). A back glyph points the other way: `chevronFor(!isRtl)`.
+ */
+export function chevronFor(isRtl: boolean): string {
+  return isRtl ? '‹' : '›';
+}
+
+/** The arrow that reads from the start of a line toward its end (→, or ← when right to left). */
+export function arrowFor(isRtl: boolean): string {
+  return isRtl ? '←' : '→';
+}
+
+/** `textAlign` that sits text at the end of its row, for a layout that may be mirrored. */
+export function endAlign(isRtl: boolean): 'left' | 'right' {
+  return isRtl ? 'left' : 'right';
+}

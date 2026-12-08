@@ -59,7 +59,15 @@ export function Qr({ value, size = 190 }: Props): React.JSX.Element {
 
   return (
     <View
-      style={{ width: dim, height: dim, backgroundColor: '#fff', borderRadius: 12 }}
+      // A QR code is physical: a mirrored one does not scan, so the modules keep
+      // their left-to-right placement even when the screen runs right to left.
+      style={{
+        width: dim,
+        height: dim,
+        backgroundColor: '#fff',
+        borderRadius: 12,
+        direction: 'ltr',
+      }}
       accessibilityLabel={t('upgrade_crypto_qr_label')}
     >
       {runs.map((run, i) => (
@@ -67,7 +75,7 @@ export function Qr({ value, size = 190 }: Props): React.JSX.Element {
           key={i}
           style={{
             position: 'absolute',
-            left: run.x,
+            left: run.x, // rtl-ok: module position, the container is pinned to ltr above
             top: run.y,
             width: run.w + BLEED,
             height: cell + BLEED,

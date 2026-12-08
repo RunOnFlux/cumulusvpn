@@ -87,7 +87,11 @@ export function Orb({ state, onPress }: Props): React.JSX.Element {
           <Animated.View
             style={[
               styles.arc,
-              { borderTopColor: arcColor, borderRightColor: arcColor, transform: [{ rotate }] },
+              {
+                borderTopColor: arcColor,
+                borderRightColor: arcColor, // rtl-ok: a spinning half-arc looks the same mirrored
+                transform: [{ rotate }],
+              },
             ]}
           />
         )}
@@ -124,8 +128,8 @@ const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    left: 0, // rtl-ok: symmetric inset, mirroring changes nothing
+    right: 0, // rtl-ok: symmetric inset, mirroring changes nothing
     bottom: 0,
     borderRadius: 84,
     borderWidth: 2,
@@ -134,8 +138,8 @@ const styles = StyleSheet.create({
   arc: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    left: 0, // rtl-ok: symmetric inset, mirroring changes nothing
+    right: 0, // rtl-ok: symmetric inset, mirroring changes nothing
     bottom: 0,
     borderRadius: 84,
     borderWidth: 2.5,

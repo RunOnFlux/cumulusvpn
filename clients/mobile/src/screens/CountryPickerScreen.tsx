@@ -23,6 +23,7 @@ import type { Country } from '../lib/gateways';
 import { compareNames, countryName, foldForSearch, matchesCountryQuery } from '../i18n/countries';
 import { formatNumber } from '../i18n/format';
 import { useI18n } from '../i18n/I18nProvider';
+import { chevronFor } from '../i18n/rtl';
 import { qualityKey } from '../i18n/quality';
 import { color, font, radius, space } from '../theme/tokens';
 
@@ -78,7 +79,7 @@ export function CountryPickerScreen({
   onToggleFavorite,
   allowWholeCountry = false,
 }: Props): React.JSX.Element {
-  const { t, locale } = useI18n();
+  const { t, locale, isRtl } = useI18n();
   /** "12 ms · 20% load" (or "— ms" before the first ping). */
   const qualitySub = (latencyMs: number | null, loadPct: number): string =>
     t('picker_quality_sub', {
@@ -167,7 +168,7 @@ export function CountryPickerScreen({
             hitSlop={12}
             style={styles.backBtn}
           >
-            <Text style={styles.back}>‹</Text>
+            <Text style={styles.back}>{chevronFor(!isRtl)}</Text>
             <Text style={styles.title}>
               {country?.flag} {country ? countryName(country.code, locale) : openCc}
             </Text>
@@ -354,7 +355,7 @@ export function CountryPickerScreen({
                   quality block jump left on drillable rows, so the right edge
                   came out ragged between neighbouring rows. */}
               <View style={styles.chevronSlot}>
-                {drillable && <Text style={styles.chevron}>›</Text>}
+                {drillable && <Text style={styles.chevron}>{chevronFor(isRtl)}</Text>}
               </View>
             </Pressable>
           );
@@ -415,7 +416,7 @@ const styles = StyleSheet.create({
   star: { fontSize: 17, color: color.inkFaint },
   starOn: { color: color.amber },
   flag: { fontSize: 24 },
-  cityDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.cyan, marginLeft: 8 },
+  cityDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.cyan, marginStart: 8 },
   meta: { flex: 1 },
   name: { color: color.ink, fontSize: 15, fontWeight: '600' },
   sub: { color: color.inkDim, fontSize: 12, marginTop: 2 },

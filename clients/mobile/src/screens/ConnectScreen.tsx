@@ -20,6 +20,7 @@ import type { Country } from '../lib/gateways';
 import { countryName } from '../i18n/countries';
 import { formatNumber } from '../i18n/format';
 import { useI18n } from '../i18n/I18nProvider';
+import { arrowFor, chevronFor } from '../i18n/rtl';
 import type { I18n } from '../i18n/I18nProvider';
 import type { MessageKey } from '../i18n';
 import { qualityKey } from '../i18n/quality';
@@ -74,7 +75,7 @@ export function ConnectScreen({
   onOpenSettings,
 }: Props): React.JSX.Element {
   const i18n = useI18n();
-  const { t, locale } = i18n;
+  const { t, locale, isRtl } = i18n;
   const connected = vpn.state === 'connected';
   // No explicit single-hop location chosen → Automatic (route to the nearest).
   const auto = vpn.selected === null;
@@ -134,13 +135,13 @@ export function ConnectScreen({
           <View style={styles.loc}>
             <Text style={styles.route}>
               {vpn.activeEntry.flag} {countryName(vpn.activeEntry.code, locale)}
-              <Text style={styles.routeArrow}>{'  →  '}</Text>
+              <Text style={styles.routeArrow}>{`  ${arrowFor(isRtl)}  `}</Text>
               {vpn.activeExit.flag} {countryName(vpn.activeExit.code, locale)}
             </Text>
-            <Text style={styles.ip}>
+            <Text style={[styles.ip, styles.ltr]}>
               {t('connect_route_entry', { city: vpn.activeEntry.city, ip: vpn.activeEntry.ip })}
             </Text>
-            <Text style={styles.ip}>
+            <Text style={[styles.ip, styles.ltr]}>
               {t('connect_route_exit', { city: vpn.activeExit.city, ip: vpn.activeExit.ip })}
             </Text>
             <Text style={styles.ip}>{protectedLine}</Text>
@@ -245,7 +246,7 @@ export function ConnectScreen({
               {target ? locationSummary(target, auto, i18n) : t('connect_location_tap_to_pick')}
             </Text>
           </View>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
       )}
 
@@ -360,7 +361,7 @@ function MultihopControls({
   readonly onOpenEntry: () => void;
   readonly onOpenExit: () => void;
 }): React.JSX.Element {
-  const { t } = useI18n();
+  const { t, isRtl } = useI18n();
   return (
     <View style={styles.mhWrap}>
       {/* Route-style chooser */}
@@ -392,7 +393,7 @@ function MultihopControls({
           country={vpn.entry}
           onPress={disabled ? undefined : onOpenEntry}
         />
-        <Text style={styles.hopArrow}>→</Text>
+        <Text style={styles.hopArrow}>{arrowFor(isRtl)}</Text>
         <HopButton
           roleKey="connect_hop_exit"
           country={vpn.exit}
@@ -633,6 +634,8 @@ const styles = StyleSheet.create({
   routeArrow: { color: color.cyan, fontWeight: '600' },
   flag: { fontSize: 30, lineHeight: 34 },
   country: { fontSize: 21, fontWeight: '700', color: color.ink, marginTop: space.xs },
+  // Gateway IPs read left to right even in a right-to-left sentence.
+  ltr: { writingDirection: 'ltr' },
   ip: { fontFamily: font.mono, fontSize: 11.5, color: color.inkDim, marginTop: 3 },
   splitOn: { fontFamily: font.mono, fontSize: 11.5, color: color.amber, marginTop: 3 },
   notConnected: { fontSize: 16, color: color.inkMuted },

@@ -14,6 +14,7 @@
  */
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useI18n } from '../i18n/I18nProvider';
+import { chevronFor } from '../i18n/rtl';
 import { color, radius, space } from '../theme/tokens';
 
 const PRIVACY_URL = 'https://cumulusvpn.com/privacy';
@@ -47,7 +48,7 @@ function Group({
 }
 
 export function DisclosureScreen({ onAccept, onClose }: Props): React.JSX.Element {
-  const { t } = useI18n();
+  const { t, isRtl } = useI18n();
   return (
     <View style={styles.root}>
       <View style={styles.header}>
@@ -95,7 +96,7 @@ export function DisclosureScreen({ onAccept, onClose }: Props): React.JSX.Elemen
           accessibilityLabel={t('disclosure_privacy_link')}
         >
           <Text style={styles.linkText}>{t('disclosure_privacy_link')}</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
       </ScrollView>
 
