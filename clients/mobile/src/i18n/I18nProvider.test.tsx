@@ -1,6 +1,6 @@
 import { AppState, I18nManager, Text } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
-import { I18nProvider, useI18n } from './I18nProvider';
+import { DETECTION_TIMEOUT_MS, I18nProvider, useI18n } from './I18nProvider';
 import { CATALOGS, en } from './index';
 import type { Catalog } from './index';
 import { getPreferredLanguages } from '../native/preferredLanguages';
@@ -176,6 +176,72 @@ describe('I18nProvider', () => {
       });
       act(() => r.unmount());
       expect(remove).toHaveBeenCalled();
+    });
+  });
+
+  describe('isRtl', () => {
+    function Rtl(): React.JSX.Element {
+      return <Text>{String(useI18n().isRtl)}</Text>;
+    }
+
+    it.each([false, true])('follows the live layout direction (I18nManager.isRTL=%s)', (live) => {
+      const spy = jest.replaceProperty(I18nManager, 'isRTL', live);
+      jest.spyOn(I18nManager, 'allowRTL').mockImplementation(() => undefined);
+      const r = render(
+        <I18nProvider locale="ar">
+          <Rtl />
+        </I18nProvider>,
+      );
+      expect(text(r)).toBe(String(live));
+      spy.restore();
+      jest.restoreAllMocks();
+    });
+  });
+
+  describe('detection timeout', () => {
+    const saved = { ...CATALOGS };
+    beforeEach(() => {
+      jest.useFakeTimers();
+      CATALOGS.de = { ...en, common_loading: 'Lädt…' };
+      jest.spyOn(AppState, 'addEventListener').mockImplementation((() => ({
+        remove: jest.fn(),
+      })) as never);
+      jest.spyOn(I18nManager, 'allowRTL').mockImplementation(() => undefined);
+    });
+    afterEach(() => {
+      Object.assign(CATALOGS, saved);
+      jest.useRealTimers();
+      jest.restoreAllMocks();
+    });
+
+    it('falls back to English when the native list never settles, then accepts a late answer', async () => {
+      let resolve!: (l: readonly string[]) => void;
+      mockPreferred.mockReturnValue(
+        new Promise<readonly string[]>((r) => {
+          resolve = r;
+        }),
+      );
+      const r = render(
+        <I18nProvider>
+          <T k="common_loading" />
+        </I18nProvider>,
+      );
+      expect(r.toJSON()).toBeNull();
+
+      await act(async () => {
+        jest.advanceTimersByTime(DETECTION_TIMEOUT_MS - 1);
+      });
+      expect(r.toJSON()).toBeNull();
+
+      await act(async () => {
+        jest.advanceTimersByTime(1);
+      });
+      expect(text(r)).toBe(en.common_loading);
+
+      await act(async () => {
+        resolve(['de']);
+      });
+      expect(text(r)).toBe('Lädt…');
     });
   });
 });

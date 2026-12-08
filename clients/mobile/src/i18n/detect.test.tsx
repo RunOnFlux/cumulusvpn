@@ -13,8 +13,7 @@ jest.mock('../native/preferredLanguages', () => ({ getPreferredLanguages: jest.f
 const mockPreferred = getPreferredLanguages as jest.Mock;
 
 function Probe(): React.JSX.Element {
-  const { locale, isRtl } = useI18n();
-  return <Text>{`${locale}|${isRtl ? 'rtl' : 'ltr'}`}</Text>;
+  return <Text>{useI18n().locale}</Text>;
 }
 
 async function detected(languages: readonly string[]): Promise<string> {
@@ -34,20 +33,20 @@ async function detected(languages: readonly string[]): Promise<string> {
 
 describe('device language detection', () => {
   it.each([
-    [['de-AT'], 'de|ltr'],
-    [['zh-Hant-TW', 'en'], 'zh|ltr'],
-    [['pt-PT'], 'pt|ltr'],
-    [['nb-NO'], 'nb|ltr'],
-    [['no'], 'nb|ltr'],
-    [['in-ID'], 'id|ltr'],
-    [['in'], 'id|ltr'],
-    [['ar-EG'], 'ar|rtl'],
-    [['fa-IR'], 'fa|rtl'],
-    // Hebrew is an RTL language we do not ship: English, left-to-right.
-    [['he-IL'], 'en|ltr'],
-    [['iw'], 'en|ltr'],
-    [['he-IL', 'de'], 'de|ltr'],
-    [[], 'en|ltr'],
+    [['de-AT'], 'de'],
+    [['zh-Hant-TW', 'en'], 'zh'],
+    [['pt-PT'], 'pt'],
+    [['nb-NO'], 'nb'],
+    [['no'], 'nb'],
+    [['in-ID'], 'id'],
+    [['in'], 'id'],
+    [['ar-EG'], 'ar'],
+    [['fa-IR'], 'fa'],
+    // Hebrew is an RTL language we do not ship: English (so no RTL allowance, see rtl.test.ts).
+    [['he-IL'], 'en'],
+    [['iw'], 'en'],
+    [['he-IL', 'de'], 'de'],
+    [[], 'en'],
   ])('%j -> %s', async (languages, expected) => {
     expect(await detected(languages)).toBe(expected);
   });
@@ -62,7 +61,7 @@ describe('device language detection', () => {
         </I18nProvider>,
       );
     });
-    expect(r.root.findByType(Text).props.children).toBe('en|ltr');
+    expect(r.root.findByType(Text).props.children).toBe('en');
   });
 });
 
