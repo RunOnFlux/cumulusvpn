@@ -30,7 +30,7 @@ export const ko: Catalog = {
   error_route_balanced_mismatch:
     '균형 모드는 두 홉을 한 국가 안에 두지만, 진입 국가와 종료 국가가 다르게 설정되어 있습니다. 둘을 맞추거나 하나를 자동으로 설정하세요.',
   error_route_cross_same:
-    '관할권 분산에는 서로 다른 두 국가가 필요하지만, 진입 국가와 종료 국가가 같습니다. 하나를 바꾸거나 자동으로 설정하세요.',
+    '관할권 교차에는 서로 다른 두 국가가 필요하지만, 진입 국가와 종료 국가가 같습니다. 하나를 바꾸거나 자동으로 설정하세요.',
   error_route_no_city_route_diverse:
     '두 도시 사이에 경로가 없습니다. 다른 도시를 고르거나 국가 전체를 선택하거나, 설정에서 노드 다양성을 끄세요.',
   error_route_no_city_route:
@@ -93,12 +93,12 @@ export const ko: Catalog = {
   connect_btn_connecting: '연결 중…',
   connect_btn_disconnect: '연결 해제',
   connect_btn_reconnect: '다시 연결',
-  connect_btn_connect: '연결',
+  connect_btn_connect: '연결하기',
   connect_mode_fast: '빠름',
   connect_mode_multihop: '멀티홉',
   connect_mh_balanced_title: '균형 — 같은 국가',
   connect_mh_balanced_sub: '진입 ≠ 종료, 하나의 관할권 · 핑 약 1.3–1.6배',
-  connect_mh_max_title: '최대 프라이버시 — 관할권 분산',
+  connect_mh_max_title: '최대 프라이버시 — 관할권 교차',
   connect_mh_max_sub: '두 국가, 두 운영자 · 가장 높은 핑',
   connect_hop_entry: '진입 · 내 IP를 봄',
   connect_hop_exit: '종료 · 목적지를 봄',
@@ -153,7 +153,7 @@ export const ko: Catalog = {
   upgrade_perk_every_server: '✓ 모든 서버',
   upgrade_perk_split_tunnel: '✓ 스플릿 터널링',
   upgrade_paid_once_add_time:
-    '한 번 결제 — 아래에서 언제든 기간을 추가할 수 있으며, 종료일에 누적됩니다.',
+    '한 번 결제 — 아래에서 언제든 기간을 추가할 수 있으며, 추가한 기간은 종료일 뒤로 더해집니다.',
   upgrade_paid_once: '한 번 결제 — 위 날짜까지 활성 상태로 유지됩니다.',
   upgrade_iap_checking: '구독을 확인하는 중…',
   upgrade_iap_renews: '자동 갱신',
@@ -170,7 +170,7 @@ export const ko: Catalog = {
     '프리미엄을 한 번 결제로 이용 중입니다. 구독하면 자동으로 이어집니다. 결제할 때마다 현재 종료일 뒤에 기간이 더해지므로 이미 결제한 기간은 사라지지 않습니다.',
   upgrade_iap_loading: '요금제를 불러오는 중…',
   upgrade_iap_activating:
-    '탈중앙화 네트워크에서 활성화하는 중… 1분 안에 이 기기는 모든 서버에서 최고 속도로 잠금 해제됩니다. 이 화면을 나가도 됩니다.',
+    '탈중앙화 네트워크에서 활성화하는 중… 1분 안에 이 기기에서 모든 서버의 최고 속도가 활성화됩니다. 이 화면을 나가도 됩니다.',
   upgrade_iap_pending_store:
     '스토어의 결제 승인을 기다리는 중입니다. 결제가 완료되면 프리미엄이 자동으로 활성화됩니다.',
   upgrade_iap_plan_monthly: '월간',
@@ -236,7 +236,7 @@ export const ko: Catalog = {
   upgrade_crypto_step_3_add:
     '약 1분 안에 현재 만료일 뒤로 30일이 더해지며, 모든 게이트웨이에 동시에 적용됩니다.',
   upgrade_crypto_step_3_unlock:
-    '약 1분 안에 이 기기가 자동으로 잠금 해제되며, 모든 게이트웨이에 동시에 적용됩니다.',
+    '약 1분 안에 이 기기에서 프리미엄이 자동으로 활성화되며, 모든 게이트웨이에 동시에 적용됩니다.',
   upgrade_crypto_prepay_tip: {
     other:
       '<lead>미리 결제: </lead>한 번의 송금으로 금액의 배수를 보내면 그만큼의 개월 수가 한꺼번에 추가됩니다. 예: {total} FLUX = {n}개월. 추가 개월은 누적되므로(최대 24개월) 언제든지 충전할 수 있습니다.',
@@ -338,9 +338,9 @@ export const ko: Catalog = {
   identity_backup_off:
     '꺼짐. 복구 키를 저장하지 않았다면 앱을 삭제할 때 이 신원도 함께 삭제됩니다.',
   identity_backup_cloud:
-    'Google에 백업되며, 화면 잠금으로 엔드투엔드 암호화됩니다. 앱을 다시 설치하거나 새 휴대폰을 설정하면 되돌아옵니다.',
+    'Google에 백업되며, 화면 잠금으로 엔드투엔드 암호화됩니다. 앱을 다시 설치하거나 새 휴대폰을 설정하면 복원됩니다.',
   identity_backup_keychain:
-    '이 iPhone의 키체인에 보관되므로, 앱을 삭제하고 다시 설치해도 되돌아옵니다.',
+    '이 iPhone의 키체인에 보관되므로, 앱을 삭제하고 다시 설치해도 복원됩니다.',
   identity_backup_device_android:
     'Google 백업이 켜져 있으면 앱을 다시 설치해도 이 휴대폰에 유지됩니다. 화면 잠금을 설정하면 Google에도 엔드투엔드 암호화로 백업됩니다.',
   identity_backup_unavailable:

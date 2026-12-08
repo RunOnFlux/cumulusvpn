@@ -355,7 +355,7 @@ export const vi: Catalog = {
   identity_show_key: 'Hiện khóa khôi phục',
   identity_hide_key: 'Ẩn khóa khôi phục',
   identity_key_keep_private:
-    'Ai có khóa này sẽ có danh tính này cùng Premium của nó. Hãy giữ bí mật — trình quản lý mật khẩu là nơi lưu tốt. Khôi phục trên bất kỳ điện thoại, máy tính bảng hay máy tính nào; hoạt động tốt nhất khi dùng trên một thiết bị tại một thời điểm, hoặc trên các thiết bị kết nối tới các quốc gia khác nhau.',
+    'Ai có khóa này sẽ có danh tính này cùng Premium của nó. Hãy giữ bí mật — trình quản lý mật khẩu là nơi lưu tốt. Bạn có thể khôi phục trên bất kỳ điện thoại, máy tính bảng hay máy tính nào; khóa hoạt động tốt nhất khi chỉ dùng trên một thiết bị tại một thời điểm, hoặc khi các thiết bị kết nối tới các quốc gia khác nhau.',
   identity_save_share: 'Lưu hoặc chia sẻ…',
   identity_restore_open: 'Khôi phục từ khóa khôi phục',
   identity_restore_close: 'Huỷ khôi phục',

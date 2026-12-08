@@ -94,7 +94,7 @@ export const zh: Catalog = {
   connect_mode_multihop: '多跳',
   connect_mh_balanced_title: '均衡——同一国家',
   connect_mh_balanced_sub: '入口 ≠ 出口，同一司法辖区 · 延迟约 1.3–1.6 倍',
-  connect_mh_max_title: '最高隐私——跨司法辖区',
+  connect_mh_max_title: '最大隐私——跨司法辖区',
   connect_mh_max_sub: '两个国家、两家运营者 · 延迟最高',
   connect_hop_entry: '入口 · 可看到你的 IP',
   connect_hop_exit: '出口 · 可看到你的目的地',
@@ -140,7 +140,7 @@ export const zh: Catalog = {
   upgrade_free_copy: '免费版限速 100 KB/s。高级版在每个网关上解锁全速——无需账号。',
   upgrade_status_active: '有效',
   upgrade_days_left: {
-    other: '天剩余',
+    other: '天后到期',
   },
   upgrade_active_until: '有效期至 {date}',
   upgrade_full_speed_everywhere: '所有服务器全速。',
@@ -181,13 +181,13 @@ export const zh: Catalog = {
   upgrade_iap_transfer_copy:
     '你的商店账号中有一个属于其他身份的 CumulusVPN 订阅——可能是重装前的此设备，也可能是另一部手机。要把它转移到此设备吗？',
   upgrade_iap_transfer_note:
-    '当前周期的剩余时间及之后的所有续订都将为此设备解锁。另一个身份会保留高级权限，直到其当前周期结束。每个订阅每 30 天只能转移一次。',
+    '当前周期的剩余时间及之后的所有续订都将用于此设备。另一个身份会保留高级权限，直到其当前周期结束。每个订阅每 30 天只能转移一次。',
   upgrade_iap_transfer_btn: '转移到此设备',
   upgrade_iap_transfer_dismiss: '以后再说',
   upgrade_iap_offer_ios: '有 App Store 优惠代码？',
   upgrade_iap_offer_android: '有 Google Play 兑换码？',
   upgrade_iap_offer_redeem: '立即兑换',
-  upgrade_voucher_title: '兑换代码',
+  upgrade_voucher_title: '兑换码',
   upgrade_voucher_placeholder: 'CVPN-XXXXX-XXXXX',
   upgrade_voucher_btn_redeem: '兑换',
   upgrade_voucher_btn_checking: '正在检查…',
@@ -197,7 +197,7 @@ export const zh: Catalog = {
   upgrade_voucher_error_discount: '这是银行卡折扣码——请在 cumulusvpn.com 结账时使用。',
   upgrade_voucher_error_expired: '此兑换码已过期。',
   upgrade_voucher_error_exhausted: '此兑换码已被用完。',
-  upgrade_voucher_error_already_redeemed: '此设备已兑换过这个代码。',
+  upgrade_voucher_error_already_redeemed: '此设备已兑换过这个兑换码。',
   upgrade_voucher_error_unavailable: '兑换暂时不可用——请几分钟后再试。',
   upgrade_voucher_error_invalid: '该兑换码无效。请检查是否有输入错误后重试。',
   upgrade_web_title: '在网站上付款',
@@ -223,7 +223,7 @@ export const zh: Catalog = {
     '点按“在钱包中打开”（或扫描二维码）——你的 FLUX 钱包会打开，并预先填好金额、地址和留言。',
   upgrade_crypto_step_2: '发送转账。留言是将付款与此设备关联起来的凭据——请勿删除。',
   upgrade_crypto_step_3_add: '约 1 分钟内，会在你当前的到期日之后再增加 30 天，所有网关同时生效。',
-  upgrade_crypto_step_3_unlock: '约 1 分钟内，此设备会自动解锁，所有网关同时生效。',
+  upgrade_crypto_step_3_unlock: '约 1 分钟内，此设备会自动获得高级权限，所有网关同时生效。',
   upgrade_crypto_prepay_tip: {
     other:
       '<lead>提前预付：</lead>在一笔转账中发送金额的整数倍，即可一次增加相应的月数——例如 {total} FLUX = {n} 个月。多出的月份会累加（最多 24 个月），所以你可以随时续费。',

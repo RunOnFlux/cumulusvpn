@@ -199,7 +199,7 @@ export const th: Catalog = {
       'กำลังเปิดใช้งานพรีเมียม {n} วันบนเครือข่ายแบบกระจายศูนย์ — จะปลดล็อกบนทุกเกตเวย์ภายในหนึ่งนาที',
   },
   upgrade_voucher_error_discount:
-    'นี่คือรหัสส่วนลดสำหรับบัตร — ใช้ได้ตอนชำระเงินที่ cumulusvpn.com',
+    'นี่คือโค้ดส่วนลดสำหรับบัตร — ใช้ได้ตอนชำระเงินที่ cumulusvpn.com',
   upgrade_voucher_error_expired: 'โค้ดนี้หมดอายุแล้ว',
   upgrade_voucher_error_exhausted: 'โค้ดนี้ถูกใช้ครบแล้ว',
   upgrade_voucher_error_already_redeemed: 'อุปกรณ์นี้แลกโค้ดนี้ไปแล้ว',
