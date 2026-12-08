@@ -110,6 +110,15 @@ describe('<SettingsScreen />', () => {
     expect(lines).toContainEqual(expect.stringMatching(/^CumulusVPN \d+\.\d+\.\d+/));
   });
 
+  it('lets a long title shrink so Done stays on screen at large text sizes', async () => {
+    const r = await render(makeVpn({}));
+    const title = r.root.findAllByType(Text).find((n) => n.props.children === 'Settings');
+    expect(title?.props.numberOfLines).toBe(2);
+    expect(title?.props.adjustsFontSizeToFit).toBe(true);
+    const flat = Object.assign({}, ...[title?.props.style].flat(Infinity).filter(Boolean));
+    expect(flat.flexShrink).toBe(1);
+  });
+
   it('locks the diversity row while a session exists and says why', async () => {
     const lines = texts(await render(makeVpn({ state: 'connected' })));
     expect(lines).toContain(

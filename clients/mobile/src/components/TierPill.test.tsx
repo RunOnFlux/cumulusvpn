@@ -38,4 +38,32 @@ describe('<TierPill />', () => {
     expect(textOf(tree)).toContain('PREMIUM');
     act(() => tree.unmount());
   });
+
+  it('keeps Arabic letters joined (no tracking) but tracks Latin', () => {
+    const spacing = (locale: 'en' | 'ar'): unknown => {
+      let tree!: ReactTestRenderer;
+      act(() => {
+        tree = create(withI18n(<TierPill tier="free" />, locale));
+      });
+      const style = Object.assign(
+        {},
+        ...[tree.root.findByType(Text).props.style].flat(Infinity).filter(Boolean),
+      );
+      act(() => tree.unmount());
+      return style.letterSpacing;
+    };
+    expect(spacing('en')).toBe(0.4);
+    expect(spacing('ar')).toBe(0);
+  });
+
+  it('stays on one line and shrinks to fit a narrow header (long locales, large text)', () => {
+    let tree!: ReactTestRenderer;
+    act(() => {
+      tree = create(withI18n(<TierPill tier="free" />, 'de'));
+    });
+    const text = tree.root.findByType(Text);
+    expect(text.props.numberOfLines).toBe(1);
+    expect(text.props.adjustsFontSizeToFit).toBe(true);
+    act(() => tree.unmount());
+  });
 });

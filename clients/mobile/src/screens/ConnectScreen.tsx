@@ -102,7 +102,9 @@ export function ConnectScreen({
       bounces={false}
     >
       <View style={styles.top}>
-        <Text style={styles.brand}>CumulusVPN</Text>
+        <Text style={styles.brand} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>
+          CumulusVPN
+        </Text>
         <View style={styles.topRight}>
           {onOpenUpgrade ? (
             <Pressable
@@ -112,6 +114,7 @@ export function ConnectScreen({
                 vpn.tier === 'premium' ? t('connect_tier_view_plan') : t('connect_tier_upgrade')
               }
               hitSlop={8}
+              style={styles.pillPress}
             >
               <TierPill tier={vpn.tier} />
             </Pressable>
@@ -605,10 +608,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
   },
-  brand: { color: color.ink, fontWeight: '700', fontSize: 15, letterSpacing: -0.2 },
-  topRight: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  brand: { color: color.ink, fontWeight: '700', fontSize: 15, letterSpacing: -0.2, flexShrink: 1 },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: space.md, flexShrink: 1 },
+  pillPress: { flexShrink: 1 },
   gear: { color: color.inkMuted, fontSize: 20 },
   // minHeight floors the orb area (orb 168 + gap + label) so a short screen
   // can't squeeze it into the toggle below; flex:1 still centres it when there

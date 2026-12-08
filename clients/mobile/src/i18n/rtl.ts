@@ -34,3 +34,11 @@ export function arrowFor(isRtl: boolean): string {
 export function endAlign(isRtl: boolean): 'left' | 'right' {
   return isRtl ? 'left' : 'right';
 }
+
+/**
+ * Letter spacing for a tracked label. Arabic script (ar, fa) joins its letters;
+ * any tracking breaks the joins on iOS, so those locales get none.
+ */
+export function trackingFor(locale: Locale, spacing: number): number {
+  return RTL_LOCALES.includes(locale) ? 0 : spacing;
+}

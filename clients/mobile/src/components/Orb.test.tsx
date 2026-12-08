@@ -25,4 +25,35 @@ describe('<Orb />', () => {
     );
     act(() => tree.unmount());
   });
+
+  it('keeps a long label centered and inside the core (two lines, then shrink)', () => {
+    let tree!: ReactTestRenderer;
+    act(() => {
+      tree = create(withI18n(<Orb state="disconnected" onPress={() => undefined} />));
+    });
+    const text = tree.root.findByType(Text);
+    expect(text.props.numberOfLines).toBe(2);
+    expect(text.props.adjustsFontSizeToFit).toBe(true);
+    const style = Object.assign({}, ...[text.props.style].flat(Infinity).filter(Boolean));
+    expect(style.textAlign).toBe('center');
+    expect(style.maxWidth).toBeLessThanOrEqual(100);
+    act(() => tree.unmount());
+  });
+
+  it('drops the letter tracking for Arabic script so its letters stay joined', () => {
+    const spacing = (locale: 'en' | 'ar'): unknown => {
+      let tree!: ReactTestRenderer;
+      act(() => {
+        tree = create(withI18n(<Orb state="disconnected" onPress={() => undefined} />, locale));
+      });
+      const style = Object.assign(
+        {},
+        ...[tree.root.findByType(Text).props.style].flat(Infinity).filter(Boolean),
+      );
+      act(() => tree.unmount());
+      return style.letterSpacing;
+    };
+    expect(spacing('en')).toBe(0.9);
+    expect(spacing('ar')).toBe(0);
+  });
 });

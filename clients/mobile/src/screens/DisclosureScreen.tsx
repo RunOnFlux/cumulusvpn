@@ -52,7 +52,9 @@ export function DisclosureScreen({ onAccept, onClose }: Props): React.JSX.Elemen
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('disclosure_title')}</Text>
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
+          {t('disclosure_title')}
+        </Text>
         {onClose ? (
           <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
             <Text style={styles.done}>{t('disclosure_done')}</Text>
@@ -122,10 +124,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
     marginBottom: space.md,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 20 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 20, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   body: { paddingBottom: space.xxl },
   lede: {

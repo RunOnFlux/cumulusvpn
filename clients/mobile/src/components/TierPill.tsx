@@ -6,17 +6,27 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Tier } from '@cumulusvpn/core';
 import { color, radius, font } from '../theme/tokens';
 import { useI18n } from '../i18n/I18nProvider';
+import { trackingFor } from '../i18n/rtl';
 
 interface Props {
   readonly tier: Tier;
 }
 
 export function TierPill({ tier }: Props): React.JSX.Element {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const premium = tier === 'premium';
   return (
     <View style={[styles.pill, premium ? styles.premium : styles.free]}>
-      <Text style={[styles.label, premium ? styles.premiumInk : styles.freeInk]}>
+      <Text
+        style={[
+          styles.label,
+          premium ? styles.premiumInk : styles.freeInk,
+          { letterSpacing: trackingFor(locale, 0.4) },
+        ]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.5}
+      >
         {premium ? t('tier_premium') : t('tier_free')}
       </Text>
     </View>
@@ -29,6 +39,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: radius.pill,
     alignSelf: 'flex-start',
+    flexShrink: 1,
   },
   free: { backgroundColor: color.glassStrong },
   premium: { backgroundColor: color.premiumBg },
@@ -36,7 +47,6 @@ const styles = StyleSheet.create({
     fontFamily: font.mono,
     fontSize: 10.5,
     fontWeight: '600',
-    letterSpacing: 0.4,
   },
   freeInk: { color: '#CFE0EE' },
   premiumInk: { color: color.premiumInk },

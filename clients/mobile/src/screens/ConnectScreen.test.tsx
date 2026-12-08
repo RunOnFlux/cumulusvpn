@@ -85,6 +85,13 @@ describe('<ConnectScreen />', () => {
     expect(lines).toContain('Not connected');
   });
 
+  it('keeps the gear reachable: brand and tier pill shrink, never push it off screen', () => {
+    const r = render(makeVpn({}), 'de');
+    const brand = r.root.findAllByType(Text).find((n) => n.props.children === 'CumulusVPN');
+    expect(brand?.props.numberOfLines).toBe(1);
+    expect(brand?.props.adjustsFontSizeToFit).toBe(true);
+  });
+
   it('says untested, with a dash for the ping, before the first measurement', () => {
     const lines = texts(render(makeVpn({ locations: [{ ...germany, latencyMs: null }] })));
     expect(lines).toContain('Nearest: Germany · — ms · 20% load · Untested · 3 nodes');

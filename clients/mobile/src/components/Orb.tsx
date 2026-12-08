@@ -11,6 +11,7 @@ import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-nativ
 import { color, font } from '../theme/tokens';
 import type { MessageKey } from '../i18n';
 import { useI18n } from '../i18n/I18nProvider';
+import { trackingFor } from '../i18n/rtl';
 import type { TunnelState } from '../native/CumulusTunnel';
 
 interface Props {
@@ -36,7 +37,7 @@ function labelKey(state: TunnelState): MessageKey {
 }
 
 export function Orb({ state, onPress }: Props): React.JSX.Element {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const label = t(labelKey(state));
   const on = state === 'connected';
   const busy = state === 'connecting' || state === 'reasserting' || state === 'disconnecting';
@@ -97,7 +98,17 @@ export function Orb({ state, onPress }: Props): React.JSX.Element {
         )}
         <View style={[styles.core, on ? styles.coreOn : styles.coreOff]}>
           <PowerGlyph color={on ? color.cyan : '#9FB2C4'} />
-          <Text style={[styles.state, { color: on ? color.cyan : '#9FB2C4' }]}>{label}</Text>
+          <Text
+            style={[
+              styles.state,
+              { color: on ? color.cyan : '#9FB2C4', letterSpacing: trackingFor(locale, 0.9) },
+            ]}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
+            {label}
+          </Text>
         </View>
       </Animated.View>
     </Pressable>
@@ -167,8 +178,11 @@ const styles = StyleSheet.create({
   state: {
     fontFamily: font.mono,
     fontSize: 11,
-    letterSpacing: 0.9,
     textTransform: 'uppercase',
+    // Long (de) and tall-script (th, hi) labels: stay centered inside the core
+    // circle; wrap to two lines, then shrink, rather than spill past its edge.
+    textAlign: 'center',
+    maxWidth: 100,
   },
   glyph: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center' },
   glyphArc: {

@@ -127,7 +127,7 @@ export function UpgradeScreen({
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.header}>
-        <Text style={styles.title}>
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
           {premium ? t('upgrade_title_plan') : t('upgrade_title_upgrade')}
         </Text>
         <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
@@ -755,10 +755,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
     marginBottom: space.lg,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   card: {
     backgroundColor: color.glass,
@@ -768,7 +769,12 @@ const styles = StyleSheet.create({
     padding: space.lg,
     gap: space.md,
   },
-  tierRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  tierRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+  },
   subscribedCard: { marginTop: space.md },
   premCard: {
     backgroundColor: 'rgba(245,178,61,0.08)',
@@ -817,7 +823,7 @@ const styles = StyleSheet.create({
     marginTop: space.sm,
   },
   premFootText: { color: color.inkDim, fontSize: 12.5, lineHeight: 18, flexShrink: 1 },
-  tierLabel: { color: color.inkDim, fontSize: 13 },
+  tierLabel: { color: color.inkDim, fontSize: 13, flexShrink: 1 },
   copy: { color: color.inkMuted, fontSize: 14, lineHeight: 20 },
   priceRow: {
     flexDirection: 'row',

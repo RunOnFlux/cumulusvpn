@@ -93,7 +93,9 @@ export function SettingsScreen({
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('settings_title')}</Text>
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
+          {t('settings_title')}
+        </Text>
         <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
           <Text style={styles.done}>{t('settings_done')}</Text>
         </Pressable>
@@ -390,10 +392,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
     marginBottom: space.md,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   body: { paddingBottom: space.xxl },
   section: {

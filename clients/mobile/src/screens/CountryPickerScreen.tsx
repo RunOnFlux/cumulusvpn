@@ -169,7 +169,12 @@ export function CountryPickerScreen({
             style={styles.backBtn}
           >
             <Text style={styles.back}>{chevronFor(!isRtl)}</Text>
-            <Text style={styles.title}>
+            <Text
+              style={styles.title}
+              numberOfLines={2}
+              adjustsFontSizeToFit
+              minimumFontScale={0.6}
+            >
               {country?.flag} {country ? countryName(country.code, locale) : openCc}
             </Text>
           </Pressable>
@@ -238,7 +243,9 @@ export function CountryPickerScreen({
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('picker_title')}</Text>
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
+          {t('picker_title')}
+        </Text>
         <View style={styles.headerRight}>
           <Pressable
             onPress={busy ? undefined : () => void doRefresh()}
@@ -371,10 +378,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
     marginBottom: space.md,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   back: { color: color.cyan, fontSize: 28, fontWeight: '400', marginTop: -2 },
   sectionLabel: {
