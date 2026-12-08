@@ -19,6 +19,7 @@ class AppLocaleTest {
         listOf("de-DE", "fa") to "de",
         listOf("zh-Hant-TW") to "zh",
         listOf("zh-Hans-CN") to "zh",
+        listOf("pt-BR") to "pt",
         listOf("no-NO") to "nb",
         listOf("nn") to "nb",
         listOf("in") to "id",

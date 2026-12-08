@@ -276,6 +276,21 @@ describe('<UpgradeScreen /> English output', () => {
     act(() => r.unmount());
   });
 
+  it.each<Locale>(['ar', 'fa'])(
+    'the selectable crypto amount copies as plain "4 FLUX" in %s (no bidi controls)',
+    (locale) => {
+      const r = render({ crypto: true, locale });
+      const amount = r.root
+        .findAllByType(Text)
+        .filter((n) => n.props.selectable === true && [n.props.children].flat().join('') !== '')
+        .map((n) => [n.props.children].flat().join(''))
+        .find((s) => s.includes('FLUX'));
+      expect(amount).toBe('4 FLUX');
+      expect(amount).not.toMatch(/[‎‏⁦-⁩]/);
+      act(() => r.unmount());
+    },
+  );
+
   it('a premium user is offered "Add more time"', () => {
     const r = render({ tier: 'premium', crypto: true });
     expect(texts(r)).toEqual(

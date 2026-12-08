@@ -25,6 +25,8 @@ const RLM_EXEMPT: Readonly<Record<string, string>> = {
     'placeholder of a left-to-right code field ("CVPN-…"); an RLM would move the ellipsis to the left',
   upgrade_voucher_placeholder:
     'placeholder of a left-to-right code field ("CVPN-XXXXX-XXXXX"), kept like the key placeholder',
+  upgrade_crypto_amount:
+    'selectable value users copy into a wallet; it must hold no bidi control characters',
 };
 
 /** The first letter after dropping `{params}` and `<tags>`, or null if there is none. */
@@ -102,7 +104,8 @@ describe('RTL catalogs keep number + unit in left-to-right order', () => {
       for (const [key, message] of Object.entries(CATALOGS[locale])) {
         for (const [form, text] of forms(message as Message)) {
           // The prepay sentence ("{total} FLUX = {n} months") is a sentence, not a value.
-          if (key === 'upgrade_crypto_prepay_tip') {
+          // The crypto amount is selectable and copied into wallets, so it stays plain.
+          if (key === 'upgrade_crypto_prepay_tip' || key === 'upgrade_crypto_amount') {
             continue;
           }
           if (outsideIsolates(text).match(NUMBER_UNIT)) {
@@ -114,11 +117,47 @@ describe('RTL catalogs keep number + unit in left-to-right order', () => {
     });
   }
 
-  it('en has no isolates (English output unchanged)', () => {
-    for (const message of Object.values(CATALOGS.en)) {
-      for (const [, text] of forms(message as Message)) {
-        expect(text).not.toMatch(/[\u2066-\u2069]/);
+  it('no left-to-right catalog carries a bidi mark or isolate (only ar and fa may)', () => {
+    const leaked: string[] = [];
+    for (const [locale, catalog] of Object.entries(CATALOGS)) {
+      if ((RTL_LOCALES as readonly string[]).includes(locale)) continue;
+      for (const [key, message] of Object.entries(catalog)) {
+        for (const [form, text] of forms(message as Message)) {
+          if (/[\u200E\u200F\u2066-\u2069]/.test(text)) {
+            leaked.push(`${locale}.${key}${form ? `.${form}` : ''}`);
+          }
+        }
       }
     }
+    expect(leaked).toEqual([]);
   });
+});
+
+/**
+ * "‹" (U+2039) is Bidi_Mirrored. As the last character of an Arabic or Persian
+ * paragraph it resolves to right-to-left and is drawn mirrored, i.e. as "›". The
+ * catalogs therefore write the forward chevron "›" (U+203A), which is drawn "‹",
+ * pointing toward the end of the line like the row chevrons (chevronFor in rtl.ts).
+ */
+describe('RTL catalogs write the forward chevron', () => {
+  for (const locale of RTL_LOCALES) {
+    it(`${locale}: no value contains U+2039`, () => {
+      const bad: string[] = [];
+      for (const [key, message] of Object.entries(CATALOGS[locale])) {
+        for (const [form, text] of forms(message as Message)) {
+          if (text.includes('\u2039')) bad.push(`${key}${form ? `.${form}` : ''}`);
+        }
+      }
+      expect(bad).toEqual([]);
+    });
+  }
+});
+
+/** The crypto amount is selectable and copied into wallet apps: plain "{price} FLUX". */
+describe('the copyable crypto amount is plain text', () => {
+  for (const locale of RTL_LOCALES) {
+    it(`${locale}: upgrade_crypto_amount is exactly "{price} FLUX"`, () => {
+      expect(CATALOGS[locale].upgrade_crypto_amount).toBe('{price} FLUX');
+    });
+  }
 });

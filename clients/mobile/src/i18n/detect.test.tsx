@@ -110,6 +110,7 @@ describe('same rule as AppLocale.kt (native layout direction)', () => {
     [['de-DE', 'fa'], 'de'],
     [['zh-Hant-TW'], 'zh'],
     [['zh-Hans-CN'], 'zh'],
+    [['pt-BR'], 'pt'],
     [['no-NO'], 'nb'],
     [['nn'], 'nb'],
     [['in'], 'id'],

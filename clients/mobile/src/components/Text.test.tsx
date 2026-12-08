@@ -61,6 +61,12 @@ describe('text scaling cap', () => {
     act(() => tree.unmount());
   });
 
+  it('an explicit undefined cap still gets the default cap', () => {
+    const tree = render(<Text maxFontSizeMultiplier={undefined}>Hello</Text>);
+    expect(tree.root.findByType(RNText).props.maxFontSizeMultiplier).toBe(1.5);
+    act(() => tree.unmount());
+  });
+
   it('reaches a real component (TierPill)', () => {
     const tree = render(withI18n(<TierPill tier="free" />));
     expect(tree.root.findByType(RNText).props.maxFontSizeMultiplier).toBe(1.5);
@@ -90,7 +96,11 @@ describe('text scaling cap', () => {
         return false;
       }
       const src = fs.readFileSync(file, 'utf8');
-      return [...src.matchAll(/import\s+\{([^}]*)\}\s+from\s+'react-native'/g)].some((m) =>
+      // Namespace or default imports reach Text through a member: RN.Text, Animated.Text.
+      if (/\b(RN|ReactNative)\.Text(Input)?\b|\bAnimated\.Text\b/.test(src)) {
+        return true;
+      }
+      return [...src.matchAll(/import\s+\{([^}]*)\}\s+from\s+['"]react-native['"]/g)].some((m) =>
         m[1]!
           .split(',')
           .map((name: string) => name.trim())

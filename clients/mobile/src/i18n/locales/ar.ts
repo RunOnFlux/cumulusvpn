@@ -113,13 +113,13 @@ export const ar: Catalog = {
   connect_ks_sub_on: 'مفعّل — يحظر كل حركة المرور إذا انقطع اتصال VPN',
   connect_ks_sub_on_android:
     'مفعّل — يحظر كل حركة المرور إذا انقطع اتصال VPN. فعّل أيضًا «حظر الاتصالات بدون شبكة VPN» لتبقى محميًا عندما يكون التطبيق مغلقًا',
-  connect_ks_open_settings: 'فتح إعدادات VPN ‹',
+  connect_ks_open_settings: 'فتح إعدادات VPN ›',
   connect_blocked_title: 'الإنترنت محظور بواسطة مفتاح الإيقاف الفوري',
   connect_blocked_sub:
     'انقطع اتصال VPN. لا يُرسَل أي شيء خارج VPN بينما يواصل CumulusVPN محاولة إعادة الاتصال.',
-  connect_blocked_disconnect: 'اقطع الاتصال وأوقف VPN ‹',
+  connect_blocked_disconnect: 'اقطع الاتصال وأوقف VPN ›',
   connect_upsell:
-    'مجاني · \u2066100 KB/s\u2069 — <accent>انتقل إلى بريميوم للسرعة الكاملة ‹</accent>',
+    'مجاني · \u2066100 KB/s\u2069 — <accent>انتقل إلى بريميوم للسرعة الكاملة ›</accent>',
   connect_duration_hours: '{h} س {m} د',
   connect_duration_minutes: '{m} د {s} ث',
   connect_duration_seconds: '{s} ث',
@@ -243,7 +243,7 @@ export const ar: Catalog = {
   upgrade_crypto_error_no_wallet:
     'لم يُعثر على محفظة FLUX. ثبّت Zelcore أو SSP Wallet، أو امسح رمز QR / انسخ التفاصيل أدناه.',
   upgrade_crypto_field_amount: 'المبلغ',
-  upgrade_crypto_amount: '\u200F\u2066{price} FLUX\u2069',
+  upgrade_crypto_amount: '{price} FLUX',
   upgrade_crypto_field_address: 'عنوان الدفع',
   upgrade_crypto_field_memo: 'الرسالة (مطلوبة)',
   upgrade_crypto_how_title: 'كيف يعمل',

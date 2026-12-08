@@ -7,7 +7,7 @@
  * words in German, Finnish and the like no longer fit a row and break mid-word
  * ("Automa|tisch"). Capped at 1.5× they wrap between words instead. Sizes below
  * the cap scale exactly as before. A caller may still pass its own
- * `maxFontSizeMultiplier`.
+ * `maxFontSizeMultiplier`; an explicit `undefined` still gets the cap.
  *
  * A wrapper, not `Text.defaultProps`: React 19 ignores defaultProps on function
  * components, which Text and TextInput are.
@@ -22,11 +22,21 @@ export const MAX_FONT_SIZE_MULTIPLIER = 1.5;
 export function Text(
   props: TextProps & { ref?: Ref<ComponentRef<typeof RNText>> },
 ): React.JSX.Element {
-  return <RNText maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER} {...props} />;
+  return (
+    <RNText
+      {...props}
+      maxFontSizeMultiplier={props.maxFontSizeMultiplier ?? MAX_FONT_SIZE_MULTIPLIER}
+    />
+  );
 }
 
 export function TextInput(
   props: TextInputProps & { ref?: Ref<ComponentRef<typeof RNTextInput>> },
 ): React.JSX.Element {
-  return <RNTextInput maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER} {...props} />;
+  return (
+    <RNTextInput
+      {...props}
+      maxFontSizeMultiplier={props.maxFontSizeMultiplier ?? MAX_FONT_SIZE_MULTIPLIER}
+    />
+  );
 }

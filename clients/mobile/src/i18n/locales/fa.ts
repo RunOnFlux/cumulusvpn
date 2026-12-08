@@ -111,13 +111,13 @@ export const fa: Catalog = {
   connect_ks_sub_on: 'روشن — اگر VPN قطع شود، همهٔ ترافیک را مسدود می‌کند',
   connect_ks_sub_on_android:
     'روشن — اگر VPN قطع شود، همهٔ ترافیک را مسدود می‌کند. «مسدود کردن اتصال‌های بدون VPN» را هم روشن کنید تا وقتی برنامه بسته است هم محافظت شوید',
-  connect_ks_open_settings: 'باز کردن تنظیمات VPN ‹',
+  connect_ks_open_settings: 'باز کردن تنظیمات VPN ›',
   connect_blocked_title: 'اینترنت با کلید قطع اضطراری مسدود شده است',
   connect_blocked_sub:
     'اتصال VPN قطع شد. تا وقتی CumulusVPN برای اتصال دوباره تلاش می‌کند، هیچ چیزی بیرون از VPN فرستاده نمی‌شود.',
-  connect_blocked_disconnect: 'قطع اتصال و خاموش کردن VPN ‹',
+  connect_blocked_disconnect: 'قطع اتصال و خاموش کردن VPN ›',
   connect_upsell:
-    'رایگان · \u2066100 KB/s\u2069 — <accent>برای سرعت کامل پریمیوم بگیرید ‹</accent>',
+    'رایگان · \u2066100 KB/s\u2069 — <accent>برای سرعت کامل پریمیوم بگیرید ›</accent>',
   connect_duration_hours: '{h} ساعت {m} دقیقه',
   connect_duration_minutes: '{m} دقیقه {s} ثانیه',
   connect_duration_seconds: '{s} ثانیه',
@@ -232,7 +232,7 @@ export const fa: Catalog = {
   upgrade_crypto_error_no_wallet:
     'کیف پول FLUX پیدا نشد. Zelcore یا SSP Wallet را نصب کنید، یا QR را اسکن کنید / جزئیات زیر را کپی کنید.',
   upgrade_crypto_field_amount: 'مبلغ',
-  upgrade_crypto_amount: '\u200F\u2066{price} FLUX\u2069',
+  upgrade_crypto_amount: '{price} FLUX',
   upgrade_crypto_field_address: 'نشانی دریافت',
   upgrade_crypto_field_memo: 'پیام (الزامی)',
   upgrade_crypto_how_title: 'چطور کار می‌کند',
