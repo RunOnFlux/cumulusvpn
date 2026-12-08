@@ -6,6 +6,14 @@
  * Key style: `screen_element_purpose`. Plurals are `{ one, other, ... }` objects
  * selected by `{n}`. Rich text uses `<tag>label</tag>` / `<tag/>` and is
  * rendered with `rich()`.
+ *
+ * Rules for reviewers of every catalog (the translation files carry them too):
+ *  - Edit only the quoted values.
+ *  - Keep every {param} and <tag> exactly as in English.
+ *  - Keep CumulusVPN, WireGuard, Flux and FLUX in English.
+ *  - Plural objects keep their category names.
+ *  - Never reword an English string to pass a guard test: the store-wording
+ *    allowlist is for pre-existing, approved copy, and needs a reason.
  */
 import type { Message } from '@cumulusvpn/core';
 

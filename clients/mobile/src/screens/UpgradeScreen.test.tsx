@@ -425,33 +425,55 @@ describe('<UpgradeScreen /> store-compliance gating (Apple 3.1.1)', () => {
     }
   });
 
-  it('shows none of them with every flag off, whatever the plan or store state', () => {
-    const states: Setup[] = [
-      {},
-      { iap: iap() },
-      { iap: iap({ transferOffer: true, error: { key: 'error_purchase_failed' } }) },
-      { tier: 'premium', paidUntil: '2027-01-08T12:00:00Z', iap: iap({ holdsSubscription: true }) },
-      { tier: 'premium', paidUntil: null },
-    ];
-    for (const state of states) {
-      const r = render(state);
-      const shown = shownStrings(r);
-      const leaked = gatedKeys.filter((key) => isShown(key, shown));
-      expect(leaked).toEqual([]);
-      act(() => r.unmount());
-    }
-  });
+  it.each(['ios', 'android'] as const)(
+    'shows none of them with every flag off, whatever the plan or store state (%s)',
+    (os) => {
+      const original = Platform.OS;
+      try {
+        Platform.OS = os;
+        const states: Setup[] = [
+          {},
+          { iap: iap() },
+          { iap: iap({ transferOffer: true, error: { key: 'error_purchase_failed' } }) },
+          {
+            tier: 'premium',
+            paidUntil: '2027-01-08T12:00:00Z',
+            iap: iap({ holdsSubscription: true }),
+          },
+          { tier: 'premium', paidUntil: null },
+        ];
+        for (const state of states) {
+          const r = render(state);
+          const shown = shownStrings(r);
+          const leaked = gatedKeys.filter((key) => isShown(key, shown));
+          expect(leaked).toEqual([]);
+          act(() => r.unmount());
+        }
+      } finally {
+        Platform.OS = original;
+      }
+    },
+  );
 
-  it('detects them when the flags are on (the check above is not vacuous)', () => {
-    const shownByState = [
-      shownStrings(render({ crypto: true, voucher: true, web: true, iap: iap() })),
-      shownStrings(render({ tier: 'premium', crypto: true, voucher: true, web: true })),
-    ];
-    const missing = gatedKeys.filter(
-      (key) => !AFTER_ACTION.test(key) && !shownByState.some((shown) => isShown(key, shown)),
-    );
-    expect(missing).toEqual([]);
-  });
+  it.each(['ios', 'android'] as const)(
+    'detects them when the flags are on (the check above is not vacuous) (%s)',
+    (os) => {
+      const original = Platform.OS;
+      try {
+        Platform.OS = os;
+        const shownByState = [
+          shownStrings(render({ crypto: true, voucher: true, web: true, iap: iap() })),
+          shownStrings(render({ tier: 'premium', crypto: true, voucher: true, web: true })),
+        ];
+        const missing = gatedKeys.filter(
+          (key) => !AFTER_ACTION.test(key) && !shownByState.some((shown) => isShown(key, shown)),
+        );
+        expect(missing).toEqual([]);
+      } finally {
+        Platform.OS = original;
+      }
+    },
+  );
 
   it('shows only the sections whose own flag is on', () => {
     const only = (s: Setup): string[] => shownStrings(render({ iap: iap(), ...s }));
