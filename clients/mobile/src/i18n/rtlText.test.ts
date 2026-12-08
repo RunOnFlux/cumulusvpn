@@ -84,14 +84,15 @@ describe('RTL catalogs mark Latin-led strings', () => {
 describe('RTL catalogs keep number + unit in left-to-right order', () => {
   const LRI = '\u2066';
   const PDI = '\u2069';
-  /** A number or `{param}`, then (optionally a space and) a Latin unit or ×. */
-  const NUMBER_UNIT = /(?:[\d.,~–]+|\{[a-z]+\})(?: (?:ms|KB\/s|FLUX)\b|×)/g;
+  /** A number or `{param}`, then a space (also no-break or narrow no-break) and a Latin unit, or ×. */
+  const NUMBER_UNIT = /(?:[\d.,~–]+|\{[a-z]+\})(?:[ \u00A0\u202F](?:ms|KB\/s|FLUX)\b|×)/g;
   /** The text with every isolate's contents removed. */
   const outsideIsolates = (text: string): string =>
     text.replace(new RegExp(`${LRI}[^${PDI}]*${PDI}`, 'g'), '');
 
   it('finds the values it guards', () => {
     expect('{n} ms · 100 KB/s · ~1.3–1.6× · {price} FLUX'.match(NUMBER_UNIT)).toHaveLength(4);
+    expect('100\u00A0KB/s'.match(NUMBER_UNIT)).toHaveLength(1);
     expect(outsideIsolates(`a ${LRI}{n} ms${PDI} b`)).toBe('a  b');
   });
 

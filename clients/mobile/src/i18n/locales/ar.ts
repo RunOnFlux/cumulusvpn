@@ -70,7 +70,7 @@ export const ar: Catalog = {
   orb_retry: 'انقر لإعادة المحاولة',
   orb_tap_to_connect: 'انقر للاتصال',
   tier_premium: 'بريميوم',
-  tier_free: 'مجاني · 100 KB/s',
+  tier_free: 'مجاني · \u2066100 KB/s\u2069',
   connect_tier_view_plan: 'عرض خطتك',
   connect_tier_upgrade: 'الترقية إلى بريميوم',
   connect_route_entry: 'الدخول {city} · {ip}',

@@ -38,9 +38,12 @@ function canon(message: Message): string {
  * A mobile message without the leading U+200F RIGHT-TO-LEFT MARK that ar and fa
  * put before a Latin-led string (see rtlText.test.ts). The mark sets the
  * paragraph direction only; the words still have to match the web exactly.
+ * Also drops the U+2066 ... U+2069 left-to-right isolates that keep a number and
+ * its unit in order ("100 KB/s", see isolateLtr in format.ts).
  */
 function withoutLeadingRlm(message: Message): Message {
-  const strip = (text: string): string => text.replace(/^\u200F/, '');
+  const strip = (text: string): string =>
+    text.replace(/^\u200F/, '').replace(/[\u2066\u2069]/g, '');
   if (typeof message === 'string') return strip(message);
   return Object.fromEntries(
     Object.entries(message).map(([form, text]) => [form, strip(text)]),

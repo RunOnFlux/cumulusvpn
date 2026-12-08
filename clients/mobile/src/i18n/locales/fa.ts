@@ -69,7 +69,7 @@ export const fa: Catalog = {
   orb_retry: 'برای تلاش دوباره ضربه بزنید',
   orb_tap_to_connect: 'برای اتصال ضربه بزنید',
   tier_premium: 'پریمیوم',
-  tier_free: 'رایگان · 100 KB/s',
+  tier_free: 'رایگان · \u2066100 KB/s\u2069',
   connect_tier_view_plan: 'مشاهدهٔ طرح شما',
   connect_tier_upgrade: 'ارتقا به پریمیوم',
   connect_route_entry: 'ورودی {city} · {ip}',
