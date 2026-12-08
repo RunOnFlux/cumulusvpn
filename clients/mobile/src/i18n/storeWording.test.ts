@@ -139,6 +139,7 @@ export const IOS_BANNED: Record<Locale, readonly RegExp[]> = {
     word('blockchain', 'lohkoketju'),
   ),
   ar: lang(
+    // "قسيم" (voucher) must not start right after ت: تقسيم ("splitting") is the word for split tunneling.
     // Matched anywhere, so the article ال and glued prefixes (و ب ل) never hide a stem;
     // after "currency" an optional ال is allowed before the adjective.
     run(
@@ -148,7 +149,7 @@ export const IOS_BANNED: Record<Locale, readonly RegExp[]> = {
       'اصول\\s+(?:ال)?رقمي',
     ),
     run('محفظة', 'wallet'),
-    run('قسيم', 'قسائم', 'كوبون', 'فاوتشر', 'voucher'),
+    run('(?<!ت)قسيم', 'قسائم', 'كوبون', 'فاوتشر', 'voucher'),
     run('بلوك ?ت?شين', 'سلسلة\\s+(?:ال)?كتل', 'blockchain'),
   ),
   fa: lang(
@@ -460,6 +461,8 @@ describe('iOS store wording (Apple 3.1.1)', () => {
       ['ar', 'بالبلوكتشين'],
       ['ar', 'والمحفظة'],
       ['ar', 'للقسيمة'],
+      ['ar', 'القسيمة'],
+      ['ar', 'قسيمات'],
       ['ar', 'سلسلة الكتل'],
       ['ru', 'Введите купон'],
       ['ru', 'Введите промокод'],
@@ -483,6 +486,25 @@ describe('iOS store wording (Apple 3.1.1)', () => {
       ['de', 'Zahle 5FLUX'],
       ['zh', '用FLUX币'],
     ];
+
+    /** Ordinary words that contain a banned stem's letters: must stay clean (ar matches anywhere in a word). */
+    const NEUTRAL_MORE: ReadonlyArray<readonly [Locale, string]> = [
+      ['ar', 'تقسيم النفق'],
+      ['ar', 'التقسيم'],
+      ['ar', 'تقسيمات'],
+      ['ar', 'بالتقسيم'],
+      ['ar', 'المحافظة'],
+      ['ar', 'عملية رقمية'],
+      ['ar', 'العمل الرقمي'],
+      ['ar', 'مفتاح مشفر'],
+      ['ar', 'سلسلة من الكلمات'],
+      ['fa', 'تقسیم تونل'],
+      ['fa', 'کلید رمزگذاری شده'],
+    ];
+
+    it.each(NEUTRAL_MORE)('%s: the ordinary text "%s" is not flagged', (locale, text) => {
+      expect(wordingViolations(locale, swapIn(locale, 'common_loading', text))).toEqual([]);
+    });
 
     it.each(SYNONYMS)('%s: "%s" is caught in an ordinary key', (locale, text) => {
       expect(
