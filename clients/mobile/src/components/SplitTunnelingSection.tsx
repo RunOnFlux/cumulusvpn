@@ -377,7 +377,14 @@ function AppPicker({
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <View style={pickerStyles.root}>
         <View style={pickerStyles.header}>
-          <Text style={pickerStyles.title}>{t('split_picker_title')}</Text>
+          <Text
+            style={pickerStyles.title}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
+            {t('split_picker_title')}
+          </Text>
           <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
             <Text style={pickerStyles.done}>{t('split_picker_done')}</Text>
           </Pressable>
@@ -433,9 +440,10 @@ const pickerStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginBottom: space.md,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   search: {
     borderColor: color.hairline,

@@ -1,4 +1,4 @@
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 import { monoFontFor, syncLayoutDirection, trackingFor } from './rtl';
 
 // RN's I18nManager is a JS wrapper over the native module, so spy on it.
@@ -11,9 +11,27 @@ describe('syncLayoutDirection', () => {
     forceRTL.mockClear();
   });
 
-  it('forbids RTL for English', () => {
-    syncLayoutDirection('en');
-    expect(allowRTL).toHaveBeenCalledWith(false);
+  it('on iOS, always allows RTL, even for English', () => {
+    // RCTI18nUtil persists allowRTL in NSUserDefaults and reads it before JS on
+    // the next launch. A stored NO would keep a relaunch in ar/fa left to right.
+    // iOS takes the direction from the app's resolved .lproj (ar and fa are the
+    // only right-to-left ones), so allowing it is always safe.
+    for (const l of ['en', 'de', 'ar', 'fa'] as const) {
+      allowRTL.mockClear();
+      syncLayoutDirection(l);
+      expect(allowRTL).toHaveBeenCalledWith(true);
+    }
+  });
+
+  it('on Android, forbids RTL for English', () => {
+    const os = Platform.OS;
+    Platform.OS = 'android';
+    try {
+      syncLayoutDirection('en');
+      expect(allowRTL).toHaveBeenCalledWith(false);
+    } finally {
+      Platform.OS = os;
+    }
   });
 
   it.each(['ar', 'fa'] as const)('allows RTL for %s', (locale) => {

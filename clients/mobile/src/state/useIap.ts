@@ -282,7 +282,7 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
         setError(
           at
             ? { key: 'error_transfer_recent', params: { date: at.toISOString().slice(0, 10) } }
-            : toUiError(e, 'error_restore_failed'),
+            : toUiError(e, 'error_transfer_failed'),
         );
       },
     );

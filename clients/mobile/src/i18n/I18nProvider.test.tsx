@@ -161,7 +161,8 @@ describe('I18nProvider', () => {
         handler?.('active');
       });
       expect(text(r)).toBe('Chargement…');
-      expect(allowRTL).toHaveBeenLastCalledWith(false);
+      // iOS (the jest platform) always allows RTL; see rtl.ts.
+      expect(allowRTL).toHaveBeenLastCalledWith(true);
     });
 
     it('stops listening on unmount', async () => {

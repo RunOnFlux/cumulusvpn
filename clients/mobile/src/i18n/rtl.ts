@@ -1,4 +1,4 @@
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 import { RTL_LOCALES } from '@cumulusvpn/core';
 import type { Locale } from '@cumulusvpn/core';
 import { font } from '../theme/tokens';
@@ -11,12 +11,19 @@ import { font } from '../theme/tokens';
  * switched while the app is running gets its text at once and its mirrored
  * layout after a restart.
  *
+ * iOS always allows RTL. RCTI18nUtil stores the flag in NSUserDefaults and reads
+ * it at the next launch before any JS runs, so a NO stored while the app ran in
+ * English would keep the relaunch iOS does after a switch to ar or fa left to
+ * right. iOS takes the direction from the app's resolved .lproj, and ar and fa
+ * are the only right-to-left ones the app ships, so an unsupported RTL language
+ * (Hebrew, Urdu) still resolves to English, left to right.
+ *
  * Returns true when the live direction differs from the wanted one, that is a
  * restart is needed for the layout to follow.
  */
 export function syncLayoutDirection(locale: Locale): boolean {
   const wantRtl = RTL_LOCALES.includes(locale);
-  I18nManager.allowRTL(wantRtl);
+  I18nManager.allowRTL(Platform.OS === 'ios' ? true : wantRtl);
   return I18nManager.isRTL !== wantRtl;
 }
 
