@@ -109,7 +109,7 @@ countries:
   - { cc: de, geolocation: acEU_DE, instances: 12, stage: beta, stealth: true, stealthInstances: 6 }
   - { cc: nl, geolocation: acEU_NL, instances: 8, stage: beta }
   - { cc: fr, geolocation: acEU_FR, instances: 8, stage: beta }
-  - { cc: gb, geolocation: acEU_GB, instances: 8, stage: beta }
+  - { cc: gb, geolocation: acEU_GB, instances: 8, stage: beta, staticip: false } # static-only = the one TalkTalk /24 that drops 51821/tcp; UK DC nodes are NAT (2026-12-09)
   - { cc: cz, geolocation: acEU_CZ, instances: 6, stage: beta }
   - { cc: pl, geolocation: acEU_PL, instances: 7, stage: beta }
   - { cc: sg, geolocation: acAS_SG, instances: 10, stage: beta }
@@ -122,7 +122,7 @@ countries:
   # Countries with ZERO static nodes get staticip:false — the documented relaxation from
   # docs/08; their WG endpoints may re-IP, the signed directory tracks the move.
   - { cc: es, geolocation: acEU_ES, instances: 7, stage: ga } # 40 static
-  - { cc: it, geolocation: acEU_IT, instances: 6, stage: ga } # only 3 static — expect under-fill
+  - { cc: it, geolocation: acEU_IT, instances: 6, stage: ga, staticip: false } # static-only placed 0 of 6: no IT node has its public IP on the interface (2026-12-09)
   - { cc: se, geolocation: acEU_SE, stage: ga }
   - { cc: ch, geolocation: acEU_CH, stage: ga }
   - { cc: at, geolocation: acEU_AT, instances: 6, stage: ga }
@@ -137,7 +137,7 @@ countries:
   # ru: Roskomnadzor VPN registry/blocking regime + DPI throttling of WireGuard.
   # hk: post-NSL data-seizure exposure (major VPNs pulled physical HK servers).
   # ae: TDRA licensing regime; unlicensed VPN operation is legally exposed.
-  - { cc: ru, geolocation: acEU_RU, instances: 10, stage: scale } # 75 static DC nodes
+  - { cc: ru, geolocation: acEU_RU, instances: 10, stage: scale, staticip: false } # static-only placed 1 of 10 and its node lost static status (2026-12-09)
   - { cc: my, geolocation: acAS_MY, instances: 6, stage: scale, staticip: false } # 10 nodes, 0 static
   - { cc: hk, geolocation: acAS_HK, instances: 6, stage: scale, staticip: false } # 9 nodes, 0 static
   - { cc: ae, geolocation: acAS_AE, instances: 6, stage: scale, staticip: false } # 34 nodes, 0 static
