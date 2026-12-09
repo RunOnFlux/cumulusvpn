@@ -137,7 +137,7 @@ countries:
   # ru: Roskomnadzor VPN registry/blocking regime + DPI throttling of WireGuard.
   # hk: post-NSL data-seizure exposure (major VPNs pulled physical HK servers).
   # ae: TDRA licensing regime; unlicensed VPN operation is legally exposed.
-  - { cc: ru, geolocation: acEU_RU, instances: 10, stage: scale } # 75 static DC nodes
+  - { cc: ru, geolocation: acEU_RU, instances: 10, stage: scale, staticip: false } # static-only placed 1 of 10 and its node lost static status (2026-12-09)
   - { cc: my, geolocation: acAS_MY, instances: 6, stage: scale, staticip: false } # 10 nodes, 0 static
   - { cc: hk, geolocation: acAS_HK, instances: 6, stage: scale, staticip: false } # 9 nodes, 0 static
   - { cc: ae, geolocation: acAS_AE, instances: 6, stage: scale, staticip: false } # 34 nodes, 0 static
