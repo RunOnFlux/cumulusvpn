@@ -109,7 +109,7 @@ countries:
   - { cc: de, geolocation: acEU_DE, instances: 12, stage: beta, stealth: true, stealthInstances: 6 }
   - { cc: nl, geolocation: acEU_NL, instances: 8, stage: beta }
   - { cc: fr, geolocation: acEU_FR, instances: 8, stage: beta }
-  - { cc: gb, geolocation: acEU_GB, instances: 8, stage: beta }
+  - { cc: gb, geolocation: acEU_GB, instances: 8, stage: beta, staticip: false } # static-only = the one TalkTalk /24 that drops 51821/tcp; UK DC nodes are NAT (2026-12-09)
   - { cc: cz, geolocation: acEU_CZ, instances: 6, stage: beta }
   - { cc: pl, geolocation: acEU_PL, instances: 7, stage: beta }
   - { cc: sg, geolocation: acAS_SG, instances: 10, stage: beta }
