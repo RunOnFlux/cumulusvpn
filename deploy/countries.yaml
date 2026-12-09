@@ -122,7 +122,7 @@ countries:
   # Countries with ZERO static nodes get staticip:false — the documented relaxation from
   # docs/08; their WG endpoints may re-IP, the signed directory tracks the move.
   - { cc: es, geolocation: acEU_ES, instances: 7, stage: ga } # 40 static
-  - { cc: it, geolocation: acEU_IT, instances: 6, stage: ga } # only 3 static — expect under-fill
+  - { cc: it, geolocation: acEU_IT, instances: 6, stage: ga, staticip: false } # static-only placed 0 of 6: no IT node has its public IP on the interface (2026-12-09)
   - { cc: se, geolocation: acEU_SE, stage: ga }
   - { cc: ch, geolocation: acEU_CH, stage: ga }
   - { cc: at, geolocation: acEU_AT, instances: 6, stage: ga }
