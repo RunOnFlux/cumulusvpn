@@ -10,27 +10,24 @@
  * policy itself is device-local and never leaves the phone.
  */
 import { useEffect, useRef, useState } from 'react';
-import {
-  FlatList,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { FlatList, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from './Text';
 import { EMPTY_POLICY, normalizeSplitRule } from '@cumulusvpn/core';
 import type { SplitMode, SplitPolicy, SplitRule, Tier } from '@cumulusvpn/core';
 import { CumulusTunnel, type InstalledApp } from '../native/CumulusTunnel';
 import { loadSplitPolicy, saveSplitPolicy } from '../state/storage';
 import { Toggle } from './Toggle';
+import { ErrorMessage } from './ErrorMessage';
+import { toUiError } from '../i18n/errors';
+import type { UiError } from '../i18n/errors';
+import { useI18n } from '../i18n/I18nProvider';
+import type { MessageKey } from '../i18n';
 import { color, font, radius, space } from '../theme/tokens';
 
-const MODES: readonly (readonly [SplitMode, string])[] = [
-  ['off', 'Off'],
-  ['exclude', 'Exclude listed'],
-  ['include', 'Only these'],
+const MODES: readonly (readonly [SplitMode, MessageKey])[] = [
+  ['off', 'split_mode_off'],
+  ['exclude', 'split_mode_exclude'],
+  ['include', 'split_mode_include'],
 ];
 
 interface Props {
@@ -57,9 +54,10 @@ export function SplitTunnelingSection({
   locked,
   canUpgrade,
 }: Props): React.JSX.Element | null {
+  const { t } = useI18n();
   const [policy, setPolicy] = useState<SplitPolicy>(EMPTY_POLICY);
   const [draft, setDraft] = useState('');
-  const [inputError, setInputError] = useState<string | null>(null);
+  const [inputError, setInputError] = useState<UiError | null>(null);
   const premium = tier === 'premium';
 
   // Mirror of the persisted policy, read by [update]. The app picker resolves
@@ -114,7 +112,7 @@ export function SplitTunnelingSection({
       setDraft('');
       setInputError(null);
     } catch (err) {
-      setInputError(err instanceof Error ? err.message : 'Not a valid IP or CIDR range.');
+      setInputError(toUiError(err, 'error_split_invalid'));
     }
   };
 
@@ -136,7 +134,7 @@ export function SplitTunnelingSection({
   return (
     <View style={styles.card}>
       <View style={styles.modes} accessibilityRole="radiogroup">
-        {MODES.map(([mode, label]) => (
+        {MODES.map(([mode, labelKey]) => (
           <Pressable
             key={mode}
             style={[styles.mode, policy.mode === mode && styles.modeOn]}
@@ -152,34 +150,23 @@ export function SplitTunnelingSection({
                 !premium && mode !== 'off' && styles.modeTextDisabled,
               ]}
             >
-              {label}
+              {t(labelKey)}
             </Text>
           </Pressable>
         ))}
       </View>
 
-      {!premium && (
-        <Text style={styles.note}>
-          Split tunneling is a Premium feature — upgrade to route only the traffic you choose.
-        </Text>
-      )}
+      {!premium && <Text style={styles.note}>{t('split_premium_upsell')}</Text>}
 
       {policy.mode !== 'off' && (
         <Text style={styles.warn}>
-          {policy.mode === 'exclude'
-            ? 'Excluded traffic leaves this device unprotected and shows your real IP address.'
-            : 'Only the listed destinations are protected — everything else shows your real IP address.'}
+          {t(policy.mode === 'exclude' ? 'split_warn_exclude_device' : 'split_warn_include')}
         </Text>
       )}
-      {iosConflict && (
-        <Text style={styles.warn}>
-          The kill switch routes all traffic through the VPN, so these rules are not applied while
-          it is on. Turn the kill switch off to use split tunneling.
-        </Text>
-      )}
+      {iosConflict && <Text style={styles.warn}>{t('split_ios_kill_switch')}</Text>}
 
       <View style={styles.lanRow}>
-        <Text style={styles.lanLabel}>Allow local network access (printers, NAS, casting)</Text>
+        <Text style={styles.lanLabel}>{t('split_lan_label')}</Text>
         <Toggle
           value={policy.lanBypass}
           disabled={!premium}
@@ -191,10 +178,7 @@ export function SplitTunnelingSection({
         /* docs/17 D4: per-app rules on iOS are impossible for consumer apps —
            say so plainly rather than omit the section (users arrive from
            Android expecting it; an honest sentence converts better). */
-        <Text style={styles.note}>
-          Per-app rules aren’t available on iPhone and iPad — Apple restricts per-app VPN routing to
-          devices managed by an organisation. IP rules below work normally.
-        </Text>
+        <Text style={styles.note}>{t('split_ios_no_apps')}</Text>
       )}
       {policy.mode !== 'off' && Platform.OS === 'android' && (
         <>
@@ -211,7 +195,7 @@ export function SplitTunnelingSection({
                   }))
                 }
                 accessibilityRole="button"
-                accessibilityLabel={`Remove app rule ${r.label ?? r.value}`}
+                accessibilityLabel={t('split_app_remove_label', { label: r.label ?? r.value })}
                 hitSlop={8}
               >
                 <Text style={styles.remove}>×</Text>
@@ -225,7 +209,7 @@ export function SplitTunnelingSection({
             accessibilityRole="button"
           >
             <Text style={styles.addBtnText}>
-              {policy.mode === 'exclude' ? 'Exclude an app…' : 'Add an app…'}
+              {t(policy.mode === 'exclude' ? 'split_exclude_app' : 'split_add_app')}
             </Text>
           </Pressable>
           <AppPicker
@@ -277,12 +261,12 @@ export function SplitTunnelingSection({
                 setInputError(null);
               }}
               onSubmitEditing={onAdd}
-              placeholder="e.g. 192.168.0.0/16 or 203.0.113.7"
+              placeholder={t('split_cidr_placeholder')}
               placeholderTextColor={color.inkFaint}
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'default'}
-              accessibilityLabel="IP address or CIDR range"
+              accessibilityLabel={t('split_cidr_aria')}
             />
             <Pressable
               style={[styles.addBtn, !draft.trim() && styles.addBtnDisabled]}
@@ -290,12 +274,12 @@ export function SplitTunnelingSection({
               onPress={onAdd}
               accessibilityRole="button"
             >
-              <Text style={styles.addBtnText}>Add</Text>
+              <Text style={styles.addBtnText}>{t('split_add')}</Text>
             </Pressable>
           </View>
-          {inputError !== null && <Text style={styles.error}>{inputError}</Text>}
+          {inputError !== null && <ErrorMessage error={inputError} style={styles.error} />}
           {cidrRules.length === 0 ? (
-            <Text style={styles.note}>No IP rules yet — add a range above.</Text>
+            <Text style={styles.note}>{t('split_rules_none')}</Text>
           ) : (
             cidrRules.map((r) => (
               <View key={r.value} style={styles.ruleRow}>
@@ -305,7 +289,7 @@ export function SplitTunnelingSection({
                     update((p) => ({ ...p, rules: p.rules.filter((x) => x.value !== r.value) }))
                   }
                   accessibilityRole="button"
-                  accessibilityLabel={`Remove rule ${r.value}`}
+                  accessibilityLabel={t('split_remove_aria', { value: r.value })}
                   hitSlop={8}
                 >
                   <Text style={styles.remove}>×</Text>
@@ -318,7 +302,7 @@ export function SplitTunnelingSection({
 
       {active && (
         <Text style={styles.note}>
-          {locked ? 'Rules apply the next time you connect.' : 'Rules apply when you connect.'}
+          {t(locked ? 'split_rules_apply_next' : 'split_rules_apply_now')}
         </Text>
       )}
     </View>
@@ -344,6 +328,7 @@ function AppPicker({
   readonly onClose: () => void;
   readonly onInstalled: (apps: readonly InstalledApp[]) => void;
 }): React.JSX.Element {
+  const { t } = useI18n();
   const [apps, setApps] = useState<readonly InstalledApp[]>([]);
   const [query, setQuery] = useState('');
   const [failed, setFailed] = useState(false);
@@ -392,22 +377,29 @@ function AppPicker({
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <View style={pickerStyles.root}>
         <View style={pickerStyles.header}>
-          <Text style={pickerStyles.title}>Choose an app</Text>
+          <Text
+            style={pickerStyles.title}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
+            {t('split_picker_title')}
+          </Text>
           <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
-            <Text style={pickerStyles.done}>Done</Text>
+            <Text style={pickerStyles.done}>{t('split_picker_done')}</Text>
           </Pressable>
         </View>
         <TextInput
           style={pickerStyles.search}
           value={query}
           onChangeText={setQuery}
-          placeholder="Search apps"
+          placeholder={t('split_picker_search')}
           placeholderTextColor={color.inkFaint}
           autoCapitalize="none"
           autoCorrect={false}
         />
         {failed ? (
-          <Text style={pickerStyles.empty}>Could not load the app list.</Text>
+          <Text style={pickerStyles.empty}>{t('split_picker_failed')}</Text>
         ) : (
           <FlatList
             data={shown}
@@ -432,7 +424,7 @@ function AppPicker({
             }}
             ListEmptyComponent={
               <Text style={pickerStyles.empty}>
-                {apps.length === 0 ? 'Loading apps…' : 'No apps match your search.'}
+                {t(apps.length === 0 ? 'split_picker_loading' : 'split_picker_empty')}
               </Text>
             }
           />
@@ -448,9 +440,10 @@ const pickerStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginBottom: space.md,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   search: {
     borderColor: color.hairline,
@@ -469,7 +462,13 @@ const pickerStyles = StyleSheet.create({
   },
   rowChosen: { opacity: 0.4 },
   label: { color: color.ink, fontSize: 15 },
-  pkg: { color: color.inkFaint, fontFamily: font.mono, fontSize: 11, marginTop: 1 },
+  pkg: {
+    color: color.inkFaint,
+    fontFamily: font.mono,
+    fontSize: 11,
+    marginTop: 1,
+    writingDirection: 'ltr',
+  },
   empty: { color: color.inkFaint, fontSize: 13, textAlign: 'center', marginTop: space.xl },
 });
 
@@ -545,6 +544,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.sm,
     paddingVertical: 8,
   },
-  ruleText: { color: color.inkDim, fontFamily: font.mono, fontSize: 13 },
+  ruleText: { color: color.inkDim, fontFamily: font.mono, fontSize: 13, writingDirection: 'ltr' },
   remove: { color: color.inkFaint, fontSize: 18, paddingHorizontal: 4 },
 });

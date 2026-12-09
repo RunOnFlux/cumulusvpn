@@ -5,7 +5,9 @@
  * the key already revealed (components/IdentitySection.tsx), so the key is only
  * ever shown in one place.
  */
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
+import { useI18n } from '../i18n/I18nProvider';
 import { color, radius, space } from '../theme/tokens';
 
 interface Props {
@@ -15,6 +17,7 @@ interface Props {
 }
 
 export function TransferNoticeSheet({ visible, onShowKey, onDismiss }: Props): React.JSX.Element {
+  const { t } = useI18n();
   return (
     <Modal
       visible={visible}
@@ -27,22 +30,18 @@ export function TransferNoticeSheet({ visible, onShowKey, onDismiss }: Props): R
       <View style={styles.scrim}>
         <View style={styles.sheet} accessibilityViewIsModal>
           <Text style={styles.title} accessibilityRole="header">
-            Save your recovery key
+            {t('transfer_notice_title')}
           </Text>
-          <Text style={styles.body}>
-            Your Premium belongs to this device’s identity. With its recovery key, you can bring it
-            back after reinstalling the app or on a new phone. A password manager is a good place to
-            keep it.
-          </Text>
+          <Text style={styles.body}>{t('transfer_notice_body')}</Text>
           <Pressable
             style={[styles.btn, styles.primary]}
             onPress={onShowKey}
             accessibilityRole="button"
           >
-            <Text style={styles.primaryText}>Show recovery key</Text>
+            <Text style={styles.primaryText}>{t('transfer_notice_show_key')}</Text>
           </Pressable>
           <Pressable style={styles.btn} onPress={onDismiss} accessibilityRole="button">
-            <Text style={styles.btnText}>Not now</Text>
+            <Text style={styles.btnText}>{t('transfer_notice_dismiss')}</Text>
           </Pressable>
         </View>
       </View>

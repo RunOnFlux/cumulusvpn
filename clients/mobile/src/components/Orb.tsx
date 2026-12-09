@@ -7,8 +7,12 @@
  * (docs/05: "motion on the connect state").
  */
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import { color, font } from '../theme/tokens';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
+import { color } from '../theme/tokens';
+import type { MessageKey } from '../i18n';
+import { useI18n } from '../i18n/I18nProvider';
+import { monoFontFor, trackingFor } from '../i18n/rtl';
 import type { TunnelState } from '../native/CumulusTunnel';
 
 interface Props {
@@ -16,24 +20,26 @@ interface Props {
   readonly onPress: () => void;
 }
 
-function label(state: TunnelState): string {
+function labelKey(state: TunnelState): MessageKey {
   switch (state) {
     case 'connected':
-      return 'Connected';
+      return 'orb_connected';
     case 'connecting':
-      return 'Connecting…';
+      return 'orb_connecting';
     case 'reasserting':
-      return 'Reconnecting…';
+      return 'orb_reconnecting';
     case 'disconnecting':
-      return 'Disconnecting…';
+      return 'orb_disconnecting';
     case 'error':
-      return 'Tap to retry';
+      return 'orb_retry';
     default:
-      return 'Tap to connect';
+      return 'orb_tap_to_connect';
   }
 }
 
 export function Orb({ state, onPress }: Props): React.JSX.Element {
+  const { t, locale } = useI18n();
+  const label = t(labelKey(state));
   const on = state === 'connected';
   const busy = state === 'connecting' || state === 'reasserting' || state === 'disconnecting';
   const pulse = useRef(new Animated.Value(0)).current;
@@ -76,20 +82,38 @@ export function Orb({ state, onPress }: Props): React.JSX.Element {
   const arcColor = state === 'disconnecting' ? '#9FB2C4' : color.cyan;
 
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label(state)}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
       <Animated.View style={[styles.orb, { transform: [{ scale }] }]}>
         <View style={[styles.ring, { borderColor: glowColor }, on && styles.ringOn]} />
         {busy && (
           <Animated.View
             style={[
               styles.arc,
-              { borderTopColor: arcColor, borderRightColor: arcColor, transform: [{ rotate }] },
+              {
+                borderTopColor: arcColor,
+                borderRightColor: arcColor, // rtl-ok: a spinning half-arc looks the same mirrored
+                transform: [{ rotate }],
+              },
             ]}
           />
         )}
         <View style={[styles.core, on ? styles.coreOn : styles.coreOff]}>
           <PowerGlyph color={on ? color.cyan : '#9FB2C4'} />
-          <Text style={[styles.state, { color: on ? color.cyan : '#9FB2C4' }]}>{label(state)}</Text>
+          <Text
+            style={[
+              styles.state,
+              {
+                color: on ? color.cyan : '#9FB2C4',
+                fontFamily: monoFontFor(locale),
+                letterSpacing: trackingFor(locale, 0.9),
+              },
+            ]}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+          >
+            {label}
+          </Text>
         </View>
       </Animated.View>
     </Pressable>
@@ -120,8 +144,8 @@ const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    left: 0, // rtl-ok: symmetric inset, mirroring changes nothing
+    right: 0, // rtl-ok: symmetric inset, mirroring changes nothing
     bottom: 0,
     borderRadius: 84,
     borderWidth: 2,
@@ -130,8 +154,8 @@ const styles = StyleSheet.create({
   arc: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    left: 0, // rtl-ok: symmetric inset, mirroring changes nothing
+    right: 0, // rtl-ok: symmetric inset, mirroring changes nothing
     bottom: 0,
     borderRadius: 84,
     borderWidth: 2.5,
@@ -157,10 +181,13 @@ const styles = StyleSheet.create({
   coreOn: { backgroundColor: color.orbCoreOn, borderColor: 'rgba(52,228,218,0.4)' },
   coreOff: { backgroundColor: color.orbCoreOff, borderColor: color.hairlineStrong },
   state: {
-    fontFamily: font.mono,
+    // fontFamily comes from monoFontFor (system face for ar and fa).
     fontSize: 11,
-    letterSpacing: 0.9,
     textTransform: 'uppercase',
+    // Long (de) and tall-script (th, hi) labels: stay centered inside the core
+    // circle; wrap to two lines, then shrink, rather than spill past its edge.
+    textAlign: 'center',
+    maxWidth: 112,
   },
   glyph: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center' },
   glyphArc: {

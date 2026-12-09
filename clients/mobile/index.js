@@ -15,6 +15,17 @@ import 'text-encoding-polyfill';
 
 import { AppRegistry } from 'react-native';
 import App from './App';
+import { I18nProvider } from './src/i18n/I18nProvider';
 import { name as appName } from './app.json';
 
-AppRegistry.registerComponent(appName, () => App);
+// The provider sits above App because App itself reads the locale (it calls
+// useI18n); it renders nothing until the device language has been detected.
+function Root() {
+  return (
+    <I18nProvider>
+      <App />
+    </I18nProvider>
+  );
+}
+
+AppRegistry.registerComponent(appName, () => Root);

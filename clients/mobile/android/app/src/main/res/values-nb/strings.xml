@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">VPN-tunnelen er aktiv</string>
+    <string name="notif_multihop_active">Multi-hop-tunnelen er aktiv</string>
+    <string name="notif_channel_vpn_status">VPN-status</string>
+</resources>

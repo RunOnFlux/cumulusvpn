@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">Тунель VPN активний</string>
+    <string name="notif_multihop_active">Тунель multi-hop активний</string>
+    <string name="notif_channel_vpn_status">Стан VPN</string>
+</resources>

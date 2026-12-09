@@ -5,12 +5,15 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { Modal, Text } from 'react-native';
 import { TransferNoticeSheet } from './TransferNoticeSheet';
+import { withI18n } from '../test/withI18n';
 
 function render(visible: boolean, onShowKey = jest.fn(), onDismiss = jest.fn()) {
   let tree!: ReactTestRenderer;
   act(() => {
     tree = create(
-      <TransferNoticeSheet visible={visible} onShowKey={onShowKey} onDismiss={onDismiss} />,
+      withI18n(
+        <TransferNoticeSheet visible={visible} onShowKey={onShowKey} onDismiss={onDismiss} />,
+      ),
     );
   });
   return { tree, onShowKey, onDismiss };

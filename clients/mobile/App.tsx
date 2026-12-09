@@ -7,7 +7,8 @@
  * the bundle lean and the typecheck clean.
  */
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, BackHandler, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, StatusBar, StyleSheet, View } from 'react-native';
+import { Text } from './src/components/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAvoidingScreen } from './src/components/KeyboardAvoidingScreen';
 import { PoweredByFlux } from './src/components/PoweredByFlux';
@@ -22,12 +23,14 @@ import { UpgradeScreen } from './src/screens/UpgradeScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { DisclosureScreen } from './src/screens/DisclosureScreen';
 import { loadDisclosureAck, saveDisclosureAck } from './src/state/storage';
+import { useI18n } from './src/i18n/I18nProvider';
 import { color } from './src/theme/tokens';
 
 type Route = 'connect' | 'countries' | 'upgrade' | 'entry' | 'exit' | 'settings' | 'privacy';
 
 function App(): React.JSX.Element {
-  const vpn = useVpn();
+  const { t, locale } = useI18n();
+  const vpn = useVpn(locale);
   const flags = useFlags();
   // Any purchase surface on = the upgrade route exists. The IAP hook only
   // mounts store machinery when its flag is on (and quietly no-ops otherwise).
@@ -113,7 +116,7 @@ function App(): React.JSX.Element {
             <View style={styles.boot}>
               <View style={styles.bootCenter}>
                 <ActivityIndicator color={color.cyan} />
-                <Text style={styles.bootText}>Connecting to the decentralized Flux network…</Text>
+                <Text style={styles.bootText}>{t('boot_connecting')}</Text>
               </View>
               <View style={styles.bootFooter}>
                 <PoweredByFlux />

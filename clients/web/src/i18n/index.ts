@@ -1,6 +1,5 @@
 import { en } from './locales/en';
-import type { Locale } from './engine';
-import type { Message } from './messages';
+import type { Locale, Message } from '@cumulusvpn/core';
 
 export {
   SUPPORTED_LOCALES,
@@ -9,9 +8,9 @@ export {
   detectLocale,
   isLocale,
   formatMessage,
-  formatRich,
-} from './engine';
-export type { Locale } from './engine';
+} from '@cumulusvpn/core';
+export type { Locale } from '@cumulusvpn/core';
+export { formatRich } from './rich';
 export type { Message, Params, PluralMessage, RichHandlers } from './messages';
 export { en };
 

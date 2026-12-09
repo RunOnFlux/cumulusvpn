@@ -30,3 +30,7 @@ jest.mock('@react-native-async-storage/async-storage', () => {
     },
   };
 });
+
+// The dev-only [i18n] probe log is noise in test output; probe.test.ts loads
+// the real module with jest.requireActual.
+jest.mock('./src/i18n/probe', () => ({ logI18nProbeOnce: jest.fn() }));

@@ -28,5 +28,5 @@ export function LatencyDot({ band, size = 7 }: Props): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
-  dot: { marginRight: 6 },
+  dot: { marginEnd: 6 },
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Message } from './messages';
-import { detectLocale, formatMessage, formatRich, isLocale, SUPPORTED_LOCALES } from './engine';
+import { formatMessage, tokenizeRich } from './format.js';
+import type { Message } from './messages.js';
 
 const CATALOG: Record<string, Message> = {
   plain: 'Choose a location',
@@ -8,40 +8,7 @@ const CATALOG: Record<string, Message> = {
   nodes: { one: '{n} node', other: '{n} nodes' },
   ru_nodes: { one: '{n} узел', few: '{n} узла', many: '{n} узлов', other: '{n} узла' },
   ar_days: { zero: 'z', one: 'o', two: 't', few: 'f', many: 'm', other: 'x' },
-  rich: 'Free at 100 KB/s; <up>upgrade</up> now',
-  rich_repeat: '<b>A</b> mid <b>B</b> end {p}<br/>tail',
 };
-
-describe('detectLocale', () => {
-  it('matches exact and case-insensitive tags', () => {
-    expect(detectLocale(['de'])).toBe('de');
-    expect(detectLocale(['DE'])).toBe('de');
-  });
-  it('matches by language prefix', () => {
-    expect(detectLocale(['pt-BR'])).toBe('pt');
-    expect(detectLocale(['zh-TW'])).toBe('zh');
-  });
-  it('maps legacy aliases', () => {
-    expect(detectLocale(['no'])).toBe('nb');
-    expect(detectLocale(['nn-NO'])).toBe('nb');
-    expect(detectLocale(['in'])).toBe('id');
-  });
-  it('falls through unsupported tags to en', () => {
-    expect(detectLocale(['am', 'xx-YY'])).toBe('en');
-    expect(detectLocale([])).toBe('en');
-  });
-  it('prefers the first supported entry', () => {
-    expect(detectLocale(['am', 'fr', 'de'])).toBe('fr');
-  });
-});
-
-describe('isLocale', () => {
-  it('accepts every supported locale and rejects others', () => {
-    for (const l of SUPPORTED_LOCALES) expect(isLocale(l)).toBe(true);
-    expect(isLocale('xx')).toBe(false);
-    expect(isLocale(42)).toBe(false);
-  });
-});
 
 describe('formatMessage', () => {
   it('returns plain strings verbatim', () => {
@@ -80,25 +47,31 @@ describe('formatMessage', () => {
   it('falls back to other when a category is missing', () => {
     expect(formatMessage(CATALOG, 'ru', 'nodes', { n: 3 })).toBe('3 nodes');
   });
+  it('uses other when n is absent or not a number', () => {
+    expect(formatMessage(CATALOG, 'en', 'nodes')).toBe('{n} nodes');
+    expect(formatMessage(CATALOG, 'en', 'nodes', { n: '1' })).toBe('1 nodes');
+  });
 });
 
-describe('formatRich', () => {
-  it('substitutes tag handlers and keeps surrounding text', () => {
-    const parts = formatRich(CATALOG, 'en', 'rich', { up: (label) => `[${label}]` });
-    expect(parts.join('')).toBe('Free at 100 KB/s; [upgrade] now');
+describe('tokenizeRich', () => {
+  it('splits text, content tags and void tags', () => {
+    expect(tokenizeRich('a <b>x</b> c<br/>')).toEqual([
+      { kind: 'text', text: 'a ' },
+      { kind: 'tag', tag: 'b', label: 'x', raw: '<b>x</b>' },
+      { kind: 'text', text: ' c' },
+      { kind: 'tag', tag: 'br', label: '', raw: '<br/>' },
+    ]);
   });
-  it('handles repeated tags, void tags, and params', () => {
-    const parts = formatRich(
-      CATALOG,
-      'en',
-      'rich_repeat',
-      { b: (label) => `(${label})`, br: () => '|' },
-      { p: 'P' },
-    );
-    expect(parts.join('')).toBe('(A) mid (B) end P|tail');
+  it('keeps an unclosed tag as text', () => {
+    expect(tokenizeRich('<b>x')).toEqual([{ kind: 'text', text: '<b>x' }]);
   });
-  it('leaves unhandled tags as literal text', () => {
-    const parts = formatRich(CATALOG, 'en', 'rich', {});
-    expect(parts.join('')).toBe('Free at 100 KB/s; <up>upgrade</up> now');
+  it('returns nothing for an empty string', () => {
+    expect(tokenizeRich('')).toEqual([]);
+  });
+  it('handles repeated tags and is repeatable across calls', () => {
+    const text = '<b>A</b> mid <b>B</b> end';
+    const first = tokenizeRich(text);
+    expect(first.filter((s) => s.kind === 'tag')).toHaveLength(2);
+    expect(tokenizeRich(text)).toEqual(first);
   });
 });

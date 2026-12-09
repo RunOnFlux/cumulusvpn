@@ -11,11 +11,11 @@ import {
   ScrollView,
   Share,
   StyleSheet,
-  Text,
   View,
   type LayoutChangeEvent,
   type ScrollViewInstance,
 } from 'react-native';
+import { Text } from '../components/Text';
 import type { VpnActions, VpnModel } from '../state/useVpn';
 import { CVPN_DIRECTORY_PUBKEY } from '../lib/directory';
 import { DnsSection } from '../components/DnsSection';
@@ -25,6 +25,8 @@ import { SplitTunnelingSection } from '../components/SplitTunnelingSection';
 import { TierPill } from '../components/TierPill';
 import { Toggle } from '../components/Toggle';
 import { formatExpiry } from './UpgradeScreen';
+import { useI18n } from '../i18n/I18nProvider';
+import { chevronFor, endAlign } from '../i18n/rtl';
 import { color, font, radius, space } from '../theme/tokens';
 
 /** App version — Babel inlines this from package.json at build time (see
@@ -75,7 +77,13 @@ export function SettingsScreen({
       scrollRef.current?.scrollTo({ y: e.nativeEvent.layout.y, animated: false });
     }
   };
-  const expiry = formatExpiry(vpn.paidUntil);
+  const { locale, t, isRtl } = useI18n();
+  const expiry = formatExpiry(vpn.paidUntil, locale);
+  /** Premium status line: expiry when known, else the generic full-speed fact. */
+  const planStatus = (e: typeof expiry): string =>
+    e
+      ? t('settings_plan_active_until', { date: e.date, n: e.daysLeft })
+      : t('settings_plan_full_speed');
   // Transport and routing choices are read when a tunnel is BUILT. Stealth
   // re-routes a live session in place, so it is only paused mid-transition;
   // node diversity applies from the next connect, so it stays locked while a
@@ -85,9 +93,11 @@ export function SettingsScreen({
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.title}>Settings</Text>
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
+          {t('settings_title')}
+        </Text>
         <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
-          <Text style={styles.done}>Done</Text>
+          <Text style={styles.done}>{t('settings_done')}</Text>
         </Pressable>
       </View>
 
@@ -101,23 +111,25 @@ export function SettingsScreen({
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.section}>Plan</Text>
+        <Text style={styles.section}>{t('settings_section_plan')}</Text>
         {onOpenUpgrade ? (
           <Pressable
             style={styles.planRow}
             onPress={onOpenUpgrade}
             accessibilityRole="button"
-            accessibilityLabel={premium ? 'Manage your Premium plan' : 'Upgrade to Premium'}
+            accessibilityLabel={
+              premium ? t('settings_plan_manage_label') : t('settings_plan_upgrade_label')
+            }
           >
             <View style={styles.rowMeta}>
               <View style={styles.planTop}>
                 <TierPill tier={vpn.tier} />
               </View>
               <Text style={styles.rowSub}>
-                {premium ? planStatus(expiry) : 'Limited to 100 KB/s — tap to upgrade'}
+                {premium ? planStatus(expiry) : t('settings_plan_limited_upgrade')}
               </Text>
             </View>
-            <Text style={styles.chev}>›</Text>
+            <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
           </Pressable>
         ) : (
           /* No purchase flow in this build: the plan is a plain status fact. */
@@ -127,22 +139,22 @@ export function SettingsScreen({
                 <TierPill tier={vpn.tier} />
               </View>
               <Text style={styles.rowSub}>
-                {premium ? planStatus(expiry) : 'Limited to 100 KB/s'}
+                {premium ? planStatus(expiry) : t('settings_plan_limited')}
               </Text>
             </View>
           </View>
         )}
 
-        <Text style={styles.section}>Connection</Text>
+        <Text style={styles.section}>{t('settings_section_connection')}</Text>
         <ToggleRow
-          title="Auto-connect on launch"
-          sub="Connect automatically when the app opens"
+          title={t('settings_autoconnect_title')}
+          sub={t('settings_autoconnect_sub')}
           value={vpn.autoConnect}
           onValueChange={(v) => void vpn.setAutoConnect(v)}
         />
         <ToggleRow
-          title="Kill switch"
-          sub="Block all traffic if the VPN drops"
+          title={t('settings_killswitch_title')}
+          sub={t('settings_killswitch_sub')}
           value={vpn.killSwitch}
           onValueChange={(v) => void vpn.setKillSwitch(v)}
         />
@@ -152,8 +164,8 @@ export function SettingsScreen({
             transport is a clear error, not a silent downgrade. Desktop keeps
             the same control in its own Settings panel. */}
         <ToggleRow
-          title="Stealth mode"
-          sub="Disguise VPN traffic to get through blocking. Slower."
+          title={t('settings_stealth_title')}
+          sub={t('settings_stealth_sub')}
           value={vpn.transportMode === 'stealth'}
           disabled={busy}
           onValueChange={(v) => void vpn.setTransportMode(v ? 'stealth' : 'auto')}
@@ -163,12 +175,8 @@ export function SettingsScreen({
             fleet can make it impossible, and connecting then fails with a note
             pointing back here. Only bites in multi-hop, hence the sub-text. */}
         <ToggleRow
-          title="Node diversity"
-          sub={
-            locked
-              ? 'Force multi-hop entry and exit onto different networks — disconnect to change'
-              : 'Force multi-hop entry and exit onto different networks'
-          }
+          title={t('settings_diversity_title')}
+          sub={t(locked ? 'settings_diversity_sub_locked' : 'settings_diversity_sub')}
           value={vpn.nodeDiversity}
           disabled={locked}
           onValueChange={(v) => void vpn.setNodeDiversity(v)}
@@ -180,8 +188,8 @@ export function SettingsScreen({
             so the row would be a dead switch there. */}
         {Platform.OS === 'android' && (
           <ToggleRow
-            title="Notification details"
-            sub="Show the connected route in the ongoing VPN notification"
+            title={t('settings_notif_title')}
+            sub={t('settings_notif_sub')}
             value={vpn.notifDetails}
             onValueChange={(v) => void vpn.setNotifDetails(v)}
           />
@@ -190,7 +198,7 @@ export function SettingsScreen({
         {/* DNS (docs/03 "DNS") — which resolver lookups go to, on every tier.
             Read when a tunnel is built, so a change while connected reconnects
             to apply it right away (a brief drop, as when switching location). */}
-        <Text style={styles.section}>DNS</Text>
+        <Text style={styles.section}>{t('settings_section_dns')}</Text>
         <DnsSection locked={locked} onChange={() => void vpn.reconnect()} />
 
         {/* Split tunneling (docs/17) — premium, applied when a tunnel is built,
@@ -200,7 +208,7 @@ export function SettingsScreen({
             surface that got a previous build rejected. */}
         {(premium || canUpgrade) && (
           <>
-            <Text style={styles.section}>Split tunneling</Text>
+            <Text style={styles.section}>{t('settings_section_split')}</Text>
             <SplitTunnelingSection
               tier={vpn.tier}
               killSwitch={vpn.killSwitch}
@@ -213,47 +221,47 @@ export function SettingsScreen({
         {/* The device identity — premium is paid to it — and how it survives
             deleting the app or moving phones (state/identity.ts). */}
         <View onLayout={onIdentityLayout}>
-          <Text style={styles.section}>Your identity</Text>
+          <Text style={styles.section}>{t('settings_section_identity')}</Text>
           <IdentitySection vpn={vpn} revealKey={focusIdentity} />
         </View>
 
-        <Text style={styles.section}>Privacy &amp; support</Text>
+        <Text style={styles.section}>{t('settings_section_privacy')}</Text>
         <Pressable
           style={styles.linkRow}
           onPress={onOpenPrivacy}
           accessibilityRole="button"
-          accessibilityLabel="What data CumulusVPN collects and how it is used"
+          accessibilityLabel={t('settings_privacy_data_label')}
         >
-          <Text style={styles.linkText}>What data we collect</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.linkText}>{t('settings_privacy_data')}</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
         <Pressable
           style={styles.linkRow}
           onPress={() => void Linking.openURL(PRIVACY_URL)}
           accessibilityRole="link"
         >
-          <Text style={styles.linkText}>Privacy Policy</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.linkText}>{t('settings_privacy_policy')}</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
         <Pressable
           style={styles.linkRow}
           onPress={() => void Linking.openURL(TERMS_URL)}
           accessibilityRole="link"
         >
-          <Text style={styles.linkText}>Terms of Service</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.linkText}>{t('settings_terms')}</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
         <Pressable
           style={styles.linkRow}
           onPress={() => void Linking.openURL(SUPPORT_URL)}
           accessibilityRole="link"
         >
-          <Text style={styles.linkText}>Support</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.linkText}>{t('settings_support')}</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
 
-        <Text style={styles.section}>About</Text>
-        <InfoRow label="Version" value={`CumulusVPN ${APP_VERSION}`} />
+        <Text style={styles.section}>{t('settings_section_about')}</Text>
+        <InfoRow label={t('settings_version')} value={`CumulusVPN ${APP_VERSION}`} />
         {vpn.payment ? (
           // Neutral device identifier (the payment code) — the handle a user
           // takes to the website to redeem a voucher or get support. Shown on
@@ -262,7 +270,7 @@ export function SettingsScreen({
           <DeviceCodeRow code={vpn.payment.code} />
         ) : null}
         <InfoRow
-          label="Directory trust key"
+          label={t('settings_directory_key')}
           value={`${CVPN_DIRECTORY_PUBKEY.slice(0, 16)}…`}
           mono
         />
@@ -272,13 +280,10 @@ export function SettingsScreen({
           accessibilityRole="link"
         >
           <Text style={styles.linkText}>cumulusvpn.com</Text>
-          <Text style={styles.chev}>›</Text>
+          <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
         </Pressable>
 
-        <Text style={styles.footer}>
-          Decentralized WireGuard VPN on Flux Cloud. No logs; your key stays on this device, in its
-          encrypted backup while that is on, and in any recovery key you save.
-        </Text>
+        <Text style={styles.footer}>{t('settings_footer')}</Text>
 
         <View style={styles.poweredBy}>
           <PoweredByFlux />
@@ -286,15 +291,6 @@ export function SettingsScreen({
       </ScrollView>
     </View>
   );
-}
-
-/** Premium status line: expiry when known, else the generic full-speed fact. */
-function planStatus(expiry: ReturnType<typeof formatExpiry>): string {
-  return expiry
-    ? `Active until ${expiry.date} · ${expiry.daysLeft} ${
-        expiry.daysLeft === 1 ? 'day' : 'days'
-      } left`
-    : 'Full speed on every gateway';
 }
 
 function ToggleRow({
@@ -328,33 +324,45 @@ function ToggleRow({
  * for, or get support for, this device. Long-press still opens the share sheet.
  */
 function DeviceCodeRow({ code }: { readonly code: string }): React.JSX.Element {
+  const { t, isRtl } = useI18n();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) {
       return;
     }
-    const t = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
   }, [copied]);
   return (
     <Pressable
       style={styles.row}
       onLongPress={() => void Share.share({ message: code })}
       accessibilityRole="text"
-      accessibilityLabel="Device code"
+      accessibilityLabel={t('settings_device_code')}
     >
-      <Text style={styles.rowTitle}>Device code</Text>
-      <Text style={[styles.infoValue, styles.infoMono, styles.codeValue]}>{code}</Text>
+      <Text style={styles.rowTitle}>{t('settings_device_code')}</Text>
+      <Text
+        style={[
+          styles.infoValue,
+          { textAlign: endAlign(isRtl) },
+          styles.infoMono,
+          styles.codeValue,
+        ]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
+        {code}
+      </Text>
       <Pressable
         onPress={() => {
           Clipboard.setString(code);
           setCopied(true);
         }}
         accessibilityRole="button"
-        accessibilityLabel="Copy device code"
+        accessibilityLabel={t('settings_device_code_copy_label')}
         hitSlop={8}
       >
-        <Text style={styles.copy}>{copied ? 'Copied' : 'Copy'}</Text>
+        <Text style={styles.copy}>{copied ? t('settings_copied') : t('settings_copy')}</Text>
       </Pressable>
     </Pressable>
   );
@@ -369,10 +377,16 @@ function InfoRow({
   readonly value: string;
   readonly mono?: boolean;
 }): React.JSX.Element {
+  const { isRtl } = useI18n();
   return (
     <View style={styles.row}>
-      <Text style={styles.rowTitle}>{label}</Text>
-      <Text style={[styles.infoValue, mono && styles.infoMono]}>{value}</Text>
+      <Text style={[styles.rowTitle, styles.infoLabel]}>{label}</Text>
+      <Text
+        style={[styles.infoValue, { textAlign: endAlign(isRtl) }, mono && styles.infoMono]}
+        numberOfLines={mono ? 1 : undefined}
+      >
+        {value}
+      </Text>
     </View>
   );
 }
@@ -383,10 +397,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
     marginBottom: space.md,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   body: { paddingBottom: space.xxl },
   section: {
@@ -430,8 +445,9 @@ const styles = StyleSheet.create({
   rowMeta: { flex: 1 },
   rowTitle: { color: color.ink, fontSize: 15, fontWeight: '600' },
   rowSub: { color: color.inkDim, fontSize: 12, marginTop: 2 },
-  infoValue: { color: color.inkMuted, fontSize: 13, flexShrink: 1, textAlign: 'right' },
-  infoMono: { fontFamily: font.mono, fontSize: 11.5 },
+  infoLabel: { flexShrink: 1 },
+  infoValue: { color: color.inkMuted, fontSize: 13, flexShrink: 1 },
+  infoMono: { fontFamily: font.mono, fontSize: 11.5, writingDirection: 'ltr' },
   codeValue: { flex: 1 },
   copy: { color: color.cyan, fontSize: 13, fontWeight: '600' },
   linkRow: {

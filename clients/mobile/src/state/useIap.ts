@@ -17,6 +17,8 @@ import { paymentStatus, transferAvailableAt } from '@cumulusvpn/core';
 import { startIapSession } from '../lib/iap';
 import type { IapPlan, IapPrices, IapSession, ReconcileResult, StoreSubState } from '../lib/iap';
 import { loadStoreSub, saveStoreSub } from './storage';
+import { toUiError } from '../i18n/errors';
+import type { UiError } from '../i18n/errors';
 
 export type IapPhase =
   'idle' | 'purchasing' | 'verifying' | 'pending_store' | 'activating' | 'done' | 'error';
@@ -26,7 +28,7 @@ export interface IapState {
   readonly ready: boolean;
   readonly prices: IapPrices;
   readonly phase: IapPhase;
-  readonly error: string | null;
+  readonly error: UiError | null;
   /** The store account holds one of our subscriptions (gates "Manage subscription"). */
   readonly holdsSubscription: boolean;
   /** …and it will renew; false once cancelled (still held until the period ends). */
@@ -61,7 +63,7 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
     annualSavingPct: null,
   });
   const [phase, setPhase] = useState<IapPhase>('idle');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<UiError | null>(null);
   // null = not known yet (no store answer this launch, nothing remembered).
   const [storeSub, setStoreSub] = useState<StoreSubState | null>(null);
   const [transferOffer, setTransferOffer] = useState(false);
@@ -133,9 +135,11 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
               setPhase((p) => (p === 'purchasing' || p === 'verifying' ? 'idle' : p));
             }
           },
-          onError: (message) => {
+          onError: (error) => {
             if (alive) {
-              setError(message);
+              // A UserFacingError keeps its own sentence; a raw store message is
+              // shown as the detail of the generic purchase failure.
+              setError(toUiError(error, 'error_purchase_failed'));
               setPhase('error');
             }
           },
@@ -162,7 +166,7 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
         // Store unreachable (no Play services, store outage): surface it —
         // a silent forever-spinner reads as a broken app.
         if (alive) {
-          setError('Store unavailable right now. Please try again later.');
+          setError({ key: 'error_store_unavailable' });
         }
       }
     })();
@@ -212,9 +216,7 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
           // Confirmed on chain: gateways flip within ~1 min; keep "activating"
           // until the caller's tierPremium goes true (handled above on rerender).
           if (alive && latest?.status === 'failed') {
-            setError(
-              'Activation hit a snag — we retry automatically; premium will appear shortly.',
-            );
+            setError({ key: 'error_activation_snag' });
           }
         } catch {
           // Bridge unreachable while settling — keep waiting silently.
@@ -252,10 +254,10 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
     void session.reconcile(code, applyHoldings).then(
       (r) => {
         if (!applyReconcile(r) && r.elsewhere.length === 0) {
-          setError('No subscription found in this store account.');
+          setError({ key: 'error_no_subscription' });
         }
       },
-      () => setError('Store unavailable right now. Please try again later.'),
+      () => setError({ key: 'error_store_unavailable' }),
     );
   }, [code, applyReconcile, applyHoldings]);
 
@@ -272,17 +274,15 @@ export function useIap(enabled: boolean, code: string | null, tierPremium: boole
           elsewhereRef.current = [];
           setPhase('activating');
         } else {
-          setError('The subscription could not be moved. Please try again later.');
+          setError({ key: 'error_transfer_failed' });
         }
       },
       (e: unknown) => {
         const at = transferAvailableAt(e);
         setError(
           at
-            ? `This subscription moved recently. It can move again on ${at.toISOString().slice(0, 10)}.`
-            : e instanceof Error
-              ? e.message
-              : String(e),
+            ? { key: 'error_transfer_recent', params: { date: at.toISOString().slice(0, 10) } }
+            : toUiError(e, 'error_transfer_failed'),
         );
       },
     );

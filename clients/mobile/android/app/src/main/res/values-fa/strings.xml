@@ -1,0 +1,5 @@
+<resources>
+    <string name="notif_tunnel_active">تونل VPN فعال است</string>
+    <string name="notif_multihop_active">تونل چندجهشی فعال است</string>
+    <string name="notif_channel_vpn_status">وضعیت VPN</string>
+</resources>

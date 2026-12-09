@@ -187,6 +187,35 @@ final class CumulusIdentityModule: NSObject {
         }
     }
 
+    // MARK: - Preferred languages (for the i18n runtime; unrelated to the Keychain)
+
+    // preferredLanguages(): Promise<string[]> of BCP-47 tags, most preferred first.
+    //
+    // `Locale.preferredLanguages` first: it reflects the per-app language chosen in
+    // Settings and the user's full list (e.g. `zh-Hant-US`), which lets a
+    // Traditional-Chinese user reach `zh` in JS. `Bundle.main.preferredLocalizations`
+    // (the lproj the bundle resolved to, `en` when nothing matches) comes after, so
+    // it only fills in when the first list has nothing. That order matters: the other
+    // way round, the bundle's `en` fallback would beat `zh-Hant`.
+    //
+    // Core locale code -> iOS lproj / Android values-* / Android locales_config:
+    //   pt -> pt-BR / values-pt / pt-BR;  zh -> zh-Hans / values-zh / zh-Hans;
+    //   id -> id / values-in / id;  nb -> nb / values-nb / nb;  others identical.
+    // The JS side (src/i18n) does the matching; this method only reports tags.
+    @objc(preferredLanguages:rejecter:)
+    func preferredLanguages(
+        _ resolve: @escaping RCTPromiseResolveBlock,
+        rejecter reject: @escaping RCTPromiseRejectBlock
+    ) {
+        var seen = Set<String>()
+        var tags: [String] = []
+        for tag in Locale.preferredLanguages + Bundle.main.preferredLocalizations
+        where !tag.isEmpty && seen.insert(tag).inserted {
+            tags.append(tag)
+        }
+        resolve(tags)
+    }
+
     // MARK: - Keychain helpers
 
     /// The promise shape of a successful read: `{status:'ok', value: string|null}`.

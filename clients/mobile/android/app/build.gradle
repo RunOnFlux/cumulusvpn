@@ -84,6 +84,20 @@ android {
     }
 
     namespace "com.cumulusvpn"
+
+    // Ship only our 26 app languages. Without this, AAR/library string resources pull
+    // in every language they translate, and the per-app language picker and the Play
+    // listing would show languages the app itself does not support. Qualifiers follow
+    // the locale code mapping (core code -> iOS lproj / Android values-* / locales_config):
+    // pt -> pt-BR / values-pt / pt-BR; zh -> zh-Hans / values-zh / zh-Hans;
+    // id -> id / values-in / id (legacy code); nb -> nb / values-nb / nb.
+    androidResources {
+        localeFilters += [
+            "en", "es", "pt", "fr", "de", "it", "nl", "pl", "el", "uk", "ru", "tr", "sv",
+            "da", "nb", "fi", "ar", "fa", "sw", "hi", "in", "th", "vi", "zh", "ja", "ko",
+        ]
+    }
+
     defaultConfig {
         applicationId "com.cumulusvpn.app"
         minSdkVersion rootProject.ext.minSdkVersion

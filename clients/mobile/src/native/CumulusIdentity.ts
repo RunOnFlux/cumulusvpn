@@ -40,6 +40,8 @@ interface CumulusIdentityModule {
   saveShared?(secret: string): Promise<BackupWhere>;
   loadShared?(): NativeRead;
   removeShared?(): Promise<boolean>;
+  /** BCP-47 tags of the device's preferred languages, most preferred first. */
+  preferredLanguages?(): Promise<string[]>;
 }
 
 /** One place a copy lives (structurally a `BackupPort`, state/identity.ts). */

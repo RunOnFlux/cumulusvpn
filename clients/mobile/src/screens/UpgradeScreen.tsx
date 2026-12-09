@@ -25,10 +25,9 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native';
+import { Text, TextInput } from '../components/Text';
 import { useState } from 'react';
 import { ApiError, redeemVoucher, walletDeepLink, walletDeepLinks } from '@cumulusvpn/core';
 import type { Tier } from '@cumulusvpn/core';
@@ -38,6 +37,11 @@ import type { IapState } from '../state/useIap';
 import type { IapPlan } from '../lib/iap';
 import { Qr } from '../components/Qr';
 import { TierPill } from '../components/TierPill';
+import { ErrorMessage } from '../components/ErrorMessage';
+import { formatNumber, formatShortDate } from '../i18n/format';
+import { useI18n } from '../i18n/I18nProvider';
+import type { UiError } from '../i18n/errors';
+import type { Locale, MessageKey } from '../i18n';
 import { color, font, radius, space } from '../theme/tokens';
 
 interface Props {
@@ -76,13 +80,14 @@ export function webPayUrl(code: string): string {
  */
 const TERMS_URL = 'https://cumulusvpn.com/terms';
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 /**
- * Format an RFC3339 expiry into a short date + whole days remaining. Hand-rolled
- * (no `Intl`/`toLocaleDateString`) so it's identical across Hermes/JSC.
+ * Format an RFC3339 expiry into a short date (in `locale`, see
+ * i18n/format.ts) + whole days remaining.
  */
-export function formatExpiry(iso: string | null): { date: string; daysLeft: number } | null {
+export function formatExpiry(
+  iso: string | null,
+  locale: Locale,
+): { date: string; daysLeft: number } | null {
   if (!iso) {
     return null;
   }
@@ -92,7 +97,7 @@ export function formatExpiry(iso: string | null): { date: string; daysLeft: numb
   }
   const d = new Date(t);
   const daysLeft = Math.max(0, Math.ceil((t - Date.now()) / 86_400_000));
-  return { date: `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`, daysLeft };
+  return { date: formatShortDate(d, locale), daysLeft };
 }
 
 export function UpgradeScreen({
@@ -105,8 +110,9 @@ export function UpgradeScreen({
   iap,
   onClose,
 }: Props): React.JSX.Element {
+  const { t, rich, locale } = useI18n();
   const premium = tier === 'premium';
-  const expiry = formatExpiry(paidUntil);
+  const expiry = formatExpiry(paidUntil, locale);
   const showCrypto = cryptoEnabled && payment !== null;
   return (
     // The redeem field sits near the bottom: iOS insets the scroll view and
@@ -120,9 +126,11 @@ export function UpgradeScreen({
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.header}>
-        <Text style={styles.title}>{premium ? 'Your plan' : 'Upgrade to Premium'}</Text>
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
+          {premium ? t('upgrade_title_plan') : t('upgrade_title_upgrade')}
+        </Text>
         <Pressable onPress={onClose} accessibilityRole="button" hitSlop={12}>
-          <Text style={styles.done}>Done</Text>
+          <Text style={styles.done}>{t('upgrade_done')}</Text>
         </Pressable>
       </View>
 
@@ -145,19 +153,21 @@ export function UpgradeScreen({
       ) : (
         <View style={styles.card}>
           <View style={styles.tierRow}>
-            <Text style={styles.tierLabel}>Current tier</Text>
+            <Text style={styles.tierLabel}>{t('upgrade_current_tier')}</Text>
             <TierPill tier={tier} />
           </View>
           <Text style={styles.copy}>
-            {showCrypto
-              ? 'Free is capped at 100 KB/s. Premium unlocks full speed on every gateway — no account, paid once with FLUX for 30 days.'
-              : 'Free is capped at 100 KB/s. Premium unlocks full speed on every gateway — no account needed.'}
+            {showCrypto ? t('upgrade_crypto_free_copy') : t('upgrade_free_copy')}
           </Text>
           {showCrypto ? (
             <View style={styles.priceRow}>
-              <Text style={styles.priceLabel}>Premium</Text>
+              <Text style={styles.priceLabel}>{t('upgrade_crypto_price_label')}</Text>
               <Text style={styles.price}>
-                {payment.priceFlux} FLUX <Text style={styles.priceUnit}>/ 30 days</Text>
+                {rich(
+                  'upgrade_crypto_price',
+                  { unit: (label) => <Text style={styles.priceUnit}>{label}</Text> },
+                  { price: payment.priceFlux },
+                )}
               </Text>
             </View>
           ) : null}
@@ -183,7 +193,11 @@ export function UpgradeScreen({
 }
 
 /** Benefits premium unlocks — each one real in this build (split tunneling is premium-gated). */
-const PREMIUM_PERKS = ['Full speed', 'Every server', 'Split tunneling'] as const;
+const PREMIUM_PERKS = [
+  'upgrade_perk_full_speed',
+  'upgrade_perk_every_server',
+  'upgrade_perk_split_tunnel',
+] as const satisfies readonly MessageKey[];
 
 /**
  * The premium "your plan" card: days left as the headline, the end date, a
@@ -206,6 +220,7 @@ function PremiumCard({
   readonly storeSub: 'renewing' | 'cancelled' | 'checking' | null;
   readonly canAddTime: boolean;
 }): React.JSX.Element {
+  const { t, locale } = useI18n();
   // A fuel gauge, not a timeline: full while 30+ days remain, then runs down.
   const fill = expiry ? Math.min(expiry.daysLeft, 30) / 30 : 1;
   // A renewing subscription isn't running out, however few days the current
@@ -214,22 +229,22 @@ function PremiumCard({
   return (
     <View style={styles.premCard}>
       <View style={styles.premTop}>
-        <Text style={styles.premKicker}>PREMIUM</Text>
+        <Text style={styles.premKicker}>{t('tier_premium')}</Text>
         <View style={styles.premStatus}>
           <View style={[styles.premDot, low && styles.premDotLow]} />
-          <Text style={styles.premStatusText}>Active</Text>
+          <Text style={styles.premStatusText}>{t('upgrade_status_active')}</Text>
         </View>
       </View>
 
       {expiry ? (
         <>
           <View style={styles.premDaysRow}>
-            <Text style={styles.premDays}>{expiry.daysLeft}</Text>
+            <Text style={styles.premDays}>{formatNumber(expiry.daysLeft, locale)}</Text>
             <Text style={styles.premDaysUnit}>
-              {expiry.daysLeft === 1 ? 'day left' : 'days left'}
+              {t('upgrade_days_left', { n: expiry.daysLeft })}
             </Text>
           </View>
-          <Text style={styles.premUntil}>Active until {expiry.date}</Text>
+          <Text style={styles.premUntil}>{t('upgrade_active_until', { date: expiry.date })}</Text>
           <View style={styles.gauge}>
             <View
               style={[styles.gaugeFill, low && styles.gaugeFillLow, { width: `${fill * 100}%` }]}
@@ -237,26 +252,28 @@ function PremiumCard({
           </View>
         </>
       ) : (
-        <Text style={styles.premUntil}>Full speed on every server.</Text>
+        <Text style={styles.premUntil}>{t('upgrade_full_speed_everywhere')}</Text>
       )}
 
       <View style={styles.perks}>
         {PREMIUM_PERKS.map((p) => (
           <View key={p} style={styles.perk}>
-            <Text style={styles.perkText}>✓ {p}</Text>
+            <Text style={styles.perkText}>{t(p)}</Text>
           </View>
         ))}
       </View>
 
       <View style={styles.premFoot}>
         {storeSub === 'checking' ? (
-          <Text style={styles.premFootText}>Checking your subscription…</Text>
+          <Text style={styles.premFootText}>{t('upgrade_iap_checking')}</Text>
         ) : storeSub ? (
           <>
             <Text style={styles.premFootText}>
               {storeSub === 'renewing'
-                ? 'Renews automatically'
-                : `Cancelled — premium stays until ${expiry ? expiry.date : 'the end of the paid period'}`}
+                ? t('upgrade_iap_renews')
+                : expiry
+                  ? t('upgrade_iap_cancelled_until', { date: expiry.date })
+                  : t('upgrade_iap_cancelled_until_period_end')}
             </Text>
             {/* Only with a store subscription to manage: premium paid in FLUX
                 has none, and the store's page would open empty. The store's
@@ -266,14 +283,14 @@ function PremiumCard({
               accessibilityRole="link"
               hitSlop={8}
             >
-              <Text style={styles.link}>{storeSub === 'renewing' ? 'Manage' : 'Resubscribe'}</Text>
+              <Text style={styles.link}>
+                {storeSub === 'renewing' ? t('upgrade_iap_manage') : t('upgrade_iap_resubscribe')}
+              </Text>
             </Pressable>
           </>
         ) : (
           <Text style={styles.premFootText}>
-            {canAddTime
-              ? 'Paid once — add time below any time; it stacks on your end date.'
-              : 'Paid once — it stays active until the date above.'}
+            {canAddTime ? t('upgrade_paid_once_add_time') : t('upgrade_paid_once')}
           </Text>
         )}
       </View>
@@ -293,72 +310,65 @@ function SubscribeSection({
   readonly iap: IapState;
   readonly premium: boolean;
 }): React.JSX.Element {
+  const { t, locale } = useI18n();
   const [plan, setPlan] = useState<IapPlan>('monthly');
   const busy = iap.phase === 'purchasing' || iap.phase === 'verifying';
 
   if (iap.phase === 'done') {
     return (
       <View style={[styles.card, styles.subscribedCard]}>
-        <Text style={styles.copy}>
-          Subscribed — this device now gets full speed on every server. Manage or cancel any time in
-          your store account.
-        </Text>
+        <Text style={styles.copy}>{t('upgrade_iap_done')}</Text>
       </View>
     );
   }
 
   return (
     <>
-      <Text style={styles.section}>{premium ? 'Renew automatically' : 'Subscribe'}</Text>
+      <Text style={styles.section}>
+        {premium ? t('upgrade_iap_section_renew') : t('upgrade_iap_section_subscribe')}
+      </Text>
       {premium ? (
-        <Text style={[styles.note, styles.renewNote]}>
-          Your premium was paid once. Subscribe to keep it going automatically — each payment adds
-          its time on top of your current end date, so nothing you already paid is lost.
-        </Text>
+        <Text style={[styles.note, styles.renewNote]}>{t('upgrade_iap_renew_note')}</Text>
       ) : null}
       {!iap.ready ? (
         <View style={[styles.card, styles.iapLoading]}>
           {iap.error ? (
-            <Text style={styles.copy}>{iap.error}</Text>
+            <ErrorMessage error={iap.error} style={styles.copy} />
           ) : (
             <>
               <ActivityIndicator color={color.cyan} />
-              <Text style={styles.copy}>Loading plans…</Text>
+              <Text style={styles.copy}>{t('upgrade_iap_loading')}</Text>
             </>
           )}
         </View>
       ) : iap.phase === 'activating' ? (
         <View style={[styles.card, styles.iapLoading]}>
           <ActivityIndicator color={color.amber} />
-          <Text style={styles.copy}>
-            Activating on the decentralized network… this device unlocks full speed on every server
-            within a minute. You can leave this screen.
-          </Text>
+          <Text style={styles.copy}>{t('upgrade_iap_activating')}</Text>
         </View>
       ) : iap.phase === 'pending_store' ? (
         <View style={styles.card}>
-          <Text style={styles.copy}>
-            Waiting for your payment to be approved by the store. Premium activates automatically
-            once it completes.
-          </Text>
+          <Text style={styles.copy}>{t('upgrade_iap_pending_store')}</Text>
         </View>
       ) : (
         <>
           <View style={styles.planRow}>
             <PlanCard
-              label="Monthly"
+              label={t('upgrade_iap_plan_monthly')}
               price={iap.prices.monthly}
-              unit="/ month"
+              unit={t('upgrade_iap_unit_month')}
               selected={plan === 'monthly'}
               onSelect={() => setPlan('monthly')}
             />
             <PlanCard
-              label="Annual"
+              label={t('upgrade_iap_plan_annual')}
               price={iap.prices.annual}
-              unit="/ year"
+              unit={t('upgrade_iap_unit_year')}
               badge={
                 iap.prices.annualSavingPct !== null
-                  ? `Save ${iap.prices.annualSavingPct}%`
+                  ? t('upgrade_iap_save_badge', {
+                      pct: formatNumber(iap.prices.annualSavingPct, locale),
+                    })
                   : undefined
               }
               selected={plan === 'annual'}
@@ -372,19 +382,16 @@ function SubscribeSection({
             accessibilityRole="button"
             style={({ pressed }) => [styles.payBtn, (pressed || busy) && styles.payBtnPressed]}
           >
-            <Text style={styles.payBtnLabel}>{busy ? 'Opening store…' : 'Subscribe'}</Text>
+            <Text style={styles.payBtnLabel}>
+              {busy ? t('upgrade_iap_btn_opening') : t('upgrade_iap_btn_subscribe')}
+            </Text>
           </Pressable>
-          {iap.error ? <Text style={styles.walletError}>{iap.error}</Text> : null}
+          {iap.error ? <ErrorMessage error={iap.error} style={styles.walletError} /> : null}
 
-          <Text style={styles.note}>
-            Auto-renews until cancelled; cancel any time in your store account. Payment is handled
-            by the store — we never see your card. Your Premium belongs to this device’s key, not to
-            one device: save your recovery key (Settings) to restore it on any phone, tablet or
-            computer — it works best on one device at a time.
-          </Text>
+          <Text style={styles.note}>{t('upgrade_iap_note')}</Text>
           <View style={styles.legalRow}>
             <Pressable onPress={() => iap.restore()} accessibilityRole="button" hitSlop={8}>
-              <Text style={styles.link}>Restore Purchases</Text>
+              <Text style={styles.link}>{t('upgrade_iap_restore')}</Text>
             </Pressable>
             {iap.holdsSubscription ? (
               <Pressable
@@ -392,7 +399,7 @@ function SubscribeSection({
                 accessibilityRole="link"
                 hitSlop={8}
               >
-                <Text style={styles.link}>Manage Subscription</Text>
+                <Text style={styles.link}>{t('upgrade_iap_manage_subscription')}</Text>
               </Pressable>
             ) : null}
             <Pressable
@@ -400,14 +407,14 @@ function SubscribeSection({
               accessibilityRole="link"
               hitSlop={8}
             >
-              <Text style={styles.link}>Privacy Policy</Text>
+              <Text style={styles.link}>{t('upgrade_iap_privacy')}</Text>
             </Pressable>
             <Pressable
               onPress={() => void Linking.openURL(TERMS_URL)}
               accessibilityRole="link"
               hitSlop={8}
             >
-              <Text style={styles.link}>Terms of Use</Text>
+              <Text style={styles.link}>{t('upgrade_iap_terms')}</Text>
             </Pressable>
           </View>
         </>
@@ -422,15 +429,14 @@ function SubscribeSection({
  * Gated by the remote `webPayLink` flag.
  */
 function WebPayCard({ code }: { readonly code: string }): React.JSX.Element {
+  const { t } = useI18n();
   // Own section heading like every other block — its top margin is what keeps
   // the card off whatever precedes it (the store promo-code line, the code box).
   return (
     <>
-      <Text style={styles.section}>Pay on the website</Text>
+      <Text style={styles.section}>{t('upgrade_web_title')}</Text>
       <View style={styles.card}>
-        <Text style={styles.copy}>
-          FLUX or a card, with this device already filled in — premium unlocks here automatically.
-        </Text>
+        <Text style={styles.copy}>{t('upgrade_web_copy')}</Text>
         <Pressable
           onPress={() => void Linking.openURL(webPayUrl(code))}
           accessibilityRole="link"
@@ -440,7 +446,7 @@ function WebPayCard({ code }: { readonly code: string }): React.JSX.Element {
             pressed && styles.payBtnPressed,
           ]}
         >
-          <Text style={styles.payBtnLabel}>Open checkout</Text>
+          <Text style={styles.payBtnLabel}>{t('upgrade_web_btn_checkout')}</Text>
         </Pressable>
       </View>
     </>
@@ -453,27 +459,22 @@ function WebPayCard({ code }: { readonly code: string }): React.JSX.Element {
  * devices on one store account must not tug it back and forth on their own).
  */
 function TransferOffer({ iap }: { readonly iap: IapState }): React.JSX.Element {
+  const { t } = useI18n();
   return (
     <View style={styles.card}>
-      <Text style={styles.copy}>
-        Your store account has a CumulusVPN subscription that belongs to another identity — this
-        device before it was reinstalled, or another phone. Move it to this device?
-      </Text>
-      <Text style={styles.note}>
-        The rest of the current period and all renewals then unlock this device. The other identity
-        keeps premium until its current period ends. A subscription can move once every 30 days.
-      </Text>
+      <Text style={styles.copy}>{t('upgrade_iap_transfer_copy')}</Text>
+      <Text style={styles.note}>{t('upgrade_iap_transfer_note')}</Text>
       <Pressable
         onPress={iap.transfer}
         accessibilityRole="button"
         style={({ pressed }) => [styles.payBtn, pressed && styles.payBtnPressed]}
       >
-        <Text style={styles.payBtnLabel}>Move it here</Text>
+        <Text style={styles.payBtnLabel}>{t('upgrade_iap_transfer_btn')}</Text>
       </Pressable>
       <Pressable onPress={iap.dismissTransfer} accessibilityRole="button" hitSlop={8}>
-        <Text style={styles.link}>Not now</Text>
+        <Text style={styles.link}>{t('upgrade_iap_transfer_dismiss')}</Text>
       </Pressable>
-      {iap.error ? <Text style={styles.walletError}>{iap.error}</Text> : null}
+      {iap.error ? <ErrorMessage error={iap.error} style={styles.walletError} /> : null}
     </View>
   );
 }
@@ -522,9 +523,10 @@ function PlanCard({
  * is the only thing separating them.
  */
 function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
+  const { t } = useI18n();
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<UiError | null>(null);
   const [granted, setGranted] = useState<number | null>(null);
 
   const redeem = async (): Promise<void> => {
@@ -538,21 +540,22 @@ function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
       if (outcome.type === 'grant_days') {
         setGranted(outcome.days);
       } else {
-        setError('This is a card-discount code — apply it at checkout on cumulusvpn.com.');
+        setError({ key: 'upgrade_voucher_error_discount' });
       }
     } catch (e) {
       const slug = e instanceof ApiError ? e.slug : '';
-      setError(
-        slug === 'expired'
-          ? 'This code has expired.'
-          : slug === 'exhausted'
-            ? 'This code has already been fully used.'
-            : slug === 'already_redeemed'
-              ? 'This device has already redeemed this code.'
-              : slug === 'temporarily_unavailable' || slug === 'rate_limited'
-                ? 'Redemption is briefly unavailable — try again in a few minutes.'
-                : 'That code isn’t valid. Check for typos and try again.',
-      );
+      setError({
+        key:
+          slug === 'expired'
+            ? 'upgrade_voucher_error_expired'
+            : slug === 'exhausted'
+              ? 'upgrade_voucher_error_exhausted'
+              : slug === 'already_redeemed'
+                ? 'upgrade_voucher_error_already_redeemed'
+                : slug === 'temporarily_unavailable' || slug === 'rate_limited'
+                  ? 'upgrade_voucher_error_unavailable'
+                  : 'upgrade_voucher_error_invalid',
+      });
     } finally {
       setBusy(false);
     }
@@ -561,13 +564,10 @@ function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
   if (granted !== null) {
     return (
       <>
-        <Text style={styles.section}>Redeem a code</Text>
+        <Text style={styles.section}>{t('upgrade_voucher_title')}</Text>
         <View style={[styles.card, styles.iapLoading]}>
           <ActivityIndicator color={color.amber} />
-          <Text style={styles.copy}>
-            {granted} day{granted === 1 ? '' : 's'} of Premium is activating on the decentralized
-            network — it unlocks on every gateway within a minute.
-          </Text>
+          <Text style={styles.copy}>{t('upgrade_voucher_activating', { n: granted })}</Text>
         </View>
       </>
     );
@@ -575,7 +575,7 @@ function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
 
   return (
     <>
-      <Text style={styles.section}>Redeem a code</Text>
+      <Text style={styles.section}>{t('upgrade_voucher_title')}</Text>
       <TextInput
         style={styles.redeemInput}
         value={input}
@@ -583,7 +583,7 @@ function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
           setInput(v);
           setError(null);
         }}
-        placeholder="CVPN-XXXXX-XXXXX"
+        placeholder={t('upgrade_voucher_placeholder')}
         placeholderTextColor={color.inkFaint}
         autoCapitalize="characters"
         autoCorrect={false}
@@ -595,9 +595,11 @@ function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
         accessibilityRole="button"
         style={({ pressed }) => [styles.payBtn, (pressed || busy) && styles.payBtnPressed]}
       >
-        <Text style={styles.payBtnLabel}>{busy ? 'Checking…' : 'Redeem'}</Text>
+        <Text style={styles.payBtnLabel}>
+          {busy ? t('upgrade_voucher_btn_checking') : t('upgrade_voucher_btn_redeem')}
+        </Text>
       </Pressable>
-      {error ? <Text style={styles.walletError}>{error}</Text> : null}
+      {error ? <ErrorMessage error={error} style={styles.walletError} /> : null}
     </>
   );
 }
@@ -609,6 +611,7 @@ function RedeemSection({ code }: { readonly code: string }): React.JSX.Element {
  * through the existing purchase listener + reconcile path.
  */
 function StoreOfferCodeRow(): React.JSX.Element {
+  const { t } = useI18n();
   const open = async (): Promise<void> => {
     try {
       if (Platform.OS === 'ios') {
@@ -623,10 +626,10 @@ function StoreOfferCodeRow(): React.JSX.Element {
   return (
     <View style={styles.offerCodeRow}>
       <Text style={styles.offerCodeText}>
-        {Platform.OS === 'ios' ? 'Have an App Store offer code?' : 'Have a Google Play promo code?'}
+        {Platform.OS === 'ios' ? t('upgrade_iap_offer_ios') : t('upgrade_iap_offer_android')}
       </Text>
       <Pressable onPress={() => void open()} accessibilityRole="button" hitSlop={8}>
-        <Text style={styles.link}>Redeem it</Text>
+        <Text style={styles.link}>{t('upgrade_iap_offer_redeem')}</Text>
       </Pressable>
     </View>
   );
@@ -640,7 +643,8 @@ function InAppPay({
   readonly payment: PaymentIdentity;
   readonly premium: boolean;
 }): React.JSX.Element {
-  const [walletError, setWalletError] = useState<string | null>(null);
+  const { t, rich } = useI18n();
+  const [walletError, setWalletError] = useState<UiError | null>(null);
   // The QR carries the BIP21 `flux:` payload — that's what a wallet's in-app
   // scanner (Zelcore / SSP) parses to a prefilled send.
   const qrLink = walletDeepLink(payment.address, payment.priceFlux, payment.memo, 'flux');
@@ -659,17 +663,17 @@ function InAppPay({
         // No app registered this scheme — fall through to the next.
       }
     }
-    setWalletError(
-      'No FLUX wallet found. Install Zelcore or SSP Wallet, or scan the QR / copy the details below.',
-    );
+    setWalletError({ key: 'upgrade_crypto_error_no_wallet' });
   };
 
   return (
     <>
-      <Text style={styles.section}>{premium ? 'Add more time' : 'Pay with FLUX'}</Text>
+      <Text style={styles.section}>
+        {premium ? t('upgrade_crypto_title_add') : t('upgrade_crypto_title_pay')}
+      </Text>
       <View style={styles.qrWrap}>
         <Qr value={qrLink} size={196} />
-        <Text style={styles.qrCap}>Scan with Zelcore / SSP Wallet</Text>
+        <Text style={styles.qrCap}>{t('upgrade_crypto_scan_caption')}</Text>
       </View>
 
       <Pressable
@@ -677,47 +681,38 @@ function InAppPay({
         accessibilityRole="button"
         style={({ pressed }) => [styles.payBtn, pressed && styles.payBtnPressed]}
       >
-        <Text style={styles.payBtnLabel}>Open in wallet →</Text>
+        <Text style={styles.payBtnLabel}>{t('upgrade_crypto_btn_open_wallet')}</Text>
       </Pressable>
-      {walletError ? <Text style={styles.walletError}>{walletError}</Text> : null}
+      {walletError ? <ErrorMessage error={walletError} style={styles.walletError} /> : null}
 
-      <Field label="Amount" value={`${payment.priceFlux} FLUX`} />
-      <Field label="Pay-to address" value={payment.address} mono />
-      <Field label="Message (required)" value={payment.memo} mono />
+      <Field
+        label={t('upgrade_crypto_field_amount')}
+        value={t('upgrade_crypto_amount', { price: payment.priceFlux })}
+      />
+      <Field label={t('upgrade_crypto_field_address')} value={payment.address} mono />
+      <Field label={t('upgrade_crypto_field_memo')} value={payment.memo} mono />
 
-      <Text style={styles.section}>How it works</Text>
+      <Text style={styles.section}>{t('upgrade_crypto_how_title')}</Text>
       <View style={styles.steps}>
-        <Step
-          n={1}
-          text="Tap “Open in wallet” (or scan the QR) — your FLUX wallet opens with the amount, address and message prefilled."
-        />
-        <Step
-          n={2}
-          text="Send the transfer. The message is what ties it to this device — don’t remove it."
-        />
+        <Step n={1} text={t('upgrade_crypto_step_1')} />
+        <Step n={2} text={t('upgrade_crypto_step_2')} />
         <Step
           n={3}
-          text={
-            premium
-              ? 'Another 30 days is added on top of your current expiry within ~1 minute, on every gateway at once.'
-              : 'This device unlocks automatically within ~1 minute, on every gateway at once.'
-          }
+          text={premium ? t('upgrade_crypto_step_3_add') : t('upgrade_crypto_step_3_unlock')}
         />
       </View>
 
       <View style={styles.tip}>
         <Text style={styles.tipText}>
-          <Text style={styles.tipLead}>Prepay ahead: </Text>
-          send a multiple of the amount to add that many months at once — e.g.{' '}
-          {payment.priceFlux * 3} FLUX = 3 months. Extra months stack (up to 24), so you can top up
-          any time.
+          {rich(
+            'upgrade_crypto_prepay_tip',
+            { lead: (label) => <Text style={styles.tipLead}>{label}</Text> },
+            { n: 3, total: payment.priceFlux * 3 },
+          )}
         </Text>
       </View>
 
-      <Text style={styles.note}>
-        Payment is verified on the Flux blockchain and tied to this device’s key — we never see who
-        you are, and there’s no account to create. Tap-and-hold any field to copy it.
-      </Text>
+      <Text style={styles.note}>{t('upgrade_crypto_note')}</Text>
     </>
   );
 }
@@ -759,10 +754,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.md,
     marginTop: space.sm,
     marginBottom: space.lg,
   },
-  title: { color: color.ink, fontWeight: '700', fontSize: 17 },
+  title: { color: color.ink, fontWeight: '700', fontSize: 17, flexShrink: 1 },
   done: { color: color.cyan, fontWeight: '600', fontSize: 15 },
   card: {
     backgroundColor: color.glass,
@@ -772,7 +768,12 @@ const styles = StyleSheet.create({
     padding: space.lg,
     gap: space.md,
   },
-  tierRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  tierRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+  },
   subscribedCard: { marginTop: space.md },
   premCard: {
     backgroundColor: 'rgba(245,178,61,0.08)',
@@ -821,7 +822,7 @@ const styles = StyleSheet.create({
     marginTop: space.sm,
   },
   premFootText: { color: color.inkDim, fontSize: 12.5, lineHeight: 18, flexShrink: 1 },
-  tierLabel: { color: color.inkDim, fontSize: 13 },
+  tierLabel: { color: color.inkDim, fontSize: 13, flexShrink: 1 },
   copy: { color: color.inkMuted, fontSize: 14, lineHeight: 20 },
   priceRow: {
     flexDirection: 'row',
@@ -869,7 +870,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   fieldValue: { color: color.ink, fontSize: 14, fontWeight: '600' },
-  fieldMono: { fontFamily: font.mono, fontSize: 12.5, fontWeight: '400' },
+  fieldMono: { fontFamily: font.mono, fontSize: 12.5, fontWeight: '400', writingDirection: 'ltr' },
   section: {
     color: color.inkFaint,
     fontSize: 11,

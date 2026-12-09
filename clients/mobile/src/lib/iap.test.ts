@@ -7,6 +7,7 @@
 import { Platform } from 'react-native';
 import * as iapLib from 'react-native-iap';
 import { annualSaving, startIapSession, verifyAndFinish } from './iap';
+import { UserFacingError, toUiError } from '../i18n/errors';
 
 const mock = iapLib as unknown as {
   __firePurchase: (p: object) => void;
@@ -91,6 +92,66 @@ describe('verifyAndFinish', () => {
 });
 
 describe('startIapSession', () => {
+  it('reports a rejected receipt with its own sentence, not the generic purchase failure', async () => {
+    mockBridge(false);
+    const onError = jest.fn();
+    const session = await startIapSession(CODE, {
+      onVerified: jest.fn(),
+      onPending: jest.fn(),
+      onCancelled: jest.fn(),
+      onError,
+    });
+    mock.__firePurchase(purchase());
+    await flush();
+    const err = onError.mock.calls[0]?.[0];
+    expect(err).toBeInstanceOf(UserFacingError);
+    // Logs and iap consumers that read the text still see the English.
+    expect(err.message).toBe('Purchase could not be verified. It will be retried automatically.');
+    expect(toUiError(err, 'error_purchase_failed')).toEqual({ key: 'error_purchase_unverified' });
+    session.dispose();
+  });
+
+  it('reports an unreachable bridge with its own sentence, which says the purchase is safe', async () => {
+    (globalThis as { fetch?: unknown }).fetch = jest.fn(async () => {
+      throw new Error('offline');
+    });
+    const onError = jest.fn();
+    const session = await startIapSession(CODE, {
+      onVerified: jest.fn(),
+      onPending: jest.fn(),
+      onCancelled: jest.fn(),
+      onError,
+    });
+    mock.__firePurchase(purchase());
+    await flush();
+    const err = onError.mock.calls[0]?.[0];
+    expect(err).toBeInstanceOf(UserFacingError);
+    expect(err.message).toBe(
+      'Could not reach the activation service. Your purchase is safe; we will retry.',
+    );
+    expect(toUiError(err, 'error_purchase_failed')).toEqual({
+      key: 'error_activation_unreachable',
+    });
+    session.dispose();
+  });
+
+  it('keeps a raw store error raw, so it shows under the generic purchase failure', async () => {
+    mockBridge(true);
+    const onError = jest.fn();
+    const session = await startIapSession(CODE, {
+      onVerified: jest.fn(),
+      onPending: jest.fn(),
+      onCancelled: jest.fn(),
+      onError,
+    });
+    mock.__fireError({ code: 'service-error', message: 'Play is down' });
+    expect(toUiError(onError.mock.calls[0]?.[0], 'error_purchase_failed')).toEqual({
+      key: 'error_purchase_failed',
+      detail: 'Play is down',
+    });
+    session.dispose();
+  });
+
   it('reports a cancelled store sheet as cancelled, not as an error', async () => {
     // requestPurchase resolves when the sheet OPENS; closing it without buying
     // must reset the UI, or "Opening store…" never goes away.

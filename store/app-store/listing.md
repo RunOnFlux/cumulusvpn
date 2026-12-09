@@ -145,6 +145,11 @@ Built by the Flux team. Powered by Flux Cloud. Privacy that is structural, not a
 WireGuard is a registered trademark of Jason A. Donenfeld.
 ```
 
+## What's New in This Version (release notes, 26-language release)
+```
+Now in 26 languages — the app follows your phone's language (or the per-app language setting).
+```
+
 ## What's New in This Version (release notes, first release)
 ```
 First public release of CumulusVPN.
