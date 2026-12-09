@@ -24,6 +24,15 @@ test('generate.mjs (open, default) expands countries.yaml into 12 beta v8 OPEN s
     assert.equal(standard.length, 12, 'exactly 12 standard beta on-chain specs');
     assert.equal(stealth.length, 1, 'the DE 443-stealth group (cumulusvpntlsde)');
 
+    // staticip follows countries.yaml the way generate.mjs resolves it: the country's
+    // own value, else the fleet default, else true. Countries with no static nodes
+    // (GB, IT, RU, …) opt out per country.
+    const yaml = parseYaml(readFileSync(join(sb, 'countries.yaml'), 'utf8'));
+    const staticFor = (f) => {
+      const cc = f.replace(/^cumulusvpn(tls)?/, '').replace(/\.json$/, '');
+      const c = (yaml.countries ?? []).find((x) => x.cc === cc) ?? {};
+      return c.staticip ?? yaml.defaults?.staticip ?? true;
+    };
     for (const f of onchain) {
       const spec = JSON.parse(readFileSync(join(onchainDir, f), 'utf8'));
       assert.equal(spec.version, 8, `${f}: version 8`);
@@ -31,7 +40,7 @@ test('generate.mjs (open, default) expands countries.yaml into 12 beta v8 OPEN s
       assert.ok(!('datacenter' in spec), `${f}: open spec has no datacenter flag`);
       assert.equal(typeof spec.instances, 'number', `${f}: instances number`);
       assert.ok(spec.instances >= 1, `${f}: instances >= 1`);
-      assert.equal(spec.staticip, true, `${f}: staticip true`);
+      assert.equal(spec.staticip, staticFor(f), `${f}: staticip as countries.yaml sets it`);
       assert.ok(
         Array.isArray(spec.geolocation) && spec.geolocation.length >= 1,
         `${f}: geolocation`,
