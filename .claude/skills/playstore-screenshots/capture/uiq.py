@@ -14,7 +14,7 @@ Usage (first arg is the dump file):
   uiq.py XML pkg                      package of the top node (to spot system dialogs)
 
 "~" modes match a substring; plain modes match exactly. Prints nothing and exits
-1 when there is no match.
+1 when there is no match (always, for an empty VALUE).
 """
 import re
 import sys
@@ -62,6 +62,10 @@ def norm(s):
 
 def match(n, mode, value):
     value = norm(value)
+    if not value:
+        # An empty value (a catalog lookup that came back empty) would match every
+        # node with empty text; it must never find anything.
+        return False
     fields = []
     if mode.startswith("text") or mode.startswith("any"):
         fields.append(norm(n.get("text")))

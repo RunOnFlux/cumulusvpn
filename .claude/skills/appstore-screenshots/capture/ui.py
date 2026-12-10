@@ -5,7 +5,8 @@ Elements are found by their accessibility label as `idb ui describe-all`
 reports it (what VoiceOver reads), with the expected text taken from the
 app's own locale catalog — never by fixed coordinates, so RTL layouts work.
 
-Commands (all print to stdout, exit 1 when not found):
+Commands (all print to stdout, exit 1 when not found; an empty search text
+exits 2):
   ui.py str <catalog.ts> <key>              catalog string for key
   ui.py find <udid> <text> [exact|contains] centre "x y" of the element
   ui.py switch-near <udid> <text>           centre of the switch on the row
@@ -77,7 +78,7 @@ def main():
     cmd = sys.argv[1]
     if cmd == "str":
         s = catalog_string(sys.argv[2], sys.argv[3])
-        if s is None:
+        if not s:  # missing or empty
             sys.exit(1)
         print(s)
         return
@@ -90,6 +91,11 @@ def main():
                                                          f["width"], f["height"], label(e)))
         return
     text = sys.argv[3]
+    if not norm(text):
+        # An empty needle would match every label ("contains") or the first
+        # unlabeled element: a lookup that came back empty must fail, not tap.
+        print("ui.py: empty search text", file=sys.stderr)
+        sys.exit(2)
     if cmd in ("find", "top"):
         mode = sys.argv[4] if len(sys.argv) > 4 else "contains"
         e = find(elems, text, mode)

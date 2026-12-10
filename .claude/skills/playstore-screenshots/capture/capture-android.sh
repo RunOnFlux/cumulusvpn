@@ -16,10 +16,13 @@
 # RTL locales (ar, fa) work unchanged.
 #
 # Device state the script changes and puts back on exit (also on error/Ctrl-C):
-#   per-app locale -> system default, SystemUI demo mode -> off (and
-#   sysui_demo_allowed -> its old value), kill switch / DNS choice / Fast or
-#   multi-hop route style -> the values read before the first capture,
+#   per-app locale -> the value read before the first change (system default
+#   when none was set), SystemUI demo mode -> off (and sysui_demo_allowed -> its
+#   old value, deleted again when it was unset), kill switch / DNS choice / Fast
+#   or multi-hop route style -> the values read before the first capture,
 #   VPN -> disconnected. Nothing else is touched; no purchase button is tapped.
+# Permission / VPN-consent dialogs are only answered when they name CumulusVPN;
+# a dialog from any other app stops the run with an error.
 #
 # bash 3.2 compatible (macOS /bin/bash). Needs adb, python3 (+Pillow, phone set), node 22.18+.
 
@@ -34,7 +37,7 @@ KEYS="tier killswitch dns privacy countries connect multihop"
 ALL_LOCALES="ar da de el en es fa fi fr hi id it ja ko nb nl pl pt ru sv sw th tr uk vi zh"
 DNS_PROVIDERS="Cloudflare|Google Public DNS|Quad9|DNS4EU|AdGuard DNS|Cloudflare for Families"
 
-usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -182,10 +185,18 @@ scroll_node_to() {
 }
 
 # System dialogs that may cover the app: VPN consent (accept: the owner's own
-# app, needed to connect) and the notification-permission prompt (deny).
+# app, needed to connect) and the notification-permission prompt (deny). Only
+# CumulusVPN's own dialogs are answered; any other app's dialog is the owner's
+# to deal with, so the run stops instead of tapping it.
+dialog_is_ours() { grep -qiE 'cumulusvpn|com\.cumulusvpn\.app' "$UI"; }
 handle_system_dialogs() {
   local pkg hit
   pkg=$(uiq pkg) || return 0
+  case "$pkg" in
+    com.android.vpndialogs|com.google.android.permissioncontroller|com.android.permissioncontroller)
+      dialog_is_ours ||
+        die "a system dialog ($pkg) that is not CumulusVPN's is on screen; handle it on the phone yourself, then re-run" ;;
+  esac
   case "$pkg" in
     com.android.vpndialogs)
       if hit=$(uiq find any "OK") || hit=$(python3 - "$UI" <<'PY'
@@ -221,8 +232,10 @@ shot() {  # $1 = key
   # A real phone ignores the demo-mode "hide notification icons" command:
   # blank the icon strip so nobody's notifications reach the store raws.
   if [ "$SET" = phone ]; then
-    python3 "$HERE/maskbar.py" "$f" $((SCR_H * 45 / 1000)) >/dev/null ||
-      log "warn: could not blank the status-bar icons in $1 (needs python3 Pillow)"
+    if ! python3 "$HERE/maskbar.py" "$f" $((SCR_H * 45 / 1000)) >/dev/null; then
+      rm -f "$f"   # unmasked: could show the owner's notification icons
+      die "could not blank the status-bar icons in $1 (needs python3 Pillow); raw deleted"
+    fi
   fi
   log "  saved $LC/$1.png"
 }
@@ -298,6 +311,7 @@ header_target() {
   dump
   hit=$(uiq find text "$(S settings_title)") || die "Settings title missing"
   set -- $hit
+  [ -n "${6:-}" ] || die "Settings title position unreadable"
   echo $(( $6 + SCR_H / 60 ))
 }
 
@@ -374,8 +388,7 @@ PY
 
 # ---- original state (read once, restored on exit) ---------------------------
 record_state() {
-  local ks dns rs demo_allowed
-  demo_allowed=$(adbs shell settings get global sysui_demo_allowed | tr -d '\r')
+  local ks dns rs
   rs=$(route_style)
   is_connected && die "VPN is connected before the run; disconnect it first"
   open_settings
@@ -385,10 +398,36 @@ record_state() {
   dns=$(IFS='|'; set -f; set -- $DNS_PROVIDERS; uiq selected-prefix "$@")
   close_settings
   [ -n "$ks" ] && [ -n "$dns" ] || die "could not read original kill switch / DNS state"
-  printf 'killswitch=%s\ndns=%s\nroute=%s\ndemo_allowed=%s\n' "$ks" "$dns" "$rs" "$demo_allowed" > "$STATE"
-  log "original state: kill switch $ks, DNS '$dns', route $rs, demo_allowed $demo_allowed"
+  # Appended: app_locales and demo_allowed were saved before the first change.
+  printf 'killswitch=%s\ndns=%s\nroute=%s\n' "$ks" "$dns" "$rs" >> "$STATE"
+  log "original state: kill switch $ks, DNS '$dns', route $rs"
 }
-orig() { sed -n "s/^$1=//p" "$STATE"; }
+
+# Per-app locale list as Android reports it: "Locales for <pkg> for user 0 are [el,en]".
+# Prints the part inside the brackets ("" when none); fails if it cannot be read.
+get_app_locales() {
+  local raw
+  raw=$(adbs shell cmd locale get-app-locales "$PKG" 2>/dev/null | tr -d '\r' | grep '\[' | tail -1)
+  case "$raw" in
+    *\[*\]*) raw=${raw##*\[}; echo "${raw%%\]*}" ;;
+    *) return 1 ;;
+  esac
+}
+
+# Save what the first change would overwrite (app locale, demo-mode switch),
+# then force the app to English so nothing depends on what it was set to.
+save_original_and_set_english() {
+  local al da cur
+  al=$(get_app_locales) || die "could not read the app's current language (cmd locale get-app-locales needs Android 13+)"
+  da=$(adbs shell settings get global sysui_demo_allowed | tr -d '\r')
+  [ -n "$da" ] || die "could not read sysui_demo_allowed"
+  printf 'app_locales=%s\ndemo_allowed=%s\n' "$al" "$da" > "$STATE"
+  log "original state: app locale '[$al]', demo_allowed $da"
+  adbs shell cmd locale set-app-locales "$PKG" --locales en >/dev/null || die "could not set the app language to en"
+  cur=$(get_app_locales) || die "could not read back the app language"
+  [ "$cur" = en ] || die "app language is '[$cur]' after setting en"
+}
+orig() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null; }
 
 set_route() {  # single | max | balanced
   local want="$1" title i hit
@@ -447,10 +486,12 @@ PY
 
 RESTORED=0
 restore() {
+  # A second Ctrl-C (or TERM) must not cut the restore short.
+  trap '' INT TERM
   [ "$RESTORED" = 1 ] && return
   RESTORED=1
   log "restoring device state"
-  if [ -s "$STATE" ]; then
+  if [ -n "$(orig killswitch)" ]; then
     # In a subshell so a failed step cannot skip the locale / demo-mode reset below.
     (
       # Back to a known locale for the string lookups, then undo our changes.
@@ -468,13 +509,24 @@ restore() {
     ) || log "WARNING: app settings restore failed; check kill switch / DNS / route by hand: $(tr '\n' ' ' < "$STATE")"
     adbs shell am force-stop "$PKG"
   fi
-  adbs shell cmd locale set-app-locales "$PKG" --locales "" >/dev/null 2>&1
   # "demo exit" is ignored once sysui_demo_allowed is off again: exit first.
   demo_off
-  [ -s "$STATE" ] &&
-    adbs shell settings put global sysui_demo_allowed "$(orig demo_allowed)" >/dev/null 2>&1
+  if grep -q '^app_locales=' "$STATE" 2>/dev/null; then
+    local al da
+    al=$(orig app_locales); da=$(orig demo_allowed)
+    # adb drops an empty argument, so "no app locale" means leaving --locales out.
+    if [ -n "$al" ]; then adbs shell cmd locale set-app-locales "$PKG" --locales "$al" >/dev/null 2>&1
+    else adbs shell cmd locale set-app-locales "$PKG" >/dev/null 2>&1; fi
+    if [ "$(get_app_locales 2>/dev/null)" = "$al" ]; then log "restored: app locale [$al]"
+    else log "WARNING: app locale is not back to [$al]; check Settings > Apps > CumulusVPN > Language"; fi
+    case "$da" in
+      "") ;;
+      null) adbs shell settings delete global sysui_demo_allowed >/dev/null 2>&1 ;;
+      *) adbs shell settings put global sysui_demo_allowed "$da" >/dev/null 2>&1 ;;
+    esac
+  fi
   adbs shell rm -f /sdcard/cvpn-ui.xml >/dev/null 2>&1
-  log "restored: app locale = system default, demo mode off"
+  log "restored: demo mode off, demo_allowed back to its old value"
   rm -rf "$WORK"
 }
 
@@ -497,7 +549,8 @@ capture_locale() {
     if want tier; then
       wait_for text "$(S settings_section_plan)" >/dev/null; shot tier
     fi
-    target=$(header_target)
+    target=$(header_target) || die "could not find the Settings header position"
+    [ -n "$target" ] || die "empty Settings header position"
     if want killswitch; then
       set_killswitch true
       scroll_node_to text "$(S settings_section_connection)" "$target"
@@ -561,8 +614,13 @@ log "device $SERIAL ${SCR_W}x${SCR_H}, set $SET, out $OUT"
 trap 'restore' EXIT
 trap 'exit 130' INT TERM
 
+if [ "$SET" = phone ]; then
+  python3 -c 'import PIL' 2>/dev/null ||
+    die "python3 Pillow is missing; the phone set needs it to blank the status-bar icons (pip install pillow)"
+fi
 adbs shell input keyevent KEYCODE_WAKEUP
 LC=en; load_strings en
+save_original_and_set_english
 app_launch
 record_state
 demo_on

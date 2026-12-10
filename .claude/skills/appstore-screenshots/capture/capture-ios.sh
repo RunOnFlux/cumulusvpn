@@ -15,7 +15,11 @@
 # first-run disclosure is the privacy frame and the kill switch starts off.
 # The UI is driven only through idb, finding elements by the label text from
 # the locale's own catalog (clients/mobile/src/i18n/locales/<lc>.ts), never by
-# fixed coordinates, so RTL locales work. Bash 3.2 compatible.
+# fixed coordinates, so RTL locales work. A missing or empty catalog string, an
+# empty UI lookup or a failed simctl/idb call fails that locale loudly (the run
+# goes on with the next locale and exits 1 at the end).
+# Changes outside the app that are put back on exit (also on error/Ctrl-C): the
+# Simulator status-bar override (`simctl status_bar clear`). Bash 3.2 compatible.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -34,7 +38,7 @@ while [ $# -gt 0 ]; do
     --locales) locales="$2"; shift 2 ;;
     --set) set="$2"; shift 2 ;;
     --out) out="$2"; shift 2 ;;
-    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -69,15 +73,48 @@ apple_tag() {
   esac
 }
 
+lc=""
 log() { echo "[$lc] $*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
 
-# s <key>: the string for <key> in the current locale's catalog.
-s() { $UI str "$catalog" "$1" || die "no catalog key $1"; }
+# The status-bar override is global to the Simulator: clear it when we stop.
+cleanup() { xcrun simctl status_bar "$udid" clear >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# Every catalog string the script uses, read once per locale by load_strings so
+# a missing or empty one fails the locale up front. (`die` inside `$(s key)`
+# would only end that command substitution, never the locale.)
+STR_KEYS="disclosure_continue_label disclosure_title disclosure_plan_1
+connect_btn_connect connect_btn_disconnect connect_mode_multihop connect_mode_fast
+connect_mh_max_title connect_location_auto picker_done
+settings_section_connection settings_title settings_killswitch_title"
+
+load_strings() {
+  local k v
+  for k in $STR_KEYS; do
+    v="$($UI str "$catalog" "$k")" || die "no catalog key $k in $catalog"
+    [ -n "$v" ] || die "catalog key $k is empty in $catalog"
+    eval "S_$k=\$v"
+  done
+}
+
+# s <key>: the string for <key> (one of STR_KEYS) in the current locale's catalog.
+s() { eval "printf '%s\\n' \"\${S_$1}\""; }
+
+# top_of <text> [exact|contains]: frame top (y) of the element; fails if absent.
+top_of() {
+  local v
+  v="$($UI top "$udid" "$1" "${2:-exact}")" || return 1
+  case "$v" in ''|*[!0-9-]*) return 1 ;; esac
+  echo "$v"
+}
 
 # wait_for <text> [exact|contains] [timeout s]: block until visible.
 wait_for() {
   local text="$1" mode="${2:-exact}" limit="${3:-20}" i=0
+  [ -n "$text" ] || die "wait_for called with empty text"
   while [ $i -lt $((limit * 2)) ]; do
     $UI find "$udid" "$text" "$mode" >/dev/null 2>&1 && return 0
     sleep 0.5; i=$((i + 1))
@@ -88,20 +125,24 @@ wait_for() {
 
 # tap <text> [exact|contains]: tap the centre of the element with that label.
 tap() {
-  local xy err
+  local xy err rc=0
+  [ -n "$1" ] || die "tap called with empty text"
   xy="$($UI find "$udid" "$1" "${2:-exact}")" || die "not on screen: \"$1\""
+  [ -n "$xy" ] || die "no position for \"$1\""
   # shellcheck disable=SC2086
-  err="$("$IDB" ui tap --udid "$udid" $xy 2>&1 || true)"
+  err="$("$IDB" ui tap --udid "$udid" $xy 2>&1)" || rc=$?
   # After a Simulator reboot idb keeps a dead HID connection and silently drops
   # every tap ("dtuhidd connection ... invalidated"). `idb kill` resets it.
   case "$err" in
     *invalidated*) die "idb's touch connection is stale; run '$IDB kill' and retry" ;;
   esac
+  [ "$rc" = 0 ] || die "idb tap on \"$1\" failed ($rc): $err"
 }
 
 # press <text> <mode> <expect> <expect mode>: tap, then wait for <expect>;
 # one retry if the first tap landed before the control was interactive.
 press() {
+  [ -n "$3" ] || die "press called with an empty expected text"
   tap "$1" "$2"
   local i=0
   while [ $i -lt 16 ]; do
@@ -117,6 +158,7 @@ shot() {
   sleep "${2:-1}"
   xcrun simctl io "$udid" screenshot "$out/$lc/$1.png" >/dev/null 2>&1 \
     || die "screenshot $1 failed"
+  [ -s "$out/$lc/$1.png" ] || die "screenshot $1 is empty"
   log "$1.png"
 }
 
@@ -126,16 +168,17 @@ scroll_to_connection() {
   local header title target top delta i=0
   header="$(s settings_section_connection)"
   title="$(s settings_title)"
-  target=$(( $($UI top "$udid" "$title" exact) + 42 ))
+  top="$(top_of "$title" exact)" || die "Settings title not found"
+  target=$((top + 42))
   while [ $i -lt 6 ]; do
-    top="$($UI top "$udid" "$header" exact)" || die "Connection header not found"
+    top="$(top_of "$header" exact)" || die "Connection header not found"
     delta=$((top - target))
     [ $delta -ge -12 ] && [ $delta -le 12 ] && return 0
     # A swipe shorter than the touch slop (~10-20 pt) does not scroll at all,
     # so for a small correction first scroll back by 120 pt, then come in long.
     if [ $delta -gt -40 ] && [ $delta -lt 40 ]; then delta=-120; fi
     "$IDB" ui swipe --udid "$udid" --duration 1.5 --delta 5 \
-      220 600 220 $((600 - delta))
+      220 600 220 $((600 - delta)) || die "idb swipe failed"
     sleep 1.5; i=$((i + 1))
   done
   die "could not scroll the Connection header into place"
@@ -145,15 +188,17 @@ capture_locale() {
   catalog="$repo/clients/mobile/src/i18n/locales/$lc.ts"
   [ -f "$catalog" ] || die "no catalog $catalog"
   mkdir -p "$out/$lc"
-  local tag; tag="$(apple_tag "$lc")"
+  local tag loc; tag="$(apple_tag "$lc")"
+  loc="${tag//-/_}"   # AppleLocale uses underscores (pt_BR, zh_Hans); AppleLanguages keeps the tag
+  load_strings
 
   xcrun simctl terminate "$udid" "$BUNDLE" >/dev/null 2>&1 || true
   xcrun simctl uninstall "$udid" "$BUNDLE" >/dev/null 2>&1 || true
-  xcrun simctl install "$udid" "$app"
+  xcrun simctl install "$udid" "$app" || die "simctl install failed"
   xcrun simctl status_bar "$udid" override --time 9:41 --batteryLevel 100 \
-    --batteryState charged --dataNetwork wifi --wifiBars 3
+    --batteryState charged --dataNetwork wifi --wifiBars 3 || die "status_bar override failed"
   xcrun simctl launch "$udid" "$BUNDLE" -AppleLanguages "($tag)" \
-    -AppleLocale "$tag" >/dev/null
+    -AppleLocale "$loc" >/dev/null || die "simctl launch failed"
 
   # privacy: first-run disclosure, top of scroll. Finding the locale's own
   # strings (not English) is the check that the UI is in the right language.
@@ -164,8 +209,9 @@ capture_locale() {
   # The approved set wants the "Your plan" bullets (purchase wording) below the
   # fold. Long translations push them up; flag it rather than hide it.
   local plan_top btn_top
-  plan_top="$($UI top "$udid" "$(s disclosure_plan_1)" exact 2>/dev/null || echo 99999)"
-  btn_top="$($UI top "$udid" "$(s disclosure_continue_label)" exact)"
+  # plan_1 may legitimately be absent from the screen: then it is not below the fold either.
+  plan_top="$(top_of "$(s disclosure_plan_1)" exact 2>/dev/null || echo 99999)"
+  btn_top="$(top_of "$(s disclosure_continue_label)" exact)" || die "Continue button position unreadable"
   if [ "$plan_top" -lt "$btn_top" ]; then
     log "WARNING: privacy.png shows the \"Your plan\" purchase bullet (plan_1 at y=$plan_top, button at y=$btn_top)"
   fi
@@ -193,8 +239,9 @@ capture_locale() {
   local xy
   xy="$($UI switch-near "$udid" "$(s settings_killswitch_title)")" \
     || die "kill switch toggle not found"
+  [ -n "$xy" ] || die "kill switch toggle has no position"
   # shellcheck disable=SC2086
-  "$IDB" ui tap --udid "$udid" $xy
+  "$IDB" ui tap --udid "$udid" $xy || die "idb tap on the kill switch failed"
   sleep 1.5
   scroll_to_connection
   shot killswitch 1
@@ -203,8 +250,15 @@ capture_locale() {
 }
 
 failed=""
+# Not `if ( capture_locale )`: errexit is switched off inside a condition, so a
+# failing command would not stop the locale. Run it as a plain statement with
+# errexit on inside the subshell, and read the status afterwards.
 for lc in $locales; do
-  if ( capture_locale ); then :; else failed="$failed $lc"; fi
+  set +e
+  ( set -e; capture_locale )
+  rc=$?
+  set -e
+  [ "$rc" = 0 ] || failed="$failed $lc"
 done
 if [ -n "$failed" ]; then
   echo "FAILED:$failed" >&2
