@@ -149,17 +149,21 @@ Pipeline check without the app: `python3 tests/smoke_test.py`
 | Latin (en, es, pt, fr, de, it, nl, sv, da, nb, fi, sw, id) | Inter Bold | Menlo Bold, tracked |
 | el, ru, uk, tr, pl | SF Pro Bold (the vendored Inter is a Latin subset) | Menlo Bold, tracked |
 | vi | SF Pro Bold | SF Mono Bold, tracked |
-| ar, fa | Geeza Pro Bold, right to left | same, untracked |
+| ar, fa | Tahoma Bold, right to left (covers the Latin in "VPN خاص") | same, untracked |
 | hi | Kohinoor Devanagari Bold | same, untracked |
 | th | Thonburi Bold | same, untracked |
 | zh | Hiragino Sans GB W6 (PingFang SC is not a file on macOS) | same, untracked |
 | ja | Hiragino Sans W6 | same, untracked |
 | ko | Apple SD Gothic Neo Bold | same, untracked |
 
-Text is shaped by raqm with the locale's language and direction. Kicker and
+Untracked kickers are set 1.12x the Menlo kicker size so they read at a
+similar weight. Text is shaped by raqm with the locale's language and
+direction (the compositor refuses to run on a Pillow without raqm). Kicker and
 headline lines auto-fit: each steps down from its master size to at most 70% of
 it until it fits the text box; past that the render fails naming the line, so
-shorten the copy. A missing font file, a TTC face that changed, or a caption
+shorten the copy. Before rendering, every requested locale and screen is
+fitted (also on `--dry-run`) and all failures are reported in one error, so
+`--locale all --dry-run` validates every caption. A missing font file, a TTC face that changed, or a caption
 character the font has no glyph for is also a hard error naming the font.
 
 ## QC gate (before copying finals to `store/assets/screenshots/ios/`)

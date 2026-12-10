@@ -13,7 +13,9 @@ Every caption is drawn in a font chosen by the caption's locale (`font_for`):
   Vietnamese stacked accents.
 - ar, fa, hi, th, zh, ja, ko: one macOS system font per script, used for the
   kicker too, with no letter tracking (tracking draws glyph by glyph, which
-  breaks Arabic joining and Indic/Thai mark placement).
+  breaks Arabic joining and Indic/Thai mark placement); those kickers are
+  set 1.12x larger to match the visual weight of the tracked Menlo kicker.
+  ar/fa use Tahoma Bold, which covers Arabic, Persian and Latin.
 
 Fonts are macOS system files and are not vendored. A missing file, a TTC index
 that no longer points at the expected face, or a caption character the font
@@ -26,7 +28,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from PIL import ImageFont
+from PIL import ImageFont, features
 
 FONTS_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 SYSTEM_FONTS = Path("/System/Library/Fonts")
@@ -52,10 +54,12 @@ FONTS = {
                             ("System Font", "Bold"), variation="Bold"),
     "sf-mono-bold": FontSpec("SF Mono Bold", SYSTEM_FONTS / "SFNSMono.ttf", 0,
                              (".SF NS Mono", "Bold"), variation="Bold"),
-    # GeezaPro.ttc: 0 Regular, 1 Bold (2-6 are hidden interface/PUA faces).
-    # Chosen over SF Arabic, which is a hidden variable font.
-    "geeza-pro-bold": FontSpec("Geeza Pro Bold", SYSTEM_FONTS / "GeezaPro.ttc", 1,
-                               ("Geeza Pro", "Bold")),
+    # Arabic + Persian + Latin in one face: ar/fa captions mix in Latin
+    # acronyms ("VPN خاص", "DNS خصوصی"). Geeza Pro has no Latin and SF Arabic
+    # lacks capitals like D N P S V, and one face keeps raqm's bidi run
+    # ordering intact (no per-run font switching).
+    "tahoma-bold": FontSpec("Tahoma Bold", SYSTEM_FONTS / "Supplemental" / "Tahoma Bold.ttf",
+                            0, ("Tahoma", "Bold")),
     # Kohinoor.ttc: 0 Regular, 1 Medium, 2 Semibold, 3 Bold, 4 Light.
     "kohinoor-devanagari-bold": FontSpec("Kohinoor Devanagari Bold",
                                          SYSTEM_FONTS / "Kohinoor.ttc", 3,
@@ -89,7 +93,12 @@ class ScriptProfile:
     direction: str = "ltr"
     language: Optional[str] = None   # BCP-47 tag handed to raqm
     line_height: float = 1.08        # headline line advance, in em
+    label_scale: float = 1.0         # kicker size relative to MASTER_SIZES["label"]
 
+
+# Untracked complex-script kickers are scaled up so they read at a weight
+# similar to the tracked Menlo kicker (design ruling, 2026-12-10).
+COMPLEX_LABEL_SCALE = 1.12
 
 LATIN = ScriptProfile("inter-bold", "menlo-bold")
 LATIN_EXT = ScriptProfile("sf-pro-bold", "menlo-bold")
@@ -101,20 +110,20 @@ PROFILES = {
     "tr": LATIN_EXT,
     "pl": LATIN_EXT,
     "vi": ScriptProfile("sf-pro-bold", "sf-mono-bold", line_height=1.15),
-    "ar": ScriptProfile("geeza-pro-bold", "geeza-pro-bold", tracked_label=False,
+    "ar": ScriptProfile("tahoma-bold", "tahoma-bold", tracked_label=False, label_scale=COMPLEX_LABEL_SCALE,
                         direction="rtl", language="ar", line_height=1.3),
-    "fa": ScriptProfile("geeza-pro-bold", "geeza-pro-bold", tracked_label=False,
+    "fa": ScriptProfile("tahoma-bold", "tahoma-bold", tracked_label=False, label_scale=COMPLEX_LABEL_SCALE,
                         direction="rtl", language="fa", line_height=1.3),
     "hi": ScriptProfile("kohinoor-devanagari-bold", "kohinoor-devanagari-bold",
-                        tracked_label=False, language="hi", line_height=1.3),
-    "th": ScriptProfile("thonburi-bold", "thonburi-bold", tracked_label=False,
+                        tracked_label=False, label_scale=COMPLEX_LABEL_SCALE, language="hi", line_height=1.3),
+    "th": ScriptProfile("thonburi-bold", "thonburi-bold", tracked_label=False, label_scale=COMPLEX_LABEL_SCALE,
                         language="th", line_height=1.35),
-    "zh": ScriptProfile("hiragino-sans-gb-w6", "hiragino-sans-gb-w6", tracked_label=False,
+    "zh": ScriptProfile("hiragino-sans-gb-w6", "hiragino-sans-gb-w6", tracked_label=False, label_scale=COMPLEX_LABEL_SCALE,
                         language="zh-Hans", line_height=1.2),
-    "ja": ScriptProfile("hiragino-sans-w6", "hiragino-sans-w6", tracked_label=False,
+    "ja": ScriptProfile("hiragino-sans-w6", "hiragino-sans-w6", tracked_label=False, label_scale=COMPLEX_LABEL_SCALE,
                         language="ja", line_height=1.2),
     "ko": ScriptProfile("apple-sd-gothic-neo-bold", "apple-sd-gothic-neo-bold",
-                        tracked_label=False, language="ko", line_height=1.2),
+                        tracked_label=False, label_scale=COMPLEX_LABEL_SCALE, language="ko", line_height=1.2),
 }
 
 # Default sizes at the skill's master resolution.
@@ -129,6 +138,23 @@ _INVISIBLE = {"‌", "‍", "‎", "‏", "­"}
 
 class FontError(SystemExit):
     """A required font is missing, mis-indexed, or lacks a caption glyph."""
+
+
+@lru_cache(maxsize=None)
+def require_raqm() -> None:
+    """Complex scripts need Pillow's raqm layout (HarfBuzz + FriBiDi)."""
+    if not features.check("raqm"):
+        raise FontError(
+            "ERROR: this Pillow has no raqm support, so Arabic, Persian, Devanagari "
+            "and Thai cannot be shaped. Use a Pillow built with libraqm (the "
+            "Homebrew/pyenv Python in SKILL.md: `brew install libraqm`, then "
+            "reinstall Pillow)."
+        )
+
+
+def label_size(locale: str) -> int:
+    """Master kicker size for a locale, before auto-fit."""
+    return round(MASTER_SIZES["label"] * script_profile(locale).label_scale)
 
 
 def script_profile(locale: str) -> ScriptProfile:
@@ -152,6 +178,8 @@ def _font_key(role: str, locale: str) -> str:
 @lru_cache(maxsize=None)
 def _load(key: str, size: int, basic: bool = False) -> ImageFont.FreeTypeFont:
     spec = FONTS[key]
+    if not basic:
+        require_raqm()
     if not spec.path.exists():
         raise FontError(f"ERROR: required font {spec.name} not found at {spec.path}")
     engine = ImageFont.Layout.BASIC if basic else None

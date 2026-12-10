@@ -20,7 +20,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from .config import ScreenCopy
-from .fonts import MASTER_SIZES, check_coverage, font_for, script_profile, text_options
+from .fonts import (MASTER_SIZES, check_coverage, font_for, label_size, script_profile,
+                    text_options)
 from .frame import render_framed_device, paste_with_shadow
 
 # Brand colors (clients/mobile/src/theme/tokens.ts)
@@ -106,6 +107,11 @@ def _fit_size(base: int, too_wide, what: str, locale: str, max_width: int) -> in
     )
 
 
+def caption_box_width(canvas_width: int) -> int:
+    """Width of the caption text box on a canvas (both layouts)."""
+    return canvas_width - 2 * round(canvas_width * SIDE_PADDING)
+
+
 def fit_caption(draw, copy: ScreenCopy, locale: str, max_width: int) -> CaptionFit:
     """Pick the kicker and headline sizes for a caption.
 
@@ -131,7 +137,7 @@ def fit_caption(draw, copy: ScreenCopy, locale: str, max_width: int) -> CaptionF
                 return line, w
         return None
 
-    lsize = _fit_size(MASTER_SIZES["label"], label_too_wide, "kicker", locale, max_width)
+    lsize = _fit_size(label_size(locale), label_too_wide, "kicker", locale, max_width)
     hsize = _fit_size(MASTER_SIZES["headline"], headline_too_wide, "headline", locale, max_width)
     lfont = font_for("label", locale, lsize)
     hfont = font_for("headline", locale, hsize)
@@ -212,12 +218,11 @@ def render_hero(
     canvas = _sky_canvas(canvas_width, canvas_height)
     draw = ImageDraw.Draw(canvas)
 
-    side = round(canvas_width * SIDE_PADDING)
     text_bottom = _draw_text_block(
         draw, copy, locale,
         center_x=canvas_width // 2,
         start_y=round(canvas_height * CAPTION_TOP),
-        max_width=canvas_width - 2 * side,
+        max_width=caption_box_width(canvas_width),
     )
 
     device_w = round(canvas_width * DEVICE_WIDTH)
@@ -252,12 +257,11 @@ def render_brand(
     gy = round(canvas_height * GLYPH_TOP)
     canvas.alpha_composite(glyph, (gx, gy))
 
-    side = round(canvas_width * SIDE_PADDING)
     _draw_text_block(
         draw, copy, locale,
         center_x=canvas_width // 2,
         start_y=gy + glyph.height + round(canvas_height * GLYPH_TEXT_GAP),
-        max_width=canvas_width - 2 * side,
+        max_width=caption_box_width(canvas_width),
     )
     return canvas
 

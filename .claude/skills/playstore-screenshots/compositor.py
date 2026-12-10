@@ -19,7 +19,8 @@ from pathlib import Path
 from lib.config import load_compositor_config, list_curated_locales, VALID_LAYOUTS
 from lib.copy_resolver import require_listing, resolve_copy
 from lib.exporter import export_screenshot, write_metadata
-from lib.layouts import render_screenshot
+from lib.fonts import require_raqm
+from lib.layouts import caption_box_width, fit_caption, render_screenshot
 from lib.retouch import apply_retouch
 
 STORE = "google"
@@ -80,19 +81,35 @@ def missing_raws(locale: str, config, args: argparse.Namespace) -> list[Path]:
 
 
 def preflight(locales: list[str], config, args: argparse.Namespace) -> None:
-    """Fail before rendering anything: every locale needs a listing for this
-    store, and (unless dry-run) every raw its screens use, across ALL locales."""
+    """Fail before rendering anything, listing every problem at once, across
+    ALL locales: a missing listing for this store, a caption that is missing,
+    lacks glyphs in its font or does not fit its box (also on --dry-run), and
+    (unless dry-run) a missing raw."""
+    from PIL import Image, ImageDraw
+
+    require_raqm()
     for locale in locales:
         require_listing(locale)
-    if args.dry_run:
-        return
-    missing = {lc: m for lc in locales if (m := missing_raws(lc, config, args))}
-    if missing:
-        lines = []
-        for lc, paths in missing.items():
-            lines.append(f"missing raw screenshot(s) for '{lc}':")
-            lines.extend(f"  {p}" for p in paths)
-        raise SystemExit("ERROR: " + "\n".join(lines))
+
+    keys = args.only or [s.key for s in config.screens]
+    width = config.master_device.width
+    draw = ImageDraw.Draw(Image.new("RGB", (width, config.master_device.height)))
+    problems = []
+    for locale in locales:
+        for screen in config.screens:
+            if screen.key not in keys:
+                continue
+            try:
+                copy = resolve_copy(screen.key, locale)
+                fit_caption(draw, copy, locale, caption_box_width(width))
+            except SystemExit as e:
+                problems.append(f"[{locale}/{screen.key}] {str(e).removeprefix('ERROR: ')}")
+        if not args.dry_run:
+            problems.extend(f"[{locale}] missing raw screenshot: {p}"
+                            for p in missing_raws(locale, config, args))
+    if problems:
+        raise SystemExit(f"ERROR: {len(problems)} problem(s), nothing rendered:\n"
+                         + "\n".join(problems))
 
 
 def process_locale(locale: str, config, args: argparse.Namespace) -> list[dict]:

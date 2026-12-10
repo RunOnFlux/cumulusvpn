@@ -33,8 +33,8 @@ from lib.layouts import SIDE_PADDING, fit_caption, render_screenshot  # noqa: E4
 
 # Realistic two-line captions per script (the de one has the longest word).
 SAMPLES = {
-    "ar": ("اتصال", "اتصال بنقرة\nواحدة آمنة."),
-    "fa": ("اتصال", "با یک لمس\nمحافظت شوید."),
+    "ar": ("VPN خاص", "اتصال بنقرة\nواحدة آمنة."),
+    "fa": ("DNS خصوصی", "با یک لمس\nمحافظت شوید."),
     "hi": ("कनेक्ट", "एक टैप में\nसुरक्षित।"),
     "th": ("เชื่อมต่อ", "แตะครั้งเดียว\nปลอดภัยทันที"),
     "ja": ("接続", "ワンタップで\nしっかり保護。"),
@@ -108,6 +108,11 @@ def check_preflight(tmp: Path) -> None:
     xx = json.loads((listings / "en.json").read_text(encoding="utf-8"))
     xx["locale"] = "xx"
     (listings / "xx.json").write_text(json.dumps(xx), encoding="utf-8")
+    # yy: a caption too wide for the box, which even --dry-run must reject.
+    yy = json.loads(json.dumps(xx))
+    yy["locale"] = "yy"
+    yy["screenshots"]["connect"]["headline"] = "Datenschutzgrundverordnungskonformität"
+    (listings / "yy.json").write_text(json.dumps(yy), encoding="utf-8")
     raw_root = tmp / "preflight-raw"
     (raw_root / "en").mkdir(parents=True)   # en has no raws, xx has no dir at all
 
@@ -116,12 +121,16 @@ def check_preflight(tmp: Path) -> None:
     saved = cfg.LISTINGS_DIR
     cfg.LISTINGS_DIR = listings
     try:
-        for locales, needles in (
-            (["en", "xx"], ["for 'en'", "for 'xx'", str(raw_root / "xx")]),
-            (["en", "yy"], [f"no '{cfg.STORE_BLOCK}' listing for 'yy'"]),
+        dry = Namespace(only=None, layout=None, raw_dir=raw_root, dry_run=True)
+        for locales, a, needles in (
+            (["en", "xx"], args, ["[en] missing raw", "[xx] missing raw", str(raw_root / "xx")]),
+            (["en", "zz"], args, [f"no '{cfg.STORE_BLOCK}' listing for 'zz'"]),
+            # Every caption problem and every raw, in one error.
+            (["yy", "xx"], args, ["[yy/connect]", "does not fit", "[xx] missing raw"]),
+            (["en", "yy"], dry, ["[yy/connect]", "does not fit"]),
         ):
             try:
-                compositor.preflight(locales, config, args)
+                compositor.preflight(locales, config, a)
             except SystemExit as e:
                 for needle in needles:
                     assert needle in str(e), (needle, str(e))
@@ -131,10 +140,10 @@ def check_preflight(tmp: Path) -> None:
         cfg.LISTINGS_DIR = saved
 
     # A locale without a listing names the listing, not a raw, even with no raws.
-    nolisting = run_compositor_for("de", "--raw-dir", str(raw_root),
+    nolisting = run_compositor_for("xx", "--raw-dir", str(raw_root),
                                    "--output-dir", str(tmp / "nolisting"))
     assert nolisting.returncode != 0, "a locale without a listing must fail"
-    assert f"no '{cfg.STORE_BLOCK}' listing for 'de'" in nolisting.stderr, nolisting.stderr
+    assert f"no '{cfg.STORE_BLOCK}' listing for 'xx'" in nolisting.stderr, nolisting.stderr
 
 
 def run_compositor_for(locale: str, *extra: str) -> subprocess.CompletedProcess:
