@@ -103,6 +103,28 @@ Pipeline check without the app: `python3 tests/smoke_test.py`
   `store/listings/README.md`), not in this skill; there is no auto-translate.
 - Locales: `--locale all` iterates listings with a `play` block.
 
+## Caption fonts and scripts
+
+`lib/fonts.py` picks the caption fonts by locale (system files, not vendored):
+
+| Locales | Headline | Kicker |
+|---|---|---|
+| Latin (en, es, pt, fr, de, it, nl, sv, da, nb, fi, sw, id) | Inter Bold | Menlo Bold, tracked |
+| el, ru, uk, tr, pl | SF Pro Bold (the vendored Inter is a Latin subset) | Menlo Bold, tracked |
+| vi | SF Pro Bold | SF Mono Bold, tracked |
+| ar, fa | Geeza Pro Bold, right to left | same, untracked |
+| hi | Kohinoor Devanagari Bold | same, untracked |
+| th | Thonburi Bold | same, untracked |
+| zh | Hiragino Sans GB W6 (PingFang SC is not a file on macOS) | same, untracked |
+| ja | Hiragino Sans W6 | same, untracked |
+| ko | Apple SD Gothic Neo Bold | same, untracked |
+
+Text is shaped by raqm with the locale's language and direction. Kicker and
+headline lines auto-fit: each steps down from its master size to at most 70% of
+it until it fits the text box; past that the render fails naming the line, so
+shorten the copy. A missing font file, a TTC face that changed, or a caption
+character the font has no glyph for is also a hard error naming the font.
+
 ## QC gate (before copying finals to `store/assets/screenshots/android/`)
 
 For every composed frame: (a) headline legible at **25% zoom**; (b) status bar
@@ -127,5 +149,7 @@ committed (size); upload them from `output/`.
 - Play phone screenshots: PNG/JPEG, no alpha, each side 320–3840px, longer
   side ≤ 2× shorter. Framing is allowed; the Pixel bezel is self-rendered
   (no third-party rights).
-- Python 3.12+, Pillow, numpy, PyYAML. Inter Bold is vendored in
-  `assets/fonts/`; the kicker uses macOS system Menlo.
+- Python 3.12+, Pillow built with raqm (`python3 -c "from PIL import features;
+  print(features.check('raqm'))"` must print True; it shapes Arabic, Devanagari
+  and Thai), numpy, PyYAML. Inter Bold is vendored in `assets/fonts/`; every
+  other face is a macOS system font (see Caption fonts).

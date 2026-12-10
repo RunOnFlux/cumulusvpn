@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from lib.config import load_compositor_config, list_curated_locales, VALID_LAYOUTS
-from lib.copy_resolver import resolve_copy
+from lib.copy_resolver import require_listing, resolve_copy
 from lib.exporter import export_screenshot, write_metadata
 from lib.layouts import render_screenshot
 from lib.retouch import apply_retouch
@@ -66,26 +66,43 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def missing_raws(locale: str, config, args: argparse.Namespace) -> list[Path]:
+    """Raw captures the requested screens of `locale` need but do not have."""
+    keys = args.only or [s.key for s in config.screens]
+    raw_dir = args.raw_dir / locale
+    return [
+        raw_dir / s.raw_filename
+        for s in config.screens
+        if s.key in keys
+        and (args.layout or s.layout) != "brand"
+        and not (raw_dir / s.raw_filename).exists()
+    ]
+
+
+def preflight(locales: list[str], config, args: argparse.Namespace) -> None:
+    """Fail before rendering anything: every locale needs a listing for this
+    store, and (unless dry-run) every raw its screens use, across ALL locales."""
+    for locale in locales:
+        require_listing(locale)
+    if args.dry_run:
+        return
+    missing = {lc: m for lc in locales if (m := missing_raws(lc, config, args))}
+    if missing:
+        lines = []
+        for lc, paths in missing.items():
+            lines.append(f"missing raw screenshot(s) for '{lc}':")
+            lines.extend(f"  {p}" for p in paths)
+        raise SystemExit("ERROR: " + "\n".join(lines))
+
+
 def process_locale(locale: str, config, args: argparse.Namespace) -> list[dict]:
-    """Process all screenshots for a single locale. Returns metadata entries."""
+    """Process all screenshots for a single locale. Returns metadata entries.
+    Call preflight() first."""
     from PIL import Image
 
     keys = args.only or [s.key for s in config.screens]
     entries = []
     raw_dir = args.raw_dir / locale
-
-    # Fail before rendering anything, naming every raw that is missing.
-    if not args.dry_run:
-        missing = [
-            raw_dir / s.raw_filename
-            for s in config.screens
-            if s.key in keys
-            and (args.layout or s.layout) != "brand"
-            and not (raw_dir / s.raw_filename).exists()
-        ]
-        if missing:
-            names = "\n".join(f"  {m}" for m in missing)
-            raise SystemExit(f"ERROR: missing raw screenshot(s) for '{locale}':\n{names}")
 
     print(f"\n{'=' * 60}")
     print(f"Locale: {locale} | Store: {STORE}")
@@ -115,7 +132,7 @@ def process_locale(locale: str, config, args: argparse.Namespace) -> list[dict]:
         master_w = config.master_device.width
         master_h = config.master_device.height
         print(f"  Rendering at {master_w}x{master_h}...")
-        master = render_screenshot(layout, screenshot, copy, master_w, master_h)
+        master = render_screenshot(layout, screenshot, copy, master_w, master_h, locale)
 
         screen_entries = export_screenshot(
             master, screen.key, screen.order, locale,
@@ -141,6 +158,8 @@ def main():
         print(f"Processing {len(locales)} locale(s): {', '.join(locales)}")
     else:
         locales = [args.locale]
+
+    preflight(locales, config, args)
 
     all_entries = []
     for locale in locales:

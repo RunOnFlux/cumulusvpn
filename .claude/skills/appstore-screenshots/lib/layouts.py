@@ -3,19 +3,24 @@
 Two layouts on the brand "sky" gradient (tokens from
 clients/mobile/src/theme/tokens.ts):
 
+Caption fonts, direction and shaping come from the locale (lib/fonts.py).
+
 - `hero`: tracked cyan Menlo kicker + Inter Bold headline at the top, framed
   device large below, bleeding slightly off the bottom edge.
 - `brand`: no device — the CumulusVPN glyph above kicker + headline. Used for
   the closing "no account / no logs" frame.
 """
 
+import math
+import unicodedata
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from .config import ScreenCopy
-from .fonts import load_font, MASTER_SIZES
+from .fonts import MASTER_SIZES, check_coverage, font_for, script_profile, text_options
 from .frame import render_framed_device, paste_with_shadow
 
 # Brand colors (clients/mobile/src/theme/tokens.ts)
@@ -33,6 +38,7 @@ SIDE_PADDING = 0.090
 DEVICE_WIDTH = 0.85
 BOTTOM_BLEED = 0.05
 MIN_CAPTION_GAP = 0.05
+MIN_FIT = 0.70       # auto-fit floor: captions shrink to at most 70% of master size
 
 # Brand layout tuning (fractions of canvas)
 GLYPH_TOP = 0.28
@@ -50,51 +56,150 @@ def _sky_canvas(width: int, height: int) -> Image.Image:
     return Image.fromarray(arr, "RGB").convert("RGBA")
 
 
-def _measure_text(draw: ImageDraw.ImageDraw, text: str, font) -> tuple[int, int]:
-    bbox = draw.textbbox((0, 0), text, font=font)
-    return bbox[2] - bbox[0], bbox[3] - bbox[1]
+@dataclass
+class CaptionFit:
+    """Fonts and sizes that make a caption fit its text box."""
+    locale: str
+    label: str
+    lines: list[str]
+    label_font: ImageFont.FreeTypeFont
+    label_size: int
+    headline_font: ImageFont.FreeTypeFont
+    headline_size: int
+    max_width: int
+    label_width: float = 0.0
+    line_widths: list[float] = field(default_factory=list)
+
+
+def _tracked_advances(draw, text: str, font, opts: dict) -> list[float]:
+    return [draw.textlength(ch, font=font, **opts) + LABEL_TRACKING for ch in text]
+
+
+def _label_width(draw, text: str, font, locale: str) -> float:
+    opts = text_options(locale)
+    if script_profile(locale).tracked_label:
+        return sum(_tracked_advances(draw, text, font, opts)) - LABEL_TRACKING
+    return _centered_width(draw, text, font, opts)
+
+
+def _centered_width(draw, text: str, font, opts: dict) -> float:
+    """Width a line needs when centered on its advance midpoint: twice the
+    larger ink overhang to either side, so the ink stays inside the box."""
+    left, _, right, _ = draw.textbbox((0, 0), text, font=font, anchor="ma", **opts)
+    return 2 * max(-left, right)
+
+
+def _fit_size(base: int, too_wide, what: str, locale: str, max_width: int) -> int:
+    """Largest size from `base` down to MIN_FIT * base at which nothing is too
+    wide. Fails naming the culprit if even the minimum does not fit."""
+    floor = math.ceil(base * MIN_FIT)
+    size = base
+    while size >= floor:
+        if too_wide(size) is None:
+            return size
+        size -= 2
+    culprit, width = too_wide(floor)
+    raise SystemExit(
+        f"ERROR: {what} for locale '{locale}' does not fit at {floor}px "
+        f"({MIN_FIT:.0%} of {base}px): {culprit!r} is {width:.0f}px wide, "
+        f"the box is {max_width}px. Shorten the copy in store/listings/{locale}.json."
+    )
+
+
+def fit_caption(draw, copy: ScreenCopy, locale: str, max_width: int) -> CaptionFit:
+    """Pick the kicker and headline sizes for a caption.
+
+    Newlines in the headline are hard breaks; lines are never re-wrapped
+    (no orphan words). Each role steps down from its master size until every
+    line fits `max_width`, to at most MIN_FIT of the master size.
+    """
+    label = unicodedata.normalize("NFC", copy.label)
+    lines = unicodedata.normalize("NFC", copy.headline).split("\n")
+    check_coverage("label", locale, label)
+    check_coverage("headline", locale, "".join(lines))
+    opts = text_options(locale)
+
+    def label_too_wide(size):
+        w = _label_width(draw, label, font_for("label", locale, size), locale)
+        return (label, w) if w > max_width else None
+
+    def headline_too_wide(size):
+        font = font_for("headline", locale, size)
+        for line in lines:
+            w = _centered_width(draw, line, font, opts)
+            if w > max_width:
+                return line, w
+        return None
+
+    lsize = _fit_size(MASTER_SIZES["label"], label_too_wide, "kicker", locale, max_width)
+    hsize = _fit_size(MASTER_SIZES["headline"], headline_too_wide, "headline", locale, max_width)
+    lfont = font_for("label", locale, lsize)
+    hfont = font_for("headline", locale, hsize)
+    return CaptionFit(
+        locale=locale, label=label, lines=lines,
+        label_font=lfont, label_size=lsize,
+        headline_font=hfont, headline_size=hsize,
+        max_width=max_width,
+        label_width=_label_width(draw, label, lfont, locale),
+        line_widths=[_centered_width(draw, line, hfont, opts) for line in lines],
+    )
 
 
 def _draw_text_block(
     draw: ImageDraw.ImageDraw,
     copy: ScreenCopy,
+    locale: str,
     center_x: int,
     start_y: int,
     max_width: int,
 ) -> int:
-    """Draw the cyan tracked kicker + ink headline. Returns Y after the last line."""
-    font_label = load_font("label", MASTER_SIZES["label"])
+    """Draw the cyan kicker + ink headline, centered on center_x. Returns the
+    Y below the headline's last line.
 
+    Both layouts center the caption, so RTL needs no alignment mirroring:
+    raqm orders and shapes each line right to left, and the line is centered.
+    """
+    fit = fit_caption(draw, copy, locale, max_width)
+    opts = text_options(locale)
+    box_left, box_right = center_x - max_width / 2, center_x + max_width / 2
     y = start_y
 
-    # Tracked mono kicker — mirrors the landing's letter-spaced eyebrow labels.
-    adv = [draw.textlength(ch, font=font_label) + LABEL_TRACKING for ch in copy.label]
-    label_w = round(sum(adv) - LABEL_TRACKING)
-    _, label_h = _measure_text(draw, copy.label, font_label)
-    x = center_x - label_w // 2
-    for ch, a in zip(copy.label, adv):
-        draw.text((x, y), ch, fill=CYAN, font=font_label)
-        x += a
-    y += label_h + LABEL_GAP
+    # Kicker. Simple scripts get the tracked mono eyebrow of the landing,
+    # drawn glyph by glyph; complex scripts are drawn whole so they shape.
+    lfont = fit.label_font
+    lbox = draw.textbbox((0, 0), fit.label, font=lfont, anchor="la", **opts)
+    if script_profile(locale).tracked_label:
+        x = center_x - round(fit.label_width) // 2
+        for ch, a in zip(fit.label, _tracked_advances(draw, fit.label, lfont, opts)):
+            draw.text((x, y), ch, fill=CYAN, font=lfont, **opts)
+            x += a
+        ink = (center_x - fit.label_width / 2, center_x + fit.label_width / 2)
+    else:
+        draw.text((center_x, y), fit.label, fill=CYAN, font=lfont, anchor="ma", **opts)
+        bbox = draw.textbbox((center_x, y), fit.label, font=lfont, anchor="ma", **opts)
+        ink = (bbox[0], bbox[2])
+    _assert_inside(ink, box_left, box_right, fit.label, locale)
+    y += lbox[3] - lbox[1] + LABEL_GAP
 
-    # Honor explicit `\n` as HARD breaks; auto-shrink just enough that every
-    # line fits max_width (never re-wrap → no orphan words).
-    segments = copy.headline.split("\n")
-    hsize = MASTER_SIZES["headline"]
-    while hsize > 60:
-        font_headline = load_font("headline", hsize)
-        if max(_measure_text(draw, s, font_headline)[0] for s in segments) <= max_width:
-            break
-        hsize -= 2
-    font_headline = load_font("headline", hsize)
-
-    line_advance = round(hsize * 1.08)
-    for seg in segments:
-        lw, _ = _measure_text(draw, seg, font_headline)
-        draw.text((center_x - lw // 2, y), seg, fill=INK, font=font_headline, anchor="la")
+    # Headline.
+    hfont, hsize = fit.headline_font, fit.headline_size
+    line_advance = round(hsize * script_profile(locale).line_height)
+    bottom = y
+    for line in fit.lines:
+        draw.text((center_x, y), line, fill=INK, font=hfont, anchor="ma", **opts)
+        bbox = draw.textbbox((center_x, y), line, font=hfont, anchor="ma", **opts)
+        _assert_inside((bbox[0], bbox[2]), box_left, box_right, line, locale)
+        bottom = max(bottom, y + hsize, bbox[3])
         y += line_advance
+    return bottom
 
-    return y - line_advance + hsize
+
+def _assert_inside(ink, left: float, right: float, text: str, locale: str) -> None:
+    if ink[0] < left - 1 or ink[1] > right + 1:
+        raise SystemExit(
+            f"ERROR: {text!r} ({locale}) spans x {ink[0]:.0f}..{ink[1]:.0f}, "
+            f"outside the text box {left:.0f}..{right:.0f}"
+        )
 
 
 def render_hero(
@@ -102,13 +207,14 @@ def render_hero(
     copy: ScreenCopy,
     canvas_width: int,
     canvas_height: int,
+    locale: str = "en",
 ) -> Image.Image:
     canvas = _sky_canvas(canvas_width, canvas_height)
     draw = ImageDraw.Draw(canvas)
 
     side = round(canvas_width * SIDE_PADDING)
     text_bottom = _draw_text_block(
-        draw, copy,
+        draw, copy, locale,
         center_x=canvas_width // 2,
         start_y=round(canvas_height * CAPTION_TOP),
         max_width=canvas_width - 2 * side,
@@ -133,6 +239,7 @@ def render_brand(
     copy: ScreenCopy,
     canvas_width: int,
     canvas_height: int,
+    locale: str = "en",
 ) -> Image.Image:
     """No-device closing frame: glyph above kicker + headline on the sky."""
     canvas = _sky_canvas(canvas_width, canvas_height)
@@ -147,7 +254,7 @@ def render_brand(
 
     side = round(canvas_width * SIDE_PADDING)
     _draw_text_block(
-        draw, copy,
+        draw, copy, locale,
         center_x=canvas_width // 2,
         start_y=gy + glyph.height + round(canvas_height * GLYPH_TEXT_GAP),
         max_width=canvas_width - 2 * side,
@@ -161,8 +268,10 @@ def render_screenshot(
     copy: ScreenCopy,
     canvas_width: int,
     canvas_height: int,
+    locale: str = "en",
 ) -> Image.Image:
-    """Render a screen with its layout. `screenshot` may be None for `brand`."""
+    """Render a screen with its layout. `screenshot` may be None for `brand`.
+    `locale` picks the caption fonts, direction and shaping language."""
     if layout == "brand":
-        return render_brand(copy, canvas_width, canvas_height)
-    return render_hero(screenshot, copy, canvas_width, canvas_height)
+        return render_brand(copy, canvas_width, canvas_height, locale)
+    return render_hero(screenshot, copy, canvas_width, canvas_height, locale)

@@ -9,7 +9,19 @@ a hard, named error.
 from pathlib import Path
 from typing import Optional
 
-from .config import STORE_BLOCK, ScreenCopy, load_locale
+from .config import STORE_BLOCK, LocaleConfig, ScreenCopy, load_locale
+
+
+def require_listing(locale: str) -> LocaleConfig:
+    """The locale's captions, or a hard error if it has no listing for this store."""
+    locale_config = load_locale(locale)
+    if locale_config is None:
+        raise SystemExit(
+            f"ERROR: no '{STORE_BLOCK}' listing for '{locale}' — "
+            f"expected store/listings/{locale}.json with a non-null "
+            f"'{STORE_BLOCK}' block"
+        )
+    return locale_config
 
 
 def resolve_copy(
@@ -18,13 +30,7 @@ def resolve_copy(
     screenshot_path: Optional[Path] = None,
 ) -> ScreenCopy:
     """Resolve copy for a screen from the locale's store listing."""
-    locale_config = load_locale(locale)
-    if locale_config is None:
-        raise SystemExit(
-            f"ERROR: no '{STORE_BLOCK}' listing for locale '{locale}' — "
-            f"expected store/listings/{locale}.json with a non-null "
-            f"'{STORE_BLOCK}' block"
-        )
+    locale_config = require_listing(locale)
     if screen_key not in locale_config.screens:
         raise SystemExit(
             f"ERROR: screen '{screen_key}' missing from "
