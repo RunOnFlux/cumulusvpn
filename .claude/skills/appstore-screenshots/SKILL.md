@@ -103,6 +103,49 @@ Raws must show real UI with no dev chrome (metro banner, dev menu, inspector)
    Frame 6 (`brand`) needs no raw — it renders from `assets/brand-glyph.png`
    + copy alone.
 
+## Capture (all locales, scripted)
+
+`capture/capture-ios.sh` captures all five raws for every locale from the
+real app, driving the Simulator only through `idb` (`~/.local/bin/idb`; never
+`pip install fb-idb` into the global Python). Elements are found by label text
+from the locale's own catalog (`clients/mobile/src/i18n/locales/<lc>.ts`), so
+RTL layouts work, and finding those strings is the check that the UI is in the
+right language.
+
+```bash
+# once: Wgnest.xcframework, pods, Release build, screenshot-mode bundle
+clients/native/wgnest/build-ios.sh
+(cd clients/mobile/ios && pod install)   # revert the cosmetic pbxproj churn after
+(cd clients/mobile/ios && xcodebuild -workspace CumulusVPN.xcworkspace \
+  -scheme CumulusVPN -configuration Release -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath "$SCRATCH/dd" build CODE_SIGNING_ALLOWED=NO)
+cp -R "$SCRATCH/dd/Build/Products/Release-iphonesimulator/CumulusVPN.app" "$SCRATCH/"
+(cd clients/mobile && CVPN_SCREENSHOT=1 npx react-native bundle --platform ios \
+  --dev false --entry-file index.js --bundle-output "$SCRATCH/CumulusVPN.app/main.jsbundle" \
+  --reset-cache)
+
+# per Simulator: a 12-hour system region, or the clock reads "09:41"
+xcrun simctl spawn <UDID> defaults write -g AppleLocale en_US   # then reboot it
+
+.claude/skills/appstore-screenshots/capture/capture-ios.sh --udid <UDID> \
+  --app "$SCRATCH/CumulusVPN.app" --set iphone --locales all   # or "de ar ja"
+```
+
+- `--set iphone` uses an iPhone 16/17 Pro Max class Simulator (1320×2868) and
+  writes `raw/ios/<lc>/`; `--set ipad` uses an iPad Pro 13" (2064×2752) and
+  writes `raw/ios-ipad/<lc>/`. `--out` overrides the root.
+- Each locale starts from a fresh install, launched with
+  `-AppleLanguages "(<tag>)" -AppleLocale <tag>` (`pt` → `pt-BR`,
+  `zh` → `zh-Hans`). Order: privacy (first-run disclosure, top), connect
+  (demo session, Fast), multihop (Max privacy, disconnected), countries,
+  killswitch (Settings, switch on, Connection header at the top).
+- After rebooting a Simulator, run `~/.local/bin/idb kill` first: idb keeps a
+  dead touch connection and drops every tap (the script stops with a message).
+- It warns when a translation pushes the disclosure's "Your plan" bullet
+  (purchase wording) into the privacy frame. Look at every raw before
+  composing; the script checks state, not pixels.
+
 ## Generate
 
 ```bash
