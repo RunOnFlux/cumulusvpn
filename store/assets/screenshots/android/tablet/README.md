@@ -3,7 +3,7 @@
 Real device captures from the **Medium Tablet AVD** (2560×1600 landscape,
 Android 15 / API 35, `google_apis_playstore` arm64), running a **release build**
 (`assembleRelease`, local debug signing), 2026-07-22. Raws live in
-`../../raw/android-tablet/`.
+`../../raw/android-tablet/en/`.
 
 Four landscape frames, **2560×1600 RGB** (Play-compliant: each side 320–3840px,
 longer side ≤ 2× shorter; no alpha), **unframed** at exact display resolution —

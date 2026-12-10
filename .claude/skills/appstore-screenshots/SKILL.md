@@ -1,6 +1,6 @@
 ---
 name: appstore-screenshots
-description: Generate Apple App Store screenshots for CumulusVPN — iOS captures framed in the official Apple iPhone bezel on the brand sky gradient, cyan Menlo kicker + Inter headline. Exact Apple 6.9"/6.7"/6.5" sizes.
+description: Generate Apple App Store screenshots for CumulusVPN — iOS captures framed in the official Apple iPhone bezel on the brand sky gradient, cyan Menlo kicker + Inter headline. Exact Apple 6.9"/6.7"/6.5" sizes. Captions come from store/listings/<lc>.json; raws are per locale.
 ---
 
 # App Store Screenshot Compositor (iOS)
@@ -74,23 +74,33 @@ Raws must show real UI with no dev chrome (metro banner, dev menu, inspector)
      --time 9:41 --batteryLevel 100 --batteryState charged \
      --dataNetwork wifi --wifiBars 3
    ```
-4. Capture each raw to `store/assets/screenshots/raw/ios/<key>.png` — note
-   step 1 left the shell in `clients/mobile/ios`, so return to the repo root
-   first:
+4. Capture each raw to `store/assets/screenshots/raw/ios/<lc>/<key>.png`
+   (`<lc>` is the app locale code, e.g. `en`, `de`) — with the app running in
+   that locale. Note step 1 left the shell in `clients/mobile/ios`, so return
+   to the repo root first:
    ```bash
    cd "$(git rev-parse --show-toplevel)"
    xcrun simctl io "iPhone 16 Pro Max" screenshot \
-     store/assets/screenshots/raw/ios/countries.png
+     store/assets/screenshots/raw/ios/en/countries.png
    ```
 
    | Raw | View + state |
    |-----|--------------|
    | `connect.png` | ConnectScreen, connected (single-hop) — physical device needed; simulator fallback is the "TAP TO CONNECT" state |
+   | `privacy.png` | DisclosureScreen ("What data we collect") |
    | `countries.png` | CountryPickerScreen, sorted country list, latency dots visible |
-   | `privacy.png` | DisclosureScreen ("What data we collect") — replaced the old Settings/tier frame after Apple's 2.3.7 rejection ("free" in screenshot copy = price reference) |
+   | `killswitch.png` | The kill-switch setting (Settings) |
    | `multihop.png` | ConnectScreen, multi-hop route-style selector open, tradeoff copy visible |
 
-   Frame 5 (`brand`) needs no raw — it renders from `assets/brand-glyph.png`
+   There is no `tier` raw in the iOS set (see Screens & copy). The iPad 13"
+   raws live separately in `raw/ios-ipad/<lc>/` and are uploaded unframed; the
+   compositor does not process them.
+
+   Only `raw/ios/en/` (and the other `en/` raw dirs) is tracked in git.
+   Localized raws (`raw/ios/<other lc>/`) are gitignored — large and
+   regenerable.
+
+   Frame 6 (`brand`) needs no raw — it renders from `assets/brand-glyph.png`
    + copy alone.
 
 ## Generate
@@ -98,15 +108,19 @@ Raws must show real UI with no dev chrome (metro banner, dev menu, inspector)
 ```bash
 cd .claude/skills/appstore-screenshots
 python3 compositor.py --locale en
-python3 compositor.py --only connect --locale en --preview
+python3 compositor.py --only connect --locale de --preview
+python3 compositor.py --locale all          # every locale with an appStore listing
 python3 compositor.py --locale en --dry-run
 ```
 
+A missing raw is a hard error that names every missing file (nothing renders
+for that locale).
+
 | Flag | Description |
 |------|-------------|
-| `--locale` | Curated locale (currently `en`) or `all` |
+| `--locale` | Locale code (e.g. `en`, `de`) or `all` = every `store/listings/<lc>.json` whose `appStore` is non-null (all but fa, sw) |
 | `--only` | Render only specific screen keys |
-| `--raw-dir` | Override raw dir (default `store/assets/screenshots/raw/ios/`) |
+| `--raw-dir` | Override the raw root; raws are read from `<raw-dir>/<locale>/` (default `store/assets/screenshots/raw/ios/`) |
 | `--output-dir` | Override output dir (default `output/`) |
 | `--dry-run` | Show copy resolution without rendering |
 | `--preview` | Open results in Preview.app (macOS) |
@@ -115,11 +129,16 @@ Pipeline check without the app: `python3 tests/smoke_test.py`
 
 ## Screens & copy
 
-- Screens: `config/screens.yaml` — connect, countries, tier, multihop (`hero`)
-  + brand (`brand`, the no-device closing frame).
-- Copy: `config/locales/en.yaml`. Label = kicker caps (1-2 words); headline =
-  one benefit claim, `\n` is a hard line break. A new locale is a new curated
-  YAML — there is no auto-translate.
+- Screens: `config/screens.yaml` — connect, privacy, countries, killswitch,
+  multihop (`hero`) + brand (`brand`, the no-device closing frame). The iOS set
+  has no `tier` or `dns` frame (Apple 2.3.7 history is in the file's comments).
+- Copy: read from `store/listings/<lc>.json` → `screenshots.<key>.{label,
+  headline}`. Label = kicker caps (1-2 words); headline = one benefit claim,
+  `\n` is a hard line break. Captions are authored in the listing files (schema
+  and rules in `store/listings/README.md`), not in this skill; there is no
+  auto-translate. iOS captions carry no "free"/price/number/trial wording, which
+  `clients/mobile/src/i18n/storeListings.test.ts` enforces.
+- Locales: `--locale all` iterates listings with a non-null `appStore` block.
 
 ## QC gate (before copying finals to `store/assets/screenshots/ios/`)
 
@@ -131,14 +150,15 @@ layout geometry across frames; (f) exports are RGB with no alpha.
 ## Output
 
 ```
-output/apple/en/iphone-6.9/NN-key.png   # 1320×2868 (master slot)
-output/apple/en/iphone-6.7/NN-key.png   # 1290×2796 (also fits the 6.9" slot)
-output/apple/en/iphone-6.5/NN-key.png   # 1242×2688 (ASC's separate 6.5" slot)
+output/apple/<lc>/iphone-6.9/NN-key.png   # 1320×2868 (master slot)
+output/apple/<lc>/iphone-6.7/NN-key.png   # 1290×2796 (also fits the 6.9" slot)
+output/apple/<lc>/iphone-6.5/NN-key.png   # 1242×2688 (ASC's separate 6.5" slot)
 ```
 
-Copy finals to `store/assets/screenshots/ios/` for the App Store Connect
-upload. ASC's 6.5" slot is NOT filled by the 6.9" set — upload `iphone-6.5`
-there.
+`output/` is gitignored. Only English finals are tracked: copy `en` finals to
+`store/assets/screenshots/ios/` for the App Store Connect upload. Localized
+finals are NOT committed (size); upload them from `output/`. ASC's 6.5" slot is
+NOT filled by the 6.9" set — upload `iphone-6.5` there.
 
 ## Requirements
 

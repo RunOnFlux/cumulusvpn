@@ -1,6 +1,6 @@
 ---
 name: playstore-screenshots
-description: Generate Google Play Store screenshots for CumulusVPN — Android emulator captures framed in a Pixel bezel on the brand sky gradient, cyan Menlo kicker + Inter headline. Play-compliant phone size (1080×2160, 2:1).
+description: Generate Google Play Store screenshots for CumulusVPN — Android emulator captures framed in a Pixel bezel on the brand sky gradient, cyan Menlo kicker + Inter headline. Play-compliant phone size (1080×2160, 2:1). Captions come from store/listings/<lc>.json; raws are per locale.
 ---
 
 # Play Store Screenshot Compositor (Android)
@@ -37,38 +37,54 @@ banner, dev menu).
    ```bash
    adb shell am broadcast -a com.android.systemui.demo -e command exit
    ```
-3. Capture each raw to `store/assets/screenshots/raw/android/<key>.png` —
-   note step 1 left the shell in `clients/mobile`, so return to the repo root
+3. Capture each raw to `store/assets/screenshots/raw/android/<lc>/<key>.png`
+   (`<lc>` is the app locale code, e.g. `en`, `de`; run the app in that
+   locale) — note step 1 left the shell in `clients/mobile`, so return to the repo root
    first:
    ```bash
    cd "$(git rev-parse --show-toplevel)"
-   adb exec-out screencap -p > store/assets/screenshots/raw/android/countries.png
+   adb exec-out screencap -p > store/assets/screenshots/raw/android/en/countries.png
    ```
 
    | Raw | View + state |
    |-----|--------------|
-   | `connect.png` | ConnectScreen, connected (single-hop), city + the honest "Free · 100 KB/s" line visible |
+   | `connect.png` | ConnectScreen, connected (single-hop), city visible |
+   | `privacy.png` | DisclosureScreen ("What data we collect") |
    | `countries.png` | CountryPickerScreen, sorted country list, latency dots visible |
    | `tier.png` | SettingsScreen, free tier — "Limited to 100 KB/s — tap to upgrade" row visible |
+   | `killswitch.png` | The kill-switch setting (Settings) |
    | `multihop.png` | ConnectScreen, multi-hop route-style selector open, tradeoff copy visible |
+   | `dns.png` | The private-DNS / tracker-blocking setting (Settings) |
 
-   Frame 5 (`brand`) needs no raw — it renders from `assets/brand-glyph.png`
+   Frame 8 (`brand`) needs no raw — it renders from `assets/brand-glyph.png`
    + copy alone.
+
+   Tablet raws (Play 7"/10" slots) live separately in
+   `raw/android-tablet/<lc>/` and are uploaded unframed; the compositor does
+   not process them.
+
+   Only `raw/android/en/` (and the other `en/` raw dirs) is tracked in git.
+   Localized raws (`raw/android/<other lc>/`) are gitignored — large and
+   regenerable.
 
 ## Generate
 
 ```bash
 cd .claude/skills/playstore-screenshots
 python3 compositor.py --locale en
-python3 compositor.py --only connect --locale en --preview
+python3 compositor.py --only connect --locale de --preview
+python3 compositor.py --locale all          # every locale with a play listing
 python3 compositor.py --locale en --dry-run
 ```
 
+A missing raw is a hard error that names every missing file (nothing renders
+for that locale).
+
 | Flag | Description |
 |------|-------------|
-| `--locale` | Curated locale (currently `en`) or `all` |
+| `--locale` | Locale code (e.g. `en`, `de`) or `all` = every `store/listings/<lc>.json` with a `play` block (all 26) |
 | `--only` | Render only specific screen keys |
-| `--raw-dir` | Override raw dir (default `store/assets/screenshots/raw/android/`) |
+| `--raw-dir` | Override the raw root; raws are read from `<raw-dir>/<locale>/` (default `store/assets/screenshots/raw/android/`) |
 | `--output-dir` | Override output dir (default `output/`) |
 | `--dry-run` | Show copy resolution without rendering |
 | `--preview` | Open results in Preview.app (macOS) |
@@ -77,10 +93,15 @@ Pipeline check without the app: `python3 tests/smoke_test.py`
 
 ## Screens & copy
 
-- Screens: `config/screens.yaml` — connect, countries, tier, multihop (`hero`)
-  + brand (`brand`, the no-device closing frame).
-- Copy: `config/locales/en.yaml` — identical strings to the App Store skill.
-  A new locale is a new curated YAML; there is no auto-translate.
+- Screens: `config/screens.yaml` — connect, privacy, countries, tier,
+  killswitch, multihop, dns (`hero`) + brand (`brand`, the no-device closing
+  frame). Play keeps the `tier` frame; the App Store set drops it.
+- Copy: read from `store/listings/<lc>.json` → `screenshots.<key>.{label,
+  headline}` — the same captions the App Store skill uses. Label = kicker caps
+  (1-2 words); headline = one benefit claim, `\n` is a hard line break.
+  Captions are authored in the listing files (schema and rules in
+  `store/listings/README.md`), not in this skill; there is no auto-translate.
+- Locales: `--locale all` iterates listings with a `play` block.
 
 ## QC gate (before copying finals to `store/assets/screenshots/android/`)
 
@@ -93,11 +114,13 @@ the frame doesn't show (honesty rule from `store/assets-checklist.md`);
 ## Output
 
 ```
-output/google/en/phone/NN-key.png   # 1080×2160 (2:1)
+output/google/<lc>/phone/NN-key.png   # 1080×2160 (2:1)
 ```
 
-Copy finals to `store/assets/screenshots/android/` for the Play Console
-upload (2–8 phone screenshots; ≥4 at 1080px+ for promotion eligibility).
+`output/` is gitignored. Only English finals are tracked: copy `en` finals to
+`store/assets/screenshots/android/` for the Play Console upload (2–8 phone
+screenshots; ≥4 at 1080px+ for promotion eligibility). Localized finals are NOT
+committed (size); upload them from `output/`.
 
 ## Requirements
 

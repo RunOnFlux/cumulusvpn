@@ -56,7 +56,7 @@ press.
 ## What it shows
 
 Motion-graphics tour built from the **real iOS captures** in
-`../screenshots/raw/ios/` (same provenance as the store screenshots), seated
+`../screenshots/raw/ios/en/` (same provenance as the store screenshots), seated
 in the official Apple iPhone 16 Pro Max bezel on the brand sky gradient:
 
 1. Brand intro — glyph, wordmark, "THE DECENTRALIZED VPN".

@@ -12,7 +12,7 @@ re-shoot on a physical iPhone for a connected hero (see below).
 
 Captured 2026-07-22 from a **Release** build running on the **iOS 18.6 Simulator
 (iPhone 16 Pro Max)**, seated in the official Apple iPhone bezel by
-`.claude/skills/appstore-screenshots/compositor.py`. Raws live in `../raw/ios/`.
+`.claude/skills/appstore-screenshots/compositor.py`. Raws live in `../raw/ios/en/`.
 This replaces the previous Android-in-bezel placeholder set, which was **not**
 uploadable under Apple 2.3.3 / 2.3.10.
 
@@ -47,7 +47,7 @@ iPhone (Netherlands exit, elapsed time, live throughput — raw 1170×2532).
 Packet-tunnel extensions still do not run on the iOS Simulator, so any future
 connected-state re-capture must again use a physical device: run the Release
 build, connect, capture via Xcode → Devices and Simulators (or
-`xcrun devicectl`), replace `../raw/ios/connect.png`, regenerate with
+`xcrun devicectl`), replace `../raw/ios/en/connect.png`, regenerate with
 `cd .claude/skills/appstore-screenshots && python3 compositor.py --locale en`,
 and copy the output back over these files.
 

@@ -16,14 +16,14 @@
    **6.9" 1320×2868**, 6.7" 1290×2796, 6.5" 1242×2688 (`store/assets/screenshots/ios/`) — are
    now genuine iOS captures from a **Release build on the iOS 18.6 Simulator (iPhone 16 Pro
    Max)**, framed in the official Apple bezel, with the canonical 9:41 marketing status bar.
-   Raws in `store/assets/screenshots/raw/ios/`; all dimensions verified exact. Two caveats:
+   Raws in `store/assets/screenshots/raw/ios/en/`; all dimensions verified exact. Two caveats:
    - `01-connect.png` is the **disconnected** state — packet-tunnel extensions cannot run on the
      Simulator. Uploadable and truthful as-is (the "One tap. Encrypted." headline reads
      correctly against the tap-to-connect orb), but a **connected** hero frame captured on a
      physical iPhone would be materially stronger marketing.
    - **13" iPad set — DONE** (2026-07-22). Four real captures at **2064×2752** from a Release
      build on the iPad Pro 13-inch (M4) Simulator (`store/assets/screenshots/ios/ipad-13/`,
-     raws in `raw/ios-ipad/`). **Unframed** — the compositor has no iPad bezel, and Apple
+     raws in `raw/ios-ipad/en/`). **Unframed** — the compositor has no iPad bezel, and Apple
      accepts unframed screenshots at exact display resolution. Same disconnected-hero caveat as
      iPhone. This satisfies the universal-app iPad requirement.
 2. ✅ **Privacy Policy & Support pages LIVE** (blocker cleared, verified 2026-07-21).

@@ -5,7 +5,7 @@ slot, required because the app is universal, `TARGETED_DEVICE_FAMILY "1,2"`).
 
 Captured 2026-07-22 from a **Release** build on the **iPad Pro 13-inch (M4)
 Simulator**, at the exact **2064×2752** the 13" slot requires. Raws in
-`../../raw/ios-ipad/`.
+`../../raw/ios-ipad/en/`.
 
 ## Unframed — on purpose
 

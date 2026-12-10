@@ -34,7 +34,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--locale", required=True,
-        help="Curated locale code (e.g. en) or 'all' for all curated locales",
+        help="Locale code (e.g. en) or 'all' for every locale whose store listing "
+             "(store/listings/<lc>.json) has a block for this store",
     )
     parser.add_argument(
         "--only", nargs="+",
@@ -47,7 +48,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--raw-dir", type=Path, default=DEFAULT_RAW_DIR,
-        help=f"Directory containing raw screenshots (default: {DEFAULT_RAW_DIR})",
+        help="Root of the per-locale raw dirs; raws are read from "
+             f"<raw-dir>/<locale>/ (default: {DEFAULT_RAW_DIR})",
     )
     parser.add_argument(
         "--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR,
@@ -70,6 +72,20 @@ def process_locale(locale: str, config, args: argparse.Namespace) -> list[dict]:
 
     keys = args.only or [s.key for s in config.screens]
     entries = []
+    raw_dir = args.raw_dir / locale
+
+    # Fail before rendering anything, naming every raw that is missing.
+    if not args.dry_run:
+        missing = [
+            raw_dir / s.raw_filename
+            for s in config.screens
+            if s.key in keys
+            and (args.layout or s.layout) != "brand"
+            and not (raw_dir / s.raw_filename).exists()
+        ]
+        if missing:
+            names = "\n".join(f"  {m}" for m in missing)
+            raise SystemExit(f"ERROR: missing raw screenshot(s) for '{locale}':\n{names}")
 
     print(f"\n{'=' * 60}")
     print(f"Locale: {locale} | Store: {STORE}")
@@ -80,7 +96,7 @@ def process_locale(locale: str, config, args: argparse.Namespace) -> list[dict]:
             continue
 
         layout = args.layout or screen.layout
-        raw_path = args.raw_dir / screen.raw_filename
+        raw_path = raw_dir / screen.raw_filename
 
         print(f"\n[{screen.order}/{len(config.screens)}] {screen.key} [{layout}]")
 
@@ -93,10 +109,6 @@ def process_locale(locale: str, config, args: argparse.Namespace) -> list[dict]:
 
         screenshot = None
         if layout != "brand":
-            if not raw_path.exists():
-                print(f"  WARNING: Raw screenshot not found: {raw_path}", file=sys.stderr)
-                print(f"  Skipping {screen.key}")
-                continue
             screenshot = Image.open(raw_path).convert("RGB")
             screenshot = apply_retouch(screen.key, screenshot)
 
@@ -124,7 +136,7 @@ def main():
     if args.locale == "all":
         locales = list_curated_locales()
         if not locales:
-            print("ERROR: No curated locale files found", file=sys.stderr)
+            print("ERROR: no store/listings/*.json with a block for this store", file=sys.stderr)
             sys.exit(1)
         print(f"Processing {len(locales)} locale(s): {', '.join(locales)}")
     else:

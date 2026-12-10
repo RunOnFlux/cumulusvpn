@@ -34,7 +34,7 @@
    store binary *cannot* be remotely flipped) was **deferred** — "for now" compliance rests on
    the KV value. Revisit that gate before scaling distribution.
 3. ✅ **Phone screenshots done** (blocker cleared). 5 real Pixel-6-Pro captures at 1080×2160
-   (2:1) in `store/assets/screenshots/android/` (01-connect…05-brand), raws in `raw/android/`.
+   (2:1) in `store/assets/screenshots/android/` (01-connect…05-brand), raws in `raw/android/en/`.
    Meets Play's ≥2-phone requirement. ⬜ Tablet (7"/10") screenshots still optional — add to
    avoid the "not optimized for tablets" flag. ⚠️ Note: frame 03 shows the tier line — with crypto
    now OFF the app won't render the pay UI; still, never add a screenshot depicting it (guardrail #2).

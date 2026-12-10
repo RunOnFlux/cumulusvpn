@@ -1,15 +1,15 @@
-"""Copy resolution from curated locale YAMLs.
+"""Copy resolution from the per-locale store listings.
 
-The source skill's auto-translate fallbacks were removed with the multi-locale
-machinery: a locale renders only if config/locales/<locale>.yaml exists and
-covers the screen key. Anything else is a hard, named error — never silent
-fallback copy.
+Captions live in store/listings/<locale>.json under "screenshots". There is no
+auto-translate and no fallback copy: a locale renders only if its listing has a
+store block for this skill's store and covers the screen key. Anything else is
+a hard, named error.
 """
 
 from pathlib import Path
 from typing import Optional
 
-from .config import ScreenCopy, load_locale
+from .config import STORE_BLOCK, ScreenCopy, load_locale
 
 
 def resolve_copy(
@@ -17,15 +17,17 @@ def resolve_copy(
     locale: str,
     screenshot_path: Optional[Path] = None,
 ) -> ScreenCopy:
-    """Resolve copy for a screen from the curated locale file."""
+    """Resolve copy for a screen from the locale's store listing."""
     locale_config = load_locale(locale)
     if locale_config is None:
         raise SystemExit(
-            f"ERROR: no curated copy for locale '{locale}' — "
-            f"create config/locales/{locale}.yaml"
+            f"ERROR: no '{STORE_BLOCK}' listing for locale '{locale}' — "
+            f"expected store/listings/{locale}.json with a non-null "
+            f"'{STORE_BLOCK}' block"
         )
     if screen_key not in locale_config.screens:
         raise SystemExit(
-            f"ERROR: screen '{screen_key}' missing from config/locales/{locale}.yaml"
+            f"ERROR: screen '{screen_key}' missing from "
+            f"store/listings/{locale}.json (screenshots block)"
         )
     return locale_config.screens[screen_key]

@@ -4,9 +4,17 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+import json
+
 import yaml
 
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
+REPO_ROOT = Path(__file__).resolve().parents[4]
+# Captions live in the per-locale store listings (store/listings/<lc>.json,
+# "screenshots" block). A locale belongs to this skill's store when its listing
+# has a non-null "appStore" block.
+LISTINGS_DIR = REPO_ROOT / "store" / "listings"
+STORE_BLOCK = "appStore"
 VALID_LAYOUTS = {"hero", "brand"}
 VALID_STORES = {"apple", "google", "both"}
 
@@ -37,7 +45,6 @@ class ScreenCopy:
 @dataclass
 class LocaleConfig:
     locale: str
-    curated: bool
     screens: dict[str, ScreenCopy] = field(default_factory=dict)
 
 
@@ -102,32 +109,44 @@ def load_devices(path: Optional[Path] = None) -> tuple[dict[str, list[DeviceSpec
     return stores, master
 
 
-def load_locale(locale: str, config_dir: Optional[Path] = None) -> Optional[LocaleConfig]:
-    config_dir = config_dir or CONFIG_DIR
-    locale_path = config_dir / "locales" / f"{locale}.yaml"
-    if not locale_path.exists():
+def _read_listing(locale: str, listings_dir: Path) -> Optional[dict]:
+    path = listings_dir / f"{locale}.json"
+    if not path.exists():
         return None
-    with open(locale_path) as f:
-        data = yaml.safe_load(f)
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_locale(locale: str, listings_dir: Optional[Path] = None) -> Optional[LocaleConfig]:
+    """Load a locale's screenshot captions from store/listings/<locale>.json.
+
+    Returns None when the listing file does not exist or has no store block
+    for this skill's store (e.g. appStore is null for fa and sw).
+    """
+    listings_dir = listings_dir or LISTINGS_DIR
+    data = _read_listing(locale, listings_dir)
+    if data is None or not data.get(STORE_BLOCK):
+        return None
     screens = {}
-    for key, copy_data in data.get("screens", {}).items():
+    for key, copy_data in data.get("screenshots", {}).items():
         screens[key] = ScreenCopy(
             label=copy_data["label"],
             headline=copy_data["headline"],
         )
-    return LocaleConfig(
-        locale=data["locale"],
-        curated=data.get("curated", False),
-        screens=screens,
-    )
+    return LocaleConfig(locale=data["locale"], screens=screens)
 
 
-def list_curated_locales(config_dir: Optional[Path] = None) -> list[str]:
-    config_dir = config_dir or CONFIG_DIR
-    locales_dir = config_dir / "locales"
-    if not locales_dir.exists():
+def list_curated_locales(listings_dir: Optional[Path] = None) -> list[str]:
+    """Locales whose listing carries a store block for this skill's store."""
+    listings_dir = listings_dir or LISTINGS_DIR
+    if not listings_dir.exists():
         return []
-    return [f.stem for f in sorted(locales_dir.glob("*.yaml"))]
+    locales = []
+    for f in sorted(listings_dir.glob("*.json")):
+        data = _read_listing(f.stem, listings_dir)
+        if data and data.get(STORE_BLOCK):
+            locales.append(f.stem)
+    return locales
 
 
 def load_compositor_config() -> CompositorConfig:
