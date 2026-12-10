@@ -153,7 +153,9 @@ describe('store listings: set of files', () => {
   });
 
   // Switched on in Task 4, when all 25 translations exist.
-  it.todo('has a file for every supported locale');
+  it('has a file for every supported locale', () => {
+    expect(files.map((f) => f.replace(/\.json$/, '')).sort()).toEqual([...SUPPORTED_LOCALES].sort());
+  });
 });
 
 describe('freeWord (from the app catalog)', () => {
@@ -277,7 +279,10 @@ describe.each<string>(files)('store listing %s', (file) => {
   it('upper-cases labels where the script has case', () => {
     for (const key of PLAY_SCREENS) {
       const { label } = caption(key);
-      expect({ key, label }).toEqual({ key, label: label.toLocaleUpperCase(locale) });
+      // Locale rules (Turkish İ) or plain upper case: Latin product terms like
+      // KILL SWITCH stay as the app writes them, not KİLL SWİTCH.
+      const upper = [label.toLocaleUpperCase(locale), label.toUpperCase()];
+      expect({ key, upper: upper.includes(label) }).toEqual({ key, upper: true });
     }
   });
 

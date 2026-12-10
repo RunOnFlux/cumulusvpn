@@ -1,0 +1,53 @@
+{
+  "locale": "id",
+  "play": {
+    "code": "id",
+    "title": "CumulusVPN: VPN Aman Tanpa Log",
+    "shortDescription": "Cumulus VPN: tetap privat di jaringan mana pun. Tanpa daftar, tanpa log, gratis.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) menjaga aktivitas online Anda tetap privat tanpa menanyakan siapa Anda. Tanpa akun, tanpa log aktivitas, cukup sekali ketuk untuk terhubung.\n\nTETAP PRIVAT DI JARINGAN MANA PUN\nWi-Fi publik di kafe, hotel, atau bandara bisa dipantau oleh siapa pun yang mengelolanya. CumulusVPN mengenkripsi koneksi Anda dengan WireGuard, sehingga jaringan yang Anda pakai dan penyedia internet Anda tidak bisa melihat situs apa saja yang Anda kunjungi. Ketuk sekali untuk terhubung. Jika koneksi terputus, aplikasi akan menyambung kembali dengan sendirinya.\n\nPAKAI TANPA MEMBERI TAHU SIAPA ANDA\nTidak perlu daftar, email, kata sandi, atau nomor telepon. Aplikasi membuat kunci privat di perangkat Anda, dan kunci itulah satu-satunya identitas Anda. Kunci ini tidak pernah dikirim ke kami atau ke server VPN mana pun. Cadangan terenkripsi di Block Store Android akan memulihkannya saat Anda menginstal ulang. Cadangan ini aktif secara default dan bisa Anda matikan di Pengaturan.\n\nTIDAK ADA LOG AKTIVITAS\nKami tidak mencatat situs yang Anda kunjungi, kueri DNS, lalu lintas, atau riwayat koneksi Anda. Server hanya menyimpan status perutean yang diperlukan, di memori, dan semuanya terhapus saat server dimulai ulang. Tidak ada basis data aktivitas yang bisa bocor, dijual, atau diserahkan ke pihak lain.\n\nGRATIS, SELAMA YANG ANDA MAU\nPaket gratis tidak butuh masa uji coba, kartu, atau akun, dan tidak pernah kedaluwarsa. Kecepatannya dibatasi 100 KB/s, dan aplikasi menampilkan batas itu di layar utamanya.\n\nPILIH DARI MANA ANDA TERLIHAT ONLINE\nPilih negara, atau biarkan aplikasi memilih server terdekat yang paling tidak sibuk. Anda bisa melihat waktu respons dan beban setiap server sebelum terhubung.\n\nTAK ADA LALU LINTAS TERBUKA SAAT VPN PUTUS\nAktifkan kill switch, dan aplikasi akan memblokir semua lalu lintas sampai VPN tersambung lagi.\n\nPRIVASI EKSTRA SAAT DIBUTUHKAN\nMulti-hop mengalirkan lalu lintas Anda melalui dua server, sehingga tidak ada satu server pun yang tahu sekaligus siapa Anda dan ke mana Anda pergi. Mode ini lebih lambat, aplikasi memberi tahu seberapa lambat, dan secara default nonaktif.\n\nKONTROL LEBIH BANYAK\n- Pilih sendiri penyedia DNS Anda, termasuk yang memblokir pelacak atau situs berbahaya yang sudah dikenal.\n- Mode siluman menyamarkan lalu lintas VPN di jaringan yang berusaha memblokir VPN. Lebih lambat.\n- Split tunneling (Premium): pilih aplikasi atau alamat mana yang memakai VPN.\n- Aplikasi mengikuti bahasa perangkat Anda: 26 bahasa.\n\nSERVER DIKELOLA OPERATOR INDEPENDEN\nServer CumulusVPN berjalan sebagai aplikasi di cloud terdesentralisasi Flux, pada node ber-IP statis yang dikelola operator independen. Server ini tidak berada di pusat data milik satu perusahaan, dan tidak pernah berjalan di perangkat pengguna lain.\n\nAPA YANG BISA DAN TIDAK BISA DILAKUKAN VPN\nCumulusVPN melindungi Anda dari pengintaian di jaringan lokal dan dari pencatatan oleh penyedia internet Anda, serta memungkinkan Anda terhubung melalui negara lain. Ini bukan perangkat lunak anonimitas seperti Tor, dan situs tempat Anda login tetap tahu siapa Anda.\n\nPREMIUM, JIKA ANDA MAU\nPremium memberi kecepatan penuh di semua server dan membuka split tunneling. Ini langganan opsional: $1.99/bulan atau $14.99/tahun, ditagih melalui Google Play. Batalkan kapan saja di langganan Play Anda. Anda tidak pernah perlu membeli apa pun untuk memakai VPN. Premium terikat pada kunci Anda, bukan pada akun: simpan kunci pemulihan Anda (di Pengaturan) untuk memulihkan Premium setelah instal ulang atau di ponsel baru.\n\nDidukung oleh Flux Cloud.\n\nIzin: CumulusVPN memakai VpnService Android untuk membuat terowongan terenkripsi. Hanya itu kemampuan sensitif yang dibutuhkannya. Aplikasi ini tidak meminta akses ke lokasi, kontak, kamera, mikrofon, atau penyimpanan Anda.\n\nWireGuard adalah merek dagang terdaftar milik Jason A. Donenfeld.",
+    "whatsNew": "Kini CumulusVPN hadir dalam bahasa Anda. Aplikasi tersedia dalam 26 bahasa dan mengikuti bahasa ponsel Anda (atau pengaturan bahasa per aplikasi)."
+  },
+  "appStore": {
+    "code": "id",
+    "name": "CumulusVPN",
+    "subtitle": "Tetap privat. Tanpa daftar.",
+    "promotionalText": "Tetap privat di Wi-Fi publik, di rumah, dan saat bepergian. Tanpa daftar dan tanpa log aktivitas: buka aplikasi, ketuk sekali, dan koneksi Anda terenkripsi.",
+    "keywords": "vpn,cumulus,wireguard,flux,aman,proxy,wifi,privasi,enkripsi,kill switch,multi hop,no log,keamanan",
+    "description": "CumulusVPN menjaga aktivitas online Anda tetap privat tanpa menanyakan siapa Anda. Tanpa akun, tanpa log aktivitas, cukup sekali ketuk untuk terhubung.\n\nTETAP PRIVAT DI JARINGAN MANA PUN\nWi-Fi publik di kafe, hotel, atau bandara bisa dipantau oleh siapa pun yang mengelolanya. CumulusVPN mengenkripsi koneksi Anda dengan WireGuard, sehingga jaringan yang Anda pakai dan penyedia internet Anda tidak bisa melihat situs apa saja yang Anda kunjungi. Ketuk sekali untuk terhubung. Jika koneksi terputus, aplikasi akan menyambung kembali dengan sendirinya.\n\nPAKAI TANPA MEMBERI TAHU SIAPA ANDA\nTidak perlu daftar, email, kata sandi, atau nomor telepon. Aplikasi membuat kunci privat di perangkat Anda, dan kunci itulah satu-satunya identitas Anda. Kunci ini tidak pernah dikirim ke kami atau ke server VPN mana pun. Salinan terenkripsi di Keychain iPhone Anda akan memulihkannya saat Anda menginstal ulang. Cadangan ini aktif secara default dan bisa Anda matikan di Pengaturan.\n\nTIDAK ADA LOG AKTIVITAS\nKami tidak mencatat situs yang Anda kunjungi, kueri DNS, lalu lintas, atau riwayat koneksi Anda. Server hanya menyimpan status perutean yang diperlukan, di memori, dan semuanya terhapus saat server dimulai ulang. Tidak ada basis data aktivitas yang bisa bocor, dijual, atau diserahkan ke pihak lain.\n\nGRATIS, SELAMA YANG ANDA MAU\nPaket gratis tidak butuh masa uji coba, kartu, atau akun, dan tidak pernah kedaluwarsa. Kecepatannya dibatasi 100 KB/s, dan aplikasi menampilkan batas itu di layar utamanya.\n\nPILIH DARI MANA ANDA TERLIHAT ONLINE\nPilih negara, atau biarkan aplikasi memilih server terdekat yang paling tidak sibuk. Anda bisa melihat waktu respons dan beban setiap server sebelum terhubung.\n\nTAK ADA LALU LINTAS TERBUKA SAAT VPN PUTUS\nAktifkan kill switch, dan aplikasi akan memblokir semua lalu lintas sampai VPN tersambung lagi.\n\nPRIVASI EKSTRA SAAT DIBUTUHKAN\nMulti-hop mengalirkan lalu lintas Anda melalui dua server, sehingga tidak ada satu server pun yang tahu sekaligus siapa Anda dan ke mana Anda pergi. Mode ini lebih lambat, aplikasi memberi tahu seberapa lambat, dan secara default nonaktif.\n\nKONTROL LEBIH BANYAK\n- Pilih sendiri penyedia DNS Anda, termasuk yang memblokir pelacak atau situs berbahaya yang sudah dikenal.\n- Mode siluman menyamarkan lalu lintas VPN di jaringan yang berusaha memblokir VPN. Lebih lambat.\n- Aplikasi mengikuti bahasa perangkat Anda: 26 bahasa.\n\nSERVER DIKELOLA OPERATOR INDEPENDEN\nServer CumulusVPN berjalan sebagai aplikasi di cloud terdesentralisasi Flux, pada node ber-IP statis yang dikelola operator independen. Server ini tidak berada di pusat data milik satu perusahaan, dan tidak pernah berjalan di perangkat pengguna lain.\n\nAPA YANG BISA DAN TIDAK BISA DILAKUKAN VPN\nCumulusVPN melindungi Anda dari pengintaian di jaringan lokal dan dari pencatatan oleh penyedia internet Anda, serta memungkinkan Anda terhubung melalui negara lain. Ini bukan perangkat lunak anonimitas seperti Tor, dan situs tempat Anda login tetap tahu siapa Anda.\n\nPREMIUM, JIKA ANDA MAU\nPremium memberi kecepatan penuh di semua server. Ini langganan opsional yang diperpanjang otomatis: Premium Monthly (bulanan) seharga $1.99/bulan, atau Premium Annual (tahunan) seharga $14.99/tahun. Jika Anda tidak berlangganan, paket gratis tidak pernah kedaluwarsa. Batalkan kapan saja di langganan App Store Anda. Premium terikat pada kunci Anda, bukan pada akun: simpan kunci pemulihan Anda (di Pengaturan) untuk memulihkan Premium setelah instal ulang atau di iPhone baru.\n\nKetentuan Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nKebijakan Privasi: https://cumulusvpn.com/privacy\n\nDibuat oleh tim Flux. Didukung oleh Flux Cloud.\n\nWireGuard adalah merek dagang terdaftar milik Jason A. Donenfeld.",
+    "whatsNew": "Kini CumulusVPN hadir dalam bahasa Anda. Aplikasi tersedia dalam 26 bahasa dan mengikuti bahasa iPhone Anda (atau pengaturan bahasa per aplikasi)."
+  },
+  "screenshots": {
+    "connect": {
+      "label": "VPN PRIVAT",
+      "headline": "Sekali ketuk,\nAnda terlindungi."
+    },
+    "privacy": {
+      "label": "TANPA LOG",
+      "headline": "Kami tak pernah\ntanya siapa Anda."
+    },
+    "countries": {
+      "label": "NEGARA",
+      "headline": "Pilih dari mana\nAnda terlihat online."
+    },
+    "tier": {
+      "label": "PAKET GRATIS",
+      "headline": "Gratis, dengan batas\nkecepatan yang jelas."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "Koneksi putus?\nLalu lintas berhenti."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "Tak ada satu server\nyang melihat semuanya."
+    },
+    "dns": {
+      "label": "DNS PRIVAT",
+      "headline": "Blokir pelacak\nlewat satu pengaturan."
+    },
+    "brand": {
+      "label": "TERDESENTRALISASI",
+      "headline": "Tak ada satu perusahaan\nyang mengelola server."
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "locale": "da",
+  "play": {
+    "code": "da-DK",
+    "title": "CumulusVPN: VPN uden logs",
+    "shortDescription": "Cumulus VPN: privat på alle netværk. Ingen tilmelding, ingen logs, gratis.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) holder det, du laver online, privat – uden at spørge, hvem du er. Ingen konto, ingen aktivitetslogs, forbind med ét tryk.\n\nPRIVAT PÅ ALLE NETVÆRK\nOffentligt wi-fi på caféen, hotellet eller i lufthavnen kan overvåges af den, der driver det. CumulusVPN krypterer din forbindelse med WireGuard, så hverken netværket, du er på, eller din internetudbyder kan se, hvilke sider du besøger. Ét tryk, og du er forbundet. Hvis forbindelsen falder ud, genopretter appen den af sig selv.\n\nBRUG DEN UDEN AT FORTÆLLE OS, HVEM DU ER\nIngen tilmelding, ingen e-mail, ingen adgangskode og intet telefonnummer. Appen opretter en privat nøgle på din enhed, og den nøgle er din eneste identitet. Den sendes aldrig til os eller til nogen VPN-server. En krypteret sikkerhedskopi i Androids Block Store henter den tilbage, når du geninstallerer. Sikkerhedskopien er slået til som standard, og du kan slå den fra under Indstillinger.\n\nINGEN LOGS OVER DET, DU GØR\nVi gemmer ikke, hvilke sider du besøger, dine DNS-opslag, din trafik eller din forbindelseshistorik. Serverne holder kun de routingdata, de har brug for, i hukommelsen, og de slettes, når serveren genstarter. Der findes ingen aktivitetsdatabase, der kan lække, sælges eller udleveres.\n\nGRATIS, SÅ LÆNGE DU VIL\nGratisversionen kræver ingen prøveperiode, intet betalingskort og ingen konto, og den udløber ikke. Den er begrænset til 100 KB/s, og appen viser grænsen på sin hovedskærm.\n\nVÆLG, HVOR DU DUKKER OP ONLINE\nVælg et land, eller lad appen vælge den nærmeste og mindst belastede server. Du ser hver servers svartid og belastning, før du forbinder.\n\nINGEN UBESKYTTET TRAFIK, HVIS VPN’EN FALDER UD\nSlå kill switch til, og appen blokerer al trafik, indtil VPN’en er tilbage.\n\nEKSTRA PRIVATLIV, NÅR DU HAR BRUG FOR DET\nMulti-hop sender din trafik gennem to servere, så ingen enkelt server ser både, hvem du er, og hvor du skal hen. Det er langsommere, appen viser hvor meget, og det er slået fra som standard.\n\nMERE KONTROL\n- Vælg din DNS-udbyder, også nogle, der blokerer trackere eller kendte skadelige websteder.\n- Stealth-tilstand skjuler VPN-trafik på netværk, der forsøger at blokere VPN’er. Den er langsommere.\n- Split tunneling (Premium): vælg, hvilke apps eller adresser der bruger VPN’en.\n- Appen følger din enheds sprog: 26 sprog.\n\nSERVERE DREVET AF UAFHÆNGIGE OPERATØRER\nCumulusVPN’s servere kører som apps i Flux’ decentrale cloud på noder med faste IP-adresser, som drives af uafhængige operatører. De står ikke i ét firmas datacenter, og de kører aldrig på andre brugeres enheder.\n\nHVAD EN VPN KAN, OG HVAD DEN IKKE KAN\nCumulusVPN beskytter dig mod snagen på lokale netværk og mod logning hos din internetudbyder, og den lader dig forbinde via et andet land. Det er ikke anonymiseringssoftware som Tor, og websteder, du logger ind på, ved stadig, hvem du er.\n\nPREMIUM, HVIS DU VIL\nPremium giver dig fuld hastighed på alle servere og låser op for split tunneling. Det er et valgfrit abonnement: $1.99/md. eller $14.99/år, opkrævet via Google Play. Du kan opsige når som helst under dine abonnementer i Play. Du behøver aldrig købe noget for at bruge VPN’en. Premium hører til din nøgle, ikke til en konto: Gem din gendannelsesnøgle (under Indstillinger) for at få Premium tilbage efter en geninstallation eller på en ny telefon.\n\nDrevet af Flux Cloud.\n\nTilladelser: CumulusVPN bruger Androids VpnService til at oprette den krypterede tunnel. Det er den eneste følsomme funktion, appen har brug for. Den beder ikke om adgang til din placering, dine kontakter, dit kamera, din mikrofon eller dit lager.\n\nWireGuard er et registreret varemærke tilhørende Jason A. Donenfeld.",
+    "whatsNew": "Brug CumulusVPN på dit eget sprog. Appen findes nu på 26 sprog og følger din telefons sprog (eller sprogindstillingen for den enkelte app)."
+  },
+  "appStore": {
+    "code": "da",
+    "name": "CumulusVPN",
+    "subtitle": "Surf privat. Uden tilmelding.",
+    "promotionalText": "Hold dig privat på offentligt wi-fi, derhjemme og på rejsen. Ingen tilmelding og ingen aktivitetslogs: Åbn appen, tryk én gang, og din forbindelse er krypteret.",
+    "keywords": "vpn,cumulus,wireguard,flux,sikker,privatliv,no log,logs,wifi,proxy,kill switch,multi hop,decentral",
+    "description": "CumulusVPN holder det, du laver online, privat – uden at spørge, hvem du er. Ingen konto, ingen aktivitetslogs, forbind med ét tryk.\n\nPRIVAT PÅ ALLE NETVÆRK\nOffentligt wi-fi på caféen, hotellet eller i lufthavnen kan overvåges af den, der driver det. CumulusVPN krypterer din forbindelse med WireGuard, så hverken netværket, du er på, eller din internetudbyder kan se, hvilke sider du besøger. Ét tryk, og du er forbundet. Hvis forbindelsen falder ud, genopretter appen den af sig selv.\n\nBRUG DEN UDEN AT FORTÆLLE OS, HVEM DU ER\nIngen tilmelding, ingen e-mail, ingen adgangskode og intet telefonnummer. Appen opretter en privat nøgle på din enhed, og den nøgle er din eneste identitet. Den sendes aldrig til os eller til nogen VPN-server. En krypteret kopi i din iPhones Keychain (nøglering) henter den tilbage, når du geninstallerer. Sikkerhedskopien er slået til som standard, og du kan slå den fra under Indstillinger.\n\nINGEN LOGS OVER DET, DU GØR\nVi gemmer ikke, hvilke sider du besøger, dine DNS-opslag, din trafik eller din forbindelseshistorik. Serverne holder kun de routingdata, de har brug for, i hukommelsen, og de slettes, når serveren genstarter. Der findes ingen aktivitetsdatabase, der kan lække, sælges eller udleveres.\n\nGRATIS, SÅ LÆNGE DU VIL\nGratisversionen kræver ingen prøveperiode, intet betalingskort og ingen konto, og den udløber ikke. Den er begrænset til 100 KB/s, og appen viser grænsen på sin hovedskærm.\n\nVÆLG, HVOR DU DUKKER OP ONLINE\nVælg et land, eller lad appen vælge den nærmeste og mindst belastede server. Du ser hver servers svartid og belastning, før du forbinder.\n\nINGEN UBESKYTTET TRAFIK, HVIS VPN’EN FALDER UD\nSlå kill switch til, og appen blokerer al trafik, indtil VPN’en er tilbage.\n\nEKSTRA PRIVATLIV, NÅR DU HAR BRUG FOR DET\nMulti-hop sender din trafik gennem to servere, så ingen enkelt server ser både, hvem du er, og hvor du skal hen. Det er langsommere, appen viser hvor meget, og det er slået fra som standard.\n\nMERE KONTROL\n- Vælg din DNS-udbyder, også nogle, der blokerer trackere eller kendte skadelige websteder.\n- Stealth-tilstand skjuler VPN-trafik på netværk, der forsøger at blokere VPN’er. Den er langsommere.\n- Appen følger din enheds sprog: 26 sprog.\n\nSERVERE DREVET AF UAFHÆNGIGE OPERATØRER\nCumulusVPN’s servere kører som apps i Flux’ decentrale cloud på noder med faste IP-adresser, som drives af uafhængige operatører. De står ikke i ét firmas datacenter, og de kører aldrig på andre brugeres enheder.\n\nHVAD EN VPN KAN, OG HVAD DEN IKKE KAN\nCumulusVPN beskytter dig mod snagen på lokale netværk og mod logning hos din internetudbyder, og den lader dig forbinde via et andet land. Det er ikke anonymiseringssoftware som Tor, og websteder, du logger ind på, ved stadig, hvem du er.\n\nPREMIUM, HVIS DU VIL\nPremium giver dig fuld hastighed på alle servere. Det er et valgfrit abonnement, der fornyes automatisk: Premium Monthly til $1.99/md. eller Premium Annual til $14.99/år. Springer du det over, udløber gratisversionen aldrig. Du kan opsige når som helst under dine abonnementer i App Store. Premium hører til din nøgle, ikke til en konto: Gem din gendannelsesnøgle (under Indstillinger) for at få Premium tilbage efter en geninstallation eller på en ny iPhone.\n\nBrugsvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivatlivspolitik: https://cumulusvpn.com/privacy\n\nUdviklet af Flux-teamet. Drevet af Flux Cloud.\n\nWireGuard er et registreret varemærke tilhørende Jason A. Donenfeld.",
+    "whatsNew": "Brug CumulusVPN på dit eget sprog. Appen findes nu på 26 sprog og følger din iPhones sprog (eller sprogindstillingen for den enkelte app)."
+  },
+  "screenshots": {
+    "connect": {
+      "label": "PRIVAT VPN",
+      "headline": "Ét tryk, og\ndu er beskyttet."
+    },
+    "privacy": {
+      "label": "INGEN LOGS",
+      "headline": "Vi spørger aldrig,\nhvem du er."
+    },
+    "countries": {
+      "label": "LANDE",
+      "headline": "Vælg, hvor du\ndukker op online."
+    },
+    "tier": {
+      "label": "GRATISVERSION",
+      "headline": "Gratis, med én klar\nhastighedsgrænse."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "Falder VPN’en ud?\nSå stopper trafikken."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "Ingen enkelt server\nser det hele."
+    },
+    "dns": {
+      "label": "PRIVAT DNS",
+      "headline": "Bloker trackere\nmed én indstilling."
+    },
+    "brand": {
+      "label": "DECENTRAL",
+      "headline": "Intet enkelt firma\ndriver serverne."
+    }
+  }
+}
