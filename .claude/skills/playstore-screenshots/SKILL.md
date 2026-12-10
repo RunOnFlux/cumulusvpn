@@ -13,7 +13,45 @@ on the app's sky gradient — visual parity with the App Store set.
 > App Store screenshots use a **separate** skill: `appstore-screenshots`
 > (iOS Simulator, official iPhone bezel, Apple sizes). Do not mix the two.
 
-## Capture the raws (Android emulator)
+## Capture (scripted, all locales)
+
+`capture/capture-android.sh` drives the installed release build over adb and
+writes every raw for every app locale:
+
+```bash
+S=.claude/skills/playstore-screenshots/capture/capture-android.sh
+$S --serial <phone serial> --set phone  --locales "de ar ja"   # spot-check first
+$S --serial <phone serial> --set phone  --locales all
+$S --serial emulator-5554   --set tablet --locales all
+```
+
+- Output: `raw/android/<lc>/<key>.png` (phone) or `raw/android-tablet/<lc>/<key>.png`
+  (tablet); `--out` overrides the root, `--keys` limits the screens.
+- Per locale it sets the per-app locale (`cmd locale set-app-locales`; `pt` →
+  `pt-BR`, `zh` → `zh-Hans`), relaunches, and stops unless the Connect screen
+  shows that locale's own strings. Elements are found in `uiautomator dump` by
+  the catalog strings (`capture/strings.mjs` reads
+  `clients/mobile/src/i18n/locales/<lc>.ts`), so RTL layouts need nothing special.
+- States: `tier` Settings top; `killswitch` kill switch on, "Connection" header
+  at the top; `dns` AdGuard DNS selected, "DNS" header at the top, disconnected;
+  `privacy` Settings → "What data we collect"; `countries` picker; `connect`
+  connected, Fast; `multihop` connected, Multi-hop → Max privacy.
+- Demo-mode status bar (09:41, full wifi/battery) is set before and cleared
+  after. Some phones (Pixel 6 Pro) ignore the "hide notification icons" demo
+  command, so on `--set phone` `capture/maskbar.py` (needs Pillow) paints the
+  strip between the clock and the wifi icon with the screen colour. On exit (also on error) it restores the app
+  locale to the system default and the kill switch, DNS choice and route style
+  read before the run, and disconnects. The device must be unlocked; it never
+  taps a purchase button.
+- The first run on a fresh install is handled (disclosure Continue, VPN consent,
+  notification prompt denied). `CAPTURE_DEBUG_DIR=<dir>` keeps a screenshot of
+  the screen where the script gave up.
+- Needs adb, python3 (+ Pillow for the phone set) and Node 22.18+ (strips
+  TypeScript types natively).
+- Look at a few raws before composing: language, state, status bar, nothing
+  personal on screen.
+
+## Capture the raws (Android emulator, by hand)
 
 `VpnService` works on the emulator, so connected-state frames CAN be captured
 there (unlike the iOS Simulator). Use a release build — no dev chrome (metro
