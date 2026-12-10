@@ -120,6 +120,14 @@ const APP_STORE_CODES: Partial<Record<Locale, string>> = {
 /** Characters as a store counts them: code points. */
 const len = (s: string): number => [...s].length;
 
+/** The trademark line closes the text: the last blank-line separated paragraph. */
+const lastParagraph = (text: string): string =>
+  text
+    .trim()
+    .split(/\n\s*\n/)
+    .pop()
+    ?.trim() ?? '';
+
 const KEYWORDS = /^[^,\s][^,]*(,[^,\s][^,]*)*$/;
 
 const files = fs.existsSync(LISTINGS_DIR)
@@ -226,12 +234,12 @@ describe.each<string>(files)('store listing %s', (file) => {
     expect(tokens.filter((t, i) => tokens.indexOf(t) !== i)).toEqual([]);
   });
 
-  it('carries the brand in the title and name, and the WireGuard line in both descriptions', () => {
+  it('carries the brand in the title and name, and the WireGuard trademark line closing both descriptions', () => {
     expect(play.title).toContain('CumulusVPN');
-    expect(play.fullDescription).toContain('WireGuard');
+    expect(lastParagraph(play.fullDescription)).toContain('WireGuard');
     if (appStore) {
       expect(appStore.name).toContain('CumulusVPN');
-      expect(appStore.description).toContain('WireGuard');
+      expect(lastParagraph(appStore.description)).toContain('WireGuard');
     }
   });
 

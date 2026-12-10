@@ -13,8 +13,9 @@
  * `IOS_BANNED` (the per-language word list, in `storeBanned.ts`) is matched on a
  * word's start (so "cryptocurrency", "Kryptowährung" and "Wallet-App" hit),
  * never inside a word, and each stem is picked so the ordinary word for
- * "encryption" in that language does not hit. Never reword English to pass: an existing, approved
- * sentence that trips a pattern goes in `IOS_ALLOWED_KEYS` with its reason.
+ * "encryption" in that language does not hit. Never reword English to pass: an
+ * existing, approved sentence that trips a pattern goes in `IOS_ALLOWED_KEYS`
+ * with its reason.
  */
 import type { Locale, Message } from '@cumulusvpn/core';
 import { IOS_BANNED } from './storeBanned';

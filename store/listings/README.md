@@ -75,13 +75,16 @@ settings, rationale) stays in `store/play/listing.md` and `store/app-store/listi
 
 - the limits above, the language codes, the keyword format, and that `appStore` is `null` exactly
   for `fa` and `sw`;
-- `CumulusVPN` in the Play title and the App Store name, and "WireGuard" in both descriptions;
+- `CumulusVPN` in the Play title and the App Store name, and the WireGuard trademark line (the last paragraph, containing "WireGuard") closing both
+  descriptions;
 - no cryptocurrency, wallet, voucher or blockchain word and no FLUX ticker in any App Store field
   or iOS caption (the per-language lists are `IOS_BANNED` in `src/i18n/storeBanned.ts`, shared with
   the app-catalog guard `storeWording.test.ts`);
 - no word for "free" (taken from the app catalog's `tier_free`), no price and no digit in iOS
   captions;
-- every screenshot key present with a non-empty label and headline.
+- every screenshot key present with a non-empty label and headline;
+- labels upper-cased where the script has case (`toLocaleUpperCase(locale)` leaves them unchanged);
+- headlines of at most two lines, none empty.
 
 Run it with `cd clients/mobile && npx jest src/i18n/storeListings`.
 
