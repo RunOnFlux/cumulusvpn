@@ -149,7 +149,8 @@ In App Store Connect → CumulusVPN → the new version:
    Functionality, not linked, not tracking); Financial Info stays No. The "Data Not Collected"
    badge is gone by design since the IAP launch. Set Privacy Policy URL.
 4. **Version page:** paste Name/Subtitle/Promo/Description/Keywords/Support URL and What's New
-   from `store/app-store/listing.md`. Upload screenshots (captured — 6.9" is the base slot; see
+   from `store/listings/en.json` (`appStore` block; other locales in `store/listings/<lc>.json`).
+   Upload screenshots (6 frames per iPhone slot; 6.9" is the base slot; see
    `store/app-store/readiness-checklist.md` §6). Screens showing the subscribe section must be
    re-captured for the IAP release.
 5. **In-app purchases:** complete `store/app-store/readiness-checklist.md` §9 — Paid
@@ -220,9 +221,11 @@ In https://play.google.com/console → Create app (Name **CumulusVPN**, App, Fre
      answer is now **Yes** — subscription via Play Billing).
    - **Content rating:** IARC questionnaire per `store/play/vpnservice-declaration.md` §2 → general.
    - Ads: **No**. Target audience: adults (not Families). Government/financial: No. News: No.
-2. **Main store listing:** paste Title/Short/Full from `store/play/listing.md`; upload
+2. **Main store listing:** paste Title/Short/Full from `store/listings/en.json` (`play` block; other locales in
+   `store/listings/<lc>.json`); upload
    `store/assets/icon/play-icon-512.png`, `store/assets/play-feature-graphic-1024x500.png`, and
-   phone screenshots (min 2 — capture from the running app; see assets-checklist).
+   phone screenshots (8-frame set in `store/assets/screenshots/android/`; tablet set in
+   `android/tablet/`).
 3. **Store settings:** Category **Tools**; In-app purchases **Yes ($1.99–$14.99)** (see
    `store/play/billing-stance.md`, revised 2026-08-09 — Play Billing adopted).
 4. **Play Billing setup:** complete `store/play/readiness-checklist.md` §9 — merchant account,
@@ -233,7 +236,7 @@ In https://play.google.com/console → Create app (Name **CumulusVPN**, App, Fre
 5. **Production → Countries/regions:** exclude the same prohibited markets as iOS
    (`store/app-store/app-review.md` §6); cross-ref docs/06.
 6. **Production → Create release:** upload `app-release.aab`, add release notes from
-   `store/play/listing.md`, review, **roll out** (start with a closed/internal test track first if
+   `store/listings/en.json` (`play.whatsNew`), review, **roll out** (start with a closed/internal test track first if
    you want a staged rollout).
 
 Play reviews VPN apps against the VpnService/VPN policy and cross-checks Data safety vs the
