@@ -520,7 +520,7 @@ def asc_wait_processed(http, shot_ids, sleep, log, tries=30) -> None:
 
 
 def asc_screenshots(http, loc_id: str, loc: AscLocale, types: dict, sleep, log) -> int:
-    sets = {s["attributes"]["displayType"]: s["id"]
+    sets = {s["attributes"]["screenshotDisplayType"]: s["id"]
             for s in get_all(http, f"/v1/appStoreVersionLocalizations/{loc_id}/appScreenshotSets")}
     done_types, uploaded = set(), 0
     for folder in ASC_FOLDERS:
@@ -533,7 +533,7 @@ def asc_screenshots(http, loc_id: str, loc: AscLocale, types: dict, sleep, log) 
         if set_id is None:
             try:
                 res = http.request("POST", "/v1/appScreenshotSets", json_body={"data": {
-                    "type": "appScreenshotSets", "attributes": {"displayType": dtype},
+                    "type": "appScreenshotSets", "attributes": {"screenshotDisplayType": dtype},
                     "relationships": {"appStoreVersionLocalization":
                                       _ref("appStoreVersionLocalizations", loc_id)}}})
             except AscError as exc:
@@ -572,6 +572,11 @@ def asc_upload(http, locales: list[AscLocale], version: str, text_only: bool,
                 http, ver_locs, loc.code, "appStoreVersionLocalizations", "appStoreVersionLocalizations",
                 {k: t[k] for k in ("description", "keywords", "promotionalText", "whatsNew")},
                 "appStoreVersion", "appStoreVersions", version_id)
+            if loc.code not in info_locs:
+                # Creating a version localization makes Apple add the matching
+                # appInfoLocalization itself, so re-read before deciding POST vs PATCH.
+                info_locs = {x["attributes"]["locale"]: x["id"] for x in
+                             get_all(http, f"/v1/appInfos/{info_id}/appInfoLocalizations")}
             _, iact = asc_upsert(
                 http, info_locs, loc.code, "appInfoLocalizations", "appInfoLocalizations",
                 {"name": t["name"], "subtitle": t["subtitle"]},

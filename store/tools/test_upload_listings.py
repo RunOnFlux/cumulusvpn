@@ -280,10 +280,10 @@ class FakeAsc:
             return {"data": d}
         if method == "GET" and url.endswith("/appScreenshotSets"):
             loc = url.split("/")[3]
-            return {"data": [{"id": sid, "attributes": {"displayType": t}}
+            return {"data": [{"id": sid, "attributes": {"screenshotDisplayType": t}}
                              for (l, t), sid in self.sets.items() if l == loc]}
         if method == "POST" and url == "/v1/appScreenshotSets":
-            t = d["attributes"]["displayType"]
+            t = d["attributes"]["screenshotDisplayType"]
             if t in self.reject_types:
                 raise ul.AscError(409, "display type not accepted")
             loc = d["relationships"]["appStoreVersionLocalization"]["data"]["id"]
@@ -357,7 +357,7 @@ def test_asc_screenshots_reorder_checksum_and_display_types(src):
     created = [(u, b) for m, u, b in fake.calls if m == "POST" and u == "/v1/appScreenshots"]
     # 2 locales x 3 active display types x 2 files; 6.7 folder is skipped (same type as 6.9)
     assert len(created) == 12
-    types = {b["data"]["attributes"]["displayType"] for m, u, b in fake.calls if u == "/v1/appScreenshotSets"
+    types = {b["data"]["attributes"]["screenshotDisplayType"] for m, u, b in fake.calls if u == "/v1/appScreenshotSets"
              and m == "POST"}
     assert types == {"APP_IPHONE_67", "APP_IPHONE_65", "APP_IPAD_PRO_3GEN_129"}
     # reorder call carries ids in filename order (01-a created before 02-b)
@@ -386,7 +386,7 @@ def test_asc_reuploads_idempotently_by_deleting_existing_shots(src):
     # existing set reused, not recreated
     assert not any(m == "POST" and u == "/v1/appScreenshotSets" and
                    b["data"]["relationships"]["appStoreVersionLocalization"]["data"]["id"] == "vl-de-DE" and
-                   b["data"]["attributes"]["displayType"] == "APP_IPHONE_67" for m, u, b in fake.calls)
+                   b["data"]["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67" for m, u, b in fake.calls)
 
 
 def test_asc_rejected_display_type_is_skipped_not_fatal(src):
