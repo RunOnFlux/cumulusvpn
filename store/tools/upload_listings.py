@@ -346,7 +346,8 @@ def play_upload(service, locales: list[PlayLocale], text_only: bool, media_facto
         except Exception as exc:  # best effort
             log(f"play: could not delete edit {edit_id}: {exc}")
         raise
-    log(f"play: edit {edit_id} committed as draft (not sent for review)")
+    if not send_for_review:
+        log(f"play: edit {edit_id} committed as draft (not sent for review)")
     return stats
 
 
@@ -651,7 +652,7 @@ def main(argv=None) -> int:
             service = build_play_service(args.play_key)
             stats = play_upload(service, plan.play, args.text_only, play_media,
                                 send_for_review=args.send_for_review)
-            summary.append(f"play: committed draft, {stats['locales']} locales, {stats['images']} images")
+            summary.append(f"play: committed ({'sent for review' if args.send_for_review else 'draft'}), {stats['locales']} locales, {stats['images']} images")
         except Exception as exc:
             print(f"error: {exc}", file=sys.stderr)
             summary.append("play: FAILED, edit deleted, nothing applied")
@@ -672,7 +673,8 @@ def main(argv=None) -> int:
             print(f"error: {exc}", file=sys.stderr)
             summary.append("appstore: FAILED before any locale")
             rc = 1
-    print("SUMMARY (drafts only, nothing submitted for review)")
+    print("SUMMARY" if getattr(args, "send_for_review", False)
+          else "SUMMARY (drafts only, nothing submitted for review)")
     for s in summary:
         print(f"  {s}")
     return rc
