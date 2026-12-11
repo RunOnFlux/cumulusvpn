@@ -422,3 +422,15 @@ def test_asc_one_locale_failure_does_not_stop_others(src):
     stats = run_asc(fake, src)
     assert stats["failed"] == ["de-DE"]
     assert stats["ok"] == ["ar-SA"]
+
+
+def test_play_send_for_review_commits_without_draft_flag():
+    from unittest import mock
+    import upload_listings as ul
+    svc = mock.MagicMock()
+    svc.edits.return_value.insert.return_value.execute.return_value = {"id": "E1"}
+    ul.play_upload(svc, [], True, lambda p: p, log=lambda *_: None, send_for_review=True)
+    kwargs = svc.edits.return_value.commit.call_args.kwargs
+    assert "changesNotSentForReview" not in kwargs
+    ul.play_upload(svc, [], True, lambda p: p, log=lambda *_: None)
+    assert svc.edits.return_value.commit.call_args.kwargs["changesNotSentForReview"] is True

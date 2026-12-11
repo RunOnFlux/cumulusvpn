@@ -7,8 +7,10 @@ Connect through their official APIs. It saves **drafts only** and never submits
 anything for review:
 
 - Play: the edit is committed with `changesNotSentForReview=True`. If the API
-  rejects that flag the script deletes the edit and exits non-zero. It never
-  commits without it. Any locale failing before the commit also deletes the edit,
+  rejects that flag the script deletes the edit and exits non-zero. It commits
+  without it only when `--send-for-review` is passed. CumulusVPN needs that flag,
+  because Google sends its listing changes for review automatically. Turn on
+  Managed publishing first, so approved changes wait for a manual Publish. Any locale failing before the commit also deletes the edit,
   so nothing is half-applied. `whatsNew` is never sent to Play.
 - App Store Connect: the HTTP helper raises on any URL containing `submission`;
   no review or submit endpoint is used. The target version must be editable

@@ -295,7 +295,7 @@ def summary_line(plan: Plan, store: str, text_only: bool, iphone69_type: str = "
 
 # --- Google Play -------------------------------------------------------------
 def play_upload(service, locales: list[PlayLocale], text_only: bool, media_factory,
-                package: str = PLAY_PACKAGE, log=print) -> dict:
+                package: str = PLAY_PACKAGE, log=print, send_for_review: bool = False) -> dict:
     """Create an edit, apply every locale, commit as not-sent-for-review.
 
     Any failure before the commit deletes the edit and re-raises UploadError.
@@ -328,10 +328,17 @@ def play_upload(service, locales: list[PlayLocale], text_only: bool, media_facto
             except Exception as exc:
                 raise UploadError(f"play: {loc.code} failed: {exc}") from exc
         try:
-            edits.commit(packageName=package, editId=edit_id,
-                         changesNotSentForReview=True).execute(num_retries=5)
+            if send_for_review:
+                # Apps whose changes are "sent for review automatically" reject the
+                # draft flag; only commit without it when the owner asked for that
+                # (pair with Managed publishing so nothing goes live unreviewed).
+                edits.commit(packageName=package, editId=edit_id).execute(num_retries=5)
+                log("play: committed; changes sent to Google review (managed publishing holds them)")
+            else:
+                edits.commit(packageName=package, editId=edit_id,
+                             changesNotSentForReview=True).execute(num_retries=5)
         except Exception as exc:
-            raise UploadError(f"play: commit with changesNotSentForReview=True was rejected: {exc}") from exc
+            raise UploadError(f"play: commit was rejected: {exc}") from exc
     except Exception:
         try:
             edits.delete(packageName=package, editId=edit_id).execute(num_retries=5)
@@ -598,6 +605,9 @@ def parse_args(argv):
     ap.add_argument("--store", required=True, choices=["play", "appstore", "both"])
     ap.add_argument("--locales", help="comma-separated store locale codes to limit the run")
     ap.add_argument("--dry-run", action="store_true", help="validate and print the plan; no network")
+    ap.add_argument("--send-for-review", action="store_true",
+                    help="Play only: commit without changesNotSentForReview (for apps where Google "
+                         "rejects it). Use with Managed publishing on, so nothing goes live unreviewed.")
     ap.add_argument("--text-only", action="store_true", help="skip screenshots")
     ap.add_argument("--version", default=DEFAULT_VERSION, help="App Store version string")
     ap.add_argument("--iphone69-type", default="APP_IPHONE_67",
@@ -639,7 +649,8 @@ def main(argv=None) -> int:
             return 2
         try:
             service = build_play_service(args.play_key)
-            stats = play_upload(service, plan.play, args.text_only, play_media)
+            stats = play_upload(service, plan.play, args.text_only, play_media,
+                                send_for_review=args.send_for_review)
             summary.append(f"play: committed draft, {stats['locales']} locales, {stats['images']} images")
         except Exception as exc:
             print(f"error: {exc}", file=sys.stderr)
