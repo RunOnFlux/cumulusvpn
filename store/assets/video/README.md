@@ -56,7 +56,7 @@ press.
 ## What it shows
 
 Motion-graphics tour built from the **real iOS captures** in
-`../screenshots/raw/ios/` (same provenance as the store screenshots), seated
+`../screenshots/raw/ios/en/` (same provenance as the store screenshots), seated
 in the official Apple iPhone 16 Pro Max bezel on the brand sky gradient:
 
 1. Brand intro — glyph, wordmark, "THE DECENTRALIZED VPN".
@@ -66,8 +66,10 @@ in the official Apple iPhone 16 Pro Max bezel on the brand sky gradient:
 5. FREE TIER — settings with the honest "100 KB/s" limit row.
 6. Outro — "NO ACCOUNT / No logs. Powered by Flux." + cumulusvpn.com.
 
-Copy mirrors `.claude/skills/appstore-screenshots/config/locales/en.yaml`
-(the store-approved claims — honesty rule holds).
+The video copy is hard-coded in `ios-promo-src/render.py` (`SCENES` and the
+intro/outro text) and is English only. It is not read from
+`store/listings/en.json`, which holds the store screenshot captions; keep the
+two consistent by hand when either changes (the honesty rule holds for both).
 
 ## Music
 

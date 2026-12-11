@@ -1,0 +1,45 @@
+{
+  "locale": "sw",
+  "play": {
+    "code": "sw",
+    "title": "CumulusVPN: VPN ya Faragha",
+    "shortDescription": "Cumulus VPN: faragha yako kila mtandao. Bila kujisajili wala kumbukumbu. Bure.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) hulinda faragha ya unachofanya mtandaoni bila kukuuliza wewe ni nani. Hakuna akaunti, hakuna kumbukumbu za shughuli, na unaunganisha kwa mguso mmoja.\n\nBAKI FARAGHANI KWENYE MTANDAO WOWOTE\nWi-Fi ya umma kwenye mkahawa, hoteli au uwanja wa ndege inaweza kufuatiliwa na yeyote anayeiendesha. CumulusVPN husimba muunganisho wako kwa WireGuard, ili mtandao uliopo wala mtoa huduma wako wa intaneti wasiweze kuona tovuti unazotembelea. Gusa mara moja ili uunganishe. Muunganisho ukikatika, programu huunganisha tena yenyewe.\n\nITUMIE BILA KUTUAMBIA WEWE NI NANI\nHakuna kujisajili, barua pepe, nenosiri wala nambari ya simu. Programu huunda ufunguo binafsi kwenye kifaa chako, na ufunguo huo ndio utambulisho wako pekee. Hautumwi kwetu kamwe, wala kwa seva yoyote ya VPN. Nakala rudufu iliyosimbwa kwenye Block Store ya Android huurudisha unaposakinisha programu upya. Nakala rudufu huwa imewashwa kwa chaguomsingi, na unaweza kuizima katika Mipangilio.\n\nHAKUNA KUMBUKUMBU YA UNACHOFANYA\nHatuweki kumbukumbu za tovuti unazotembelea, maombi yako ya DNS, trafiki yako wala historia ya miunganisho yako. Seva hushikilia tu taarifa za uelekezaji zinazohitajika, zikiwa kwenye RAM, na hufutwa seva zinapowashwa upya. Hakuna hifadhidata ya shughuli inayoweza kuvuja, kuuzwa au kukabidhiwa kwa mtu yeyote.\n\nBURE, KWA MUDA WOWOTE UTAKAO\nMpango wa bure hauhitaji kipindi cha majaribio, kadi wala akaunti, na hauishi muda. Kasi yake ina kikomo cha 100 KB/s, na programu huonyesha kikomo hicho kwenye skrini yake kuu.\n\nCHAGUA MAHALI UNAPOONEKANA MTANDAONI\nChagua nchi, au acha programu ikuchagulie seva iliyo karibu zaidi na isiyo na msongamano. Unaona muda wa kujibu na mzigo wa kila seva kabla ya kuunganisha.\n\nHAKUNA TRAFIKI ISIYOLINDWA VPN IKIKATIKA\nWasha kill switch na programu itazuia trafiki yote hadi VPN irudi.\n\nFARAGHA ZAIDI UNAPOIHITAJI\nMulti-hop hupitisha trafiki yako kupitia seva mbili, ili seva yoyote isijue peke yake wewe ni nani na unaelekea wapi. Ni polepole zaidi, programu inakuambia kwa kiasi gani, na huwa imezimwa kwa chaguomsingi.\n\nUDHIBITI ZAIDI\n- Chagua mtoa huduma wako wa DNS, wakiwemo wanaozuia vifuatiliaji au tovuti hatari zinazojulikana.\n- Hali ya kujificha huficha trafiki ya VPN kwenye mitandao inayojaribu kuzuia VPN. Ni polepole zaidi.\n- Split tunneling (Premium): chagua programu au anwani zipi zitumie VPN.\n- Programu hufuata lugha ya kifaa chako: lugha 26.\n\nSEVA ZINAENDESHWA NA WAENDESHAJI HURU\nSeva za CumulusVPN huendeshwa kama programu kwenye wingu lililogatuliwa la Flux, kwenye nodi zenye IP tuli zinazoendeshwa na waendeshaji huru. Haziko kwenye kituo cha data cha kampuni moja, na kamwe haziendeshwi kwenye vifaa vya watumiaji wengine.\n\nVPN INAWEZA NA HAIWEZI KUFANYA NINI\nCumulusVPN hukulinda dhidi ya upelelezi kwenye mitandao ya karibu na dhidi ya kuwekewa kumbukumbu na mtoa huduma wako wa intaneti, na hukuwezesha kuunganisha kupitia nchi nyingine. Si programu ya kutokujulikana kama Tor, na tovuti unazoingia kwa akaunti yako bado zinajua wewe ni nani.\n\nPREMIUM, UKIITAKA\nPremium hukupa kasi kamili kwenye kila seva na hufungua split tunneling. Ni usajili wa hiari: $1.99/mwezi au $14.99/mwaka, unaolipiwa kupitia Google Play. Ghairi wakati wowote kwenye usajili wako wa Play. Hutahitaji kamwe kununua chochote ili kutumia VPN. Premium ni ya ufunguo wako, si ya akaunti: hifadhi ufunguo wako wa kurejesha (katika Mipangilio) ili kurudisha Premium baada ya kusakinisha upya au kwenye simu mpya.\n\nInaendeshwa na Flux Cloud.\n\nRuhusa: CumulusVPN hutumia VpnService ya Android kuunda handaki lililosimbwa. Huo ndio uwezo nyeti pekee inaouhitaji. Haiombi eneo lako, anwani zako za mawasiliano, kamera, maikrofoni wala hifadhi.\n\nWireGuard ni alama ya biashara iliyosajiliwa ya Jason A. Donenfeld.",
+    "whatsNew": "Tumia CumulusVPN kwa lugha yako. Programu sasa inapatikana kwa lugha 26 na hufuata lugha ya simu yako (au mpangilio wa lugha wa programu)."
+  },
+  "appStore": null,
+  "screenshots": {
+    "connect": {
+      "label": "VPN BINAFSI",
+      "headline": "Gusa mara moja,\numelindwa."
+    },
+    "privacy": {
+      "label": "BILA KUMBUKUMBU",
+      "headline": "Hatukuulizi\nwewe ni nani."
+    },
+    "countries": {
+      "label": "NCHI",
+      "headline": "Onekana kutoka\nnchi unayotaka."
+    },
+    "tier": {
+      "label": "MPANGO WA BURE",
+      "headline": "Bure, na kikomo\nkimoja wazi cha kasi."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "Muunganisho umekatika?\nTrafiki inasimama."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "Hakuna seva moja\ninayoona kila kitu."
+    },
+    "dns": {
+      "label": "DNS BINAFSI",
+      "headline": "Zuia vifuatiliaji\nkwa mpangilio mmoja."
+    },
+    "brand": {
+      "label": "UGATUZI",
+      "headline": "Hakuna kampuni moja\ninayoendesha seva."
+    }
+  }
+}

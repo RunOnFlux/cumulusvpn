@@ -1,0 +1,53 @@
+{
+  "locale": "de",
+  "play": {
+    "code": "de-DE",
+    "title": "CumulusVPN: VPN ohne Logs",
+    "shortDescription": "Cumulus VPN: privat surfen in jedem Netz. Ohne Registrierung, ohne Logs, gratis.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) schützt, was du online tust, ohne zu fragen, wer du bist. Kein Konto, keine Aktivitäts-Logs, Verbinden mit einem Tippen.\n\nIN JEDEM NETZ PRIVAT\nÖffentliches WLAN im Café, im Hotel oder am Flughafen kann jeder überwachen, der es betreibt. CumulusVPN verschlüsselt deine Verbindung mit WireGuard. So sehen weder das Netz, in dem du bist, noch dein Internetanbieter, welche Websites du besuchst. Einmal tippen, und du bist verbunden. Bricht die Verbindung ab, verbindet sich die App von selbst neu.\n\nNUTZEN, OHNE ZU VERRATEN, WER DU BIST\nKeine Registrierung, keine E-Mail, kein Passwort, keine Telefonnummer. Die App erzeugt auf deinem Gerät einen privaten Schlüssel, und dieser Schlüssel ist deine einzige Identität. Er wird nie an uns oder an einen VPN-Server gesendet. Ein verschlüsseltes Backup im Block Store von Android stellt ihn nach einer Neuinstallation wieder her. Das Backup ist standardmäßig an, und du kannst es in den Einstellungen abschalten.\n\nWAS DU TUST, LANDET IN KEINEM LOG\nWir speichern weder die Websites, die du besuchst, noch deine DNS-Anfragen, deinen Datenverkehr oder deinen Verbindungsverlauf. Die Server halten nur den Routing-Zustand, den sie brauchen, im Arbeitsspeicher, und der wird bei jedem Neustart gelöscht. Es gibt keine Aktivitätsdatenbank, die durchsickern, verkauft oder herausgegeben werden könnte.\n\nKOSTENLOS, SO LANGE DU WILLST\nDer kostenlose Tarif braucht keine Testphase, keine Karte und kein Konto, und er läuft nicht ab. Er ist auf 100 KB/s begrenzt, und die App zeigt dieses Limit auf ihrem Startbildschirm an.\n\nWÄHLE, WO DU ONLINE AUFTAUCHST\nWähle ein Land, oder lass die App den nächstgelegenen, am wenigsten ausgelasteten Server wählen. Antwortzeit und Auslastung jedes Servers siehst du vor dem Verbinden.\n\nKEIN UNGESCHÜTZTER VERKEHR, WENN DAS VPN ABBRICHT\nSchalte den Kill Switch ein, und die App blockiert allen Verkehr, bis das VPN wieder steht.\n\nMEHR PRIVATSPHÄRE, WENN DU SIE BRAUCHST\nMulti-Hop leitet deinen Verkehr über zwei Server, sodass kein einzelner Server zugleich sieht, wer du bist und wohin du gehst. Das ist langsamer (die App zeigt dir, um wie viel) und standardmäßig aus.\n\nMEHR KONTROLLE\n- Wähle deinen DNS-Anbieter, auch einen, der Tracker oder bekannte schädliche Websites blockiert.\n- Der Stealth-Modus tarnt VPN-Verkehr in Netzen, die VPNs zu blockieren versuchen. Er ist langsamer.\n- Split-Tunneling (Premium): Lege fest, welche Apps oder Adressen das VPN nutzen.\n- Die App folgt der Sprache deines Geräts: 26 Sprachen.\n\nSERVER UNABHÄNGIGER BETREIBER\nDie Server von CumulusVPN laufen als Apps in der dezentralen Cloud von Flux, auf Nodes mit statischen IP-Adressen, die unabhängige Betreiber stellen. Sie stehen nicht im Rechenzentrum eines einzelnen Unternehmens und laufen niemals auf den Geräten anderer Nutzer.\n\nWAS EIN VPN KANN – UND WAS NICHT\nCumulusVPN schützt dich vor Mitlesern in lokalen Netzen und vor dem Logging durch deinen Internetanbieter, und du kannst dich über ein anderes Land verbinden. Es ist keine Anonymisierungssoftware wie Tor, und Websites, bei denen du dich anmeldest, wissen weiterhin, wer du bist.\n\nPREMIUM, WENN DU MÖCHTEST\nPremium bringt dir volle Geschwindigkeit auf jedem Server und schaltet Split-Tunneling frei. Es ist ein optionales Abo: $1.99/Monat oder $14.99/Jahr, abgerechnet über Google Play. Kündigen kannst du jederzeit in deinen Play-Abos. Um das VPN zu nutzen, musst du nie etwas kaufen. Premium gehört zu deinem Schlüssel, nicht zu einem Konto: Speichere deinen Wiederherstellungsschlüssel (in den Einstellungen), um Premium nach einer Neuinstallation oder auf einem neuen Handy zurückzuholen.\n\nLäuft auf Flux Cloud.\n\nBerechtigungen: CumulusVPN nutzt den VpnService von Android, um den verschlüsselten Tunnel aufzubauen. Das ist die einzige sensible Berechtigung, die die App braucht. Sie fragt weder nach deinem Standort noch nach Kontakten, Kamera, Mikrofon oder Speicher.\n\nWireGuard ist eine eingetragene Marke von Jason A. Donenfeld.",
+    "whatsNew": "Nutze CumulusVPN in deiner Sprache. Die App gibt es jetzt in 26 Sprachen, und sie folgt der Sprache deines Handys (oder der Spracheinstellung für die einzelne App)."
+  },
+  "appStore": {
+    "code": "de-DE",
+    "name": "CumulusVPN",
+    "subtitle": "Privat. Ohne Registrierung.",
+    "promotionalText": "Privat im öffentlichen WLAN, zu Hause und auf Reisen. Ohne Registrierung und ohne Aktivitäts-Logs: App öffnen, einmal tippen, und deine Verbindung ist verschlüsselt.",
+    "keywords": "vpn,cumulus,wireguard,flux,datenschutz,sicher,no log,logs,wlan,proxy,kill switch,multi hop,dezentral",
+    "description": "CumulusVPN schützt, was du online tust, ohne zu fragen, wer du bist. Kein Konto, keine Aktivitäts-Logs, Verbinden mit einem Tippen.\n\nIN JEDEM NETZ PRIVAT\nÖffentliches WLAN im Café, im Hotel oder am Flughafen kann jeder überwachen, der es betreibt. CumulusVPN verschlüsselt deine Verbindung mit WireGuard. So sehen weder das Netz, in dem du bist, noch dein Internetanbieter, welche Websites du besuchst. Einmal tippen, und du bist verbunden. Bricht die Verbindung ab, verbindet sich die App von selbst neu.\n\nNUTZEN, OHNE ZU VERRATEN, WER DU BIST\nKeine Registrierung, keine E-Mail, kein Passwort, keine Telefonnummer. Die App erzeugt auf deinem Gerät einen privaten Schlüssel, und dieser Schlüssel ist deine einzige Identität. Er wird nie an uns oder an einen VPN-Server gesendet. Eine verschlüsselte Kopie in der Keychain (Schlüsselbund) deines iPhones stellt ihn nach einer Neuinstallation wieder her. Das Backup ist standardmäßig an, und du kannst es in den Einstellungen abschalten.\n\nWAS DU TUST, LANDET IN KEINEM LOG\nWir speichern weder die Websites, die du besuchst, noch deine DNS-Anfragen, deinen Datenverkehr oder deinen Verbindungsverlauf. Die Server halten nur den Routing-Zustand, den sie brauchen, im Arbeitsspeicher, und der wird bei jedem Neustart gelöscht. Es gibt keine Aktivitätsdatenbank, die durchsickern, verkauft oder herausgegeben werden könnte.\n\nKOSTENLOS, SO LANGE DU WILLST\nDer kostenlose Tarif braucht keine Testphase, keine Karte und kein Konto, und er läuft nicht ab. Er ist auf 100 KB/s begrenzt, und die App zeigt dieses Limit auf ihrem Startbildschirm an.\n\nWÄHLE, WO DU ONLINE AUFTAUCHST\nWähle ein Land, oder lass die App den nächstgelegenen, am wenigsten ausgelasteten Server wählen. Antwortzeit und Auslastung jedes Servers siehst du vor dem Verbinden.\n\nKEIN UNGESCHÜTZTER VERKEHR, WENN DAS VPN ABBRICHT\nSchalte den Kill Switch ein, und die App blockiert allen Verkehr, bis das VPN wieder steht.\n\nMEHR PRIVATSPHÄRE, WENN DU SIE BRAUCHST\nMulti-Hop leitet deinen Verkehr über zwei Server, sodass kein einzelner Server zugleich sieht, wer du bist und wohin du gehst. Das ist langsamer (die App zeigt dir, um wie viel) und standardmäßig aus.\n\nMEHR KONTROLLE\n- Wähle deinen DNS-Anbieter, auch einen, der Tracker oder bekannte schädliche Websites blockiert.\n- Der Stealth-Modus tarnt VPN-Verkehr in Netzen, die VPNs zu blockieren versuchen. Er ist langsamer.\n- Die App folgt der Sprache deines Geräts: 26 Sprachen.\n\nSERVER UNABHÄNGIGER BETREIBER\nDie Server von CumulusVPN laufen als Apps in der dezentralen Cloud von Flux, auf Nodes mit statischen IP-Adressen, die unabhängige Betreiber stellen. Sie stehen nicht im Rechenzentrum eines einzelnen Unternehmens und laufen niemals auf den Geräten anderer Nutzer.\n\nWAS EIN VPN KANN – UND WAS NICHT\nCumulusVPN schützt dich vor Mitlesern in lokalen Netzen und vor dem Logging durch deinen Internetanbieter, und du kannst dich über ein anderes Land verbinden. Es ist keine Anonymisierungssoftware wie Tor, und Websites, bei denen du dich anmeldest, wissen weiterhin, wer du bist.\n\nPREMIUM, WENN DU MÖCHTEST\nPremium bringt dir volle Geschwindigkeit auf jedem Server. Es ist ein optionales, sich automatisch verlängerndes Abo: Premium Monthly für $1.99/Monat oder Premium Annual für $14.99/Jahr. Verzichtest du darauf, läuft der kostenlose Tarif trotzdem nie ab. Kündigen kannst du jederzeit in deinen Abos im App Store. Premium gehört zu deinem Schlüssel, nicht zu einem Konto: Speichere deinen Wiederherstellungsschlüssel (in den Einstellungen), um Premium nach einer Neuinstallation oder auf einem neuen iPhone zurückzuholen.\n\nNutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nDatenschutzerklärung: https://cumulusvpn.com/privacy\n\nEntwickelt vom Flux-Team. Läuft auf Flux Cloud.\n\nWireGuard ist eine eingetragene Marke von Jason A. Donenfeld.",
+    "whatsNew": "Nutze CumulusVPN in deiner Sprache. Die App gibt es jetzt in 26 Sprachen, und sie folgt der Sprache deines iPhones (oder der Spracheinstellung für die einzelne App)."
+  },
+  "screenshots": {
+    "connect": {
+      "label": "PRIVATES VPN",
+      "headline": "Einmal tippen,\nschon geschützt."
+    },
+    "privacy": {
+      "label": "KEINE LOGS",
+      "headline": "Wir fragen nie,\nwer du bist."
+    },
+    "countries": {
+      "label": "LÄNDER",
+      "headline": "Wähle, wo du\nonline auftauchst."
+    },
+    "tier": {
+      "label": "GRATIS-TARIF",
+      "headline": "Kostenlos, mit\nklarem Tempolimit."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "VPN bricht ab?\nDann fließt nichts."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "Kein einzelner Server\nsieht alles."
+    },
+    "dns": {
+      "label": "PRIVATES DNS",
+      "headline": "Tracker blocken mit\neiner Einstellung."
+    },
+    "brand": {
+      "label": "DEZENTRAL",
+      "headline": "Keine einzelne Firma\nbetreibt die Server."
+    }
+  }
+}

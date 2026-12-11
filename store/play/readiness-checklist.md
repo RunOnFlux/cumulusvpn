@@ -33,10 +33,11 @@
    direct-APK / other-store distribution. A build-time hard-off gate for store variants (so a
    store binary *cannot* be remotely flipped) was **deferred** — "for now" compliance rests on
    the KV value. Revisit that gate before scaling distribution.
-3. ✅ **Phone screenshots done** (blocker cleared). 5 real Pixel-6-Pro captures at 1080×2160
-   (2:1) in `store/assets/screenshots/android/` (01-connect…05-brand), raws in `raw/android/`.
-   Meets Play's ≥2-phone requirement. ⬜ Tablet (7"/10") screenshots still optional — add to
-   avoid the "not optimized for tablets" flag. ⚠️ Note: frame 03 shows the tier line — with crypto
+3. ✅ **Phone screenshots done** (blocker cleared). 8 framed phone frames at 1080×2160
+   (2:1) in `store/assets/screenshots/android/` (01-connect…08-brand), raws in `raw/android/en/`;
+   captions in `store/listings/en.json`.
+   Meets Play's ≥2-phone requirement. ✅ Tablet (7"/10") set added in
+   `store/assets/screenshots/android/tablet/` (7 unframed frames). ⚠️ Note: frame 04 shows the tier line — with crypto
    now OFF the app won't render the pay UI; still, never add a screenshot depicting it (guardrail #2).
 4. ✅ **Privacy Policy page LIVE** (blocker cleared, verified 2026-07-21).
    <https://cumulusvpn.com/privacy> serves the full policy (+ <https://cumulusvpn.com/support>).
@@ -154,9 +155,9 @@
 
 - [x] ✅ App icon 512×512 (alpha) `store/assets/icon/play-icon-512.png`.
 - [x] ✅ Feature graphic 1024×500 (no alpha) `store/assets/play-feature-graphic-1024x500.png`.
-- [x] ✅ Listing copy: title (22), short (77), full (<4000) — `store/play/listing.md`.
-- [x] ✅ **Phone screenshots** — 5 real captures at 1080×2160 in
-  `store/assets/screenshots/android/`. ⬜ Add 7"/10" tablet to avoid "not optimized for tablets."
+- [x] ✅ Listing copy: title (22), short (77), full (<4000) — `store/listings/en.json` (`play` block).
+- [x] ✅ **Phone screenshots** — 8 frames at 1080×2160 in
+  `store/assets/screenshots/android/`; ✅ 7"/10" tablet set in `android/tablet/` (7 frames).
 - [ ] ⬜ Promo video (optional, YouTube URL).
 
 ## 7. Signing & account

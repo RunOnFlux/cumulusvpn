@@ -88,3 +88,8 @@ docs/seo/
 docs/superpowers/
 __pycache__/
 .pytest_cache/
+
+# Localized store-screenshot raws are large and regenerated per locale; only the
+# English raws (raw/<platform>/en/) are tracked. See store/listings/README.md.
+store/assets/screenshots/raw/*/*/
+!store/assets/screenshots/raw/*/en/

@@ -1,24 +1,43 @@
-# 5-frame storyboard from store/assets-checklist.md §3.
-# Frames 1-4 are real captures (hero layout); frame 5 is the no-device brand
-# closer and needs no raw file.
+# 8-frame storyboard: connect, privacy, countries, tier, killswitch, multihop,
+# dns, brand. Frames 1-7 are real captures (hero layout); frame 8 is the
+# no-device brand closer and needs no raw file. Captions come from
+# store/listings/<lc>.json ("screenshots" block), not from this folder.
+#
+# Raws are read per locale from store/assets/screenshots/raw/android/<lc>/<file>.
+#
+# Play keeps the `tier` frame (the Settings screen with the plan row); the App
+# Store set drops it after Apple's 2.3.7 finding on its "free" caption (see the
+# appstore-screenshots skill).
 screens:
   - key: connect
     raw_filename: connect.png
     layout: hero
     order: 1
+  - key: privacy
+    raw_filename: privacy.png
+    layout: hero
+    order: 2
   - key: countries
     raw_filename: countries.png
     layout: hero
-    order: 2
+    order: 3
   - key: tier
     raw_filename: tier.png
     layout: hero
-    order: 3
+    order: 4
+  - key: killswitch
+    raw_filename: killswitch.png
+    layout: hero
+    order: 5
   - key: multihop
     raw_filename: multihop.png
     layout: hero
-    order: 4
+    order: 6
+  - key: dns
+    raw_filename: dns.png
+    layout: hero
+    order: 7
   - key: brand
     raw_filename: brand.png
     layout: brand
-    order: 5
+    order: 8

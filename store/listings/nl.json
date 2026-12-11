@@ -1,0 +1,53 @@
+{
+  "locale": "nl",
+  "play": {
+    "code": "nl-NL",
+    "title": "CumulusVPN: VPN zonder logs",
+    "shortDescription": "Cumulus VPN houdt je privé op elk netwerk. Geen registratie, geen logs, gratis.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) houdt privé wat je online doet, zonder te vragen wie je bent. Geen account, geen activiteitslogs, verbinden met één tik.\n\nPRIVÉ OP ELK NETWERK\nOp openbare wifi in een café, hotel of op het vliegveld kan de beheerder van het netwerk meekijken. CumulusVPN versleutelt je verbinding met WireGuard, zodat het netwerk waarop je zit en je internetprovider niet kunnen zien welke sites je bezoekt. Eén tik en je bent verbonden. Valt de verbinding weg, dan maakt de app vanzelf opnieuw verbinding.\n\nGEBRUIK HET ZONDER TE ZEGGEN WIE JE BENT\nGeen registratie, geen e-mail, geen wachtwoord en geen telefoonnummer. De app maakt op je apparaat een privésleutel aan, en die sleutel is je enige identiteit. Hij wordt nooit naar ons of naar een VPN-server gestuurd. Een versleutelde back-up in Block Store van Android zet hem terug als je de app opnieuw installeert. De back-up staat standaard aan en je kunt hem uitzetten in Instellingen.\n\nWAT JE DOET, WORDT NIET GELOGD\nWe leggen niet vast welke sites je bezoekt, en ook niet je DNS-verzoeken, je verkeer of je verbindingsgeschiedenis. Servers bewaren alleen de routeringsgegevens die ze nodig hebben, in het geheugen, en die worden gewist zodra ze herstarten. Er is geen activiteitendatabase die kan uitlekken of die verkocht of overgedragen kan worden.\n\nGRATIS, ZO LANG ALS JE WILT\nHet gratis abonnement vraagt geen proefperiode, geen creditcard en geen account, en het verloopt niet. Het is beperkt tot 100 KB/s, en de app toont die limiet op het hoofdscherm.\n\nKIES VANUIT WELK LAND JE ONLINE GAAT\nKies een land, of laat de app de dichtstbijzijnde, minst drukke server kiezen. Je ziet de reactietijd en belasting van elke server voordat je verbinding maakt.\n\nGEEN ONBESCHERMD VERKEER ALS DE VPN WEGVALT\nZet de kill switch aan en de app blokkeert al het verkeer tot de VPN terug is.\n\nEXTRA PRIVACY ALS JE DAT NODIG HEBT\nMulti-hop stuurt je verkeer via twee servers, zodat geen enkele server zowel ziet wie je bent als waar je heen gaat. Het is trager, de app laat zien hoeveel, en het staat standaard uit.\n\nMEER CONTROLE\n- Kies je DNS-provider, ook providers die trackers of bekende kwaadaardige sites blokkeren.\n- Stealth-modus vermomt VPN-verkeer op netwerken die VPN’s proberen te blokkeren. Dat is trager.\n- Split tunneling (Premium): kies welke apps of adressen de VPN gebruiken.\n- De app volgt de taal van je apparaat: 26 talen.\n\nSERVERS VAN ONAFHANKELIJKE BEHEERDERS\nDe servers van CumulusVPN draaien als apps op de gedecentraliseerde cloud van Flux, op nodes met vaste IP-adressen die in handen zijn van onafhankelijke beheerders. Ze staan niet in het datacenter van één bedrijf en draaien nooit op apparaten van andere gebruikers.\n\nWAT EEN VPN WEL EN NIET KAN\nCumulusVPN beschermt je tegen meekijkers op lokale netwerken en tegen het loggen door je internetprovider, en laat je verbinden via een ander land. Het is geen anonimiseringssoftware zoals Tor, en websites waarop je inlogt, weten nog steeds wie je bent.\n\nPREMIUM, ALS JE WILT\nPremium geeft je volle snelheid op elke server en ontgrendelt split tunneling. Het is een optioneel abonnement: $1.99/maand of $14.99/jaar, gefactureerd via Google Play. Je kunt op elk moment opzeggen in je Play-abonnementen. Om de VPN te gebruiken hoef je nooit iets te kopen. Premium hoort bij je sleutel, niet bij een account: bewaar je herstelsleutel (in Instellingen) om Premium terug te halen na een herinstallatie of op een nieuwe telefoon.\n\nDraait op Flux Cloud.\n\nRechten: CumulusVPN gebruikt VpnService van Android om de versleutelde tunnel op te zetten. Dat is de enige gevoelige functie die de app nodig heeft. De app vraagt niet om je locatie, contacten, camera, microfoon of opslag.\n\nWireGuard is een gedeponeerd handelsmerk van Jason A. Donenfeld.",
+    "whatsNew": "Gebruik CumulusVPN in je eigen taal. De app is nu beschikbaar in 26 talen en volgt de taal van je telefoon (of de taalinstelling per app)."
+  },
+  "appStore": {
+    "code": "nl-NL",
+    "name": "CumulusVPN",
+    "subtitle": "Privé surfen. Geen account.",
+    "promotionalText": "Blijf privé op openbare wifi, thuis en op reis. Geen registratie en geen activiteitslogs: open de app, tik één keer en je verbinding is versleuteld.",
+    "keywords": "vpn,cumulus,wireguard,flux,privacy,veilig,no log,logs,wifi,proxy,kill switch,multi hop,registratie",
+    "description": "CumulusVPN houdt privé wat je online doet, zonder te vragen wie je bent. Geen account, geen activiteitslogs, verbinden met één tik.\n\nPRIVÉ OP ELK NETWERK\nOp openbare wifi in een café, hotel of op het vliegveld kan de beheerder van het netwerk meekijken. CumulusVPN versleutelt je verbinding met WireGuard, zodat het netwerk waarop je zit en je internetprovider niet kunnen zien welke sites je bezoekt. Eén tik en je bent verbonden. Valt de verbinding weg, dan maakt de app vanzelf opnieuw verbinding.\n\nGEBRUIK HET ZONDER TE ZEGGEN WIE JE BENT\nGeen registratie, geen e-mail, geen wachtwoord en geen telefoonnummer. De app maakt op je apparaat een privésleutel aan, en die sleutel is je enige identiteit. Hij wordt nooit naar ons of naar een VPN-server gestuurd. Een versleutelde kopie in de Keychain (sleutelhanger) van je iPhone zet hem terug als je de app opnieuw installeert. De back-up staat standaard aan en je kunt hem uitzetten in Instellingen.\n\nWAT JE DOET, WORDT NIET GELOGD\nWe leggen niet vast welke sites je bezoekt, en ook niet je DNS-verzoeken, je verkeer of je verbindingsgeschiedenis. Servers bewaren alleen de routeringsgegevens die ze nodig hebben, in het geheugen, en die worden gewist zodra ze herstarten. Er is geen activiteitendatabase die kan uitlekken of die verkocht of overgedragen kan worden.\n\nGRATIS, ZO LANG ALS JE WILT\nHet gratis abonnement vraagt geen proefperiode, geen creditcard en geen account, en het verloopt niet. Het is beperkt tot 100 KB/s, en de app toont die limiet op het hoofdscherm.\n\nKIES VANUIT WELK LAND JE ONLINE GAAT\nKies een land, of laat de app de dichtstbijzijnde, minst drukke server kiezen. Je ziet de reactietijd en belasting van elke server voordat je verbinding maakt.\n\nGEEN ONBESCHERMD VERKEER ALS DE VPN WEGVALT\nZet de kill switch aan en de app blokkeert al het verkeer tot de VPN terug is.\n\nEXTRA PRIVACY ALS JE DAT NODIG HEBT\nMulti-hop stuurt je verkeer via twee servers, zodat geen enkele server zowel ziet wie je bent als waar je heen gaat. Het is trager, de app laat zien hoeveel, en het staat standaard uit.\n\nMEER CONTROLE\n- Kies je DNS-provider, ook providers die trackers of bekende kwaadaardige sites blokkeren.\n- Stealth-modus vermomt VPN-verkeer op netwerken die VPN’s proberen te blokkeren. Dat is trager.\n- De app volgt de taal van je apparaat: 26 talen.\n\nSERVERS VAN ONAFHANKELIJKE BEHEERDERS\nDe servers van CumulusVPN draaien als apps op de gedecentraliseerde cloud van Flux, op nodes met vaste IP-adressen die in handen zijn van onafhankelijke beheerders. Ze staan niet in het datacenter van één bedrijf en draaien nooit op apparaten van andere gebruikers.\n\nWAT EEN VPN WEL EN NIET KAN\nCumulusVPN beschermt je tegen meekijkers op lokale netwerken en tegen het loggen door je internetprovider, en laat je verbinden via een ander land. Het is geen anonimiseringssoftware zoals Tor, en websites waarop je inlogt, weten nog steeds wie je bent.\n\nPREMIUM, ALS JE WILT\nPremium geeft je volle snelheid op elke server. Het is een optioneel abonnement dat automatisch wordt verlengd: Premium Monthly voor $1.99/maand of Premium Annual voor $14.99/jaar. Sla je het over, dan verloopt het gratis abonnement nooit. Je kunt op elk moment opzeggen in je abonnementen in de App Store. Premium hoort bij je sleutel, niet bij een account: bewaar je herstelsleutel (in Instellingen) om Premium terug te halen na een herinstallatie of op een nieuwe iPhone.\n\nGebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacybeleid: https://cumulusvpn.com/privacy\n\nGemaakt door het Flux-team. Draait op Flux Cloud.\n\nWireGuard is een gedeponeerd handelsmerk van Jason A. Donenfeld.",
+    "whatsNew": "Gebruik CumulusVPN in je eigen taal. De app is nu beschikbaar in 26 talen en volgt de taal van je iPhone (of de taalinstelling per app)."
+  },
+  "screenshots": {
+    "connect": {
+      "label": "PRIVÉ VPN",
+      "headline": "Eén tik en\nje bent beschermd."
+    },
+    "privacy": {
+      "label": "GEEN LOGS",
+      "headline": "We vragen nooit\nwie je bent."
+    },
+    "countries": {
+      "label": "LANDEN",
+      "headline": "Kies vanuit welk\nland je surft."
+    },
+    "tier": {
+      "label": "GRATIS",
+      "headline": "Gratis, met één heldere\nsnelheidslimiet."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "VPN weg?\nDan stopt je verkeer."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "Geen enkele server\nziet alles."
+    },
+    "dns": {
+      "label": "PRIVÉ DNS",
+      "headline": "Blokkeer trackers\nmet één instelling."
+    },
+    "brand": {
+      "label": "GEDECENTRALISEERD",
+      "headline": "Geen enkel bedrijf\nbeheert de servers."
+    }
+  }
+}

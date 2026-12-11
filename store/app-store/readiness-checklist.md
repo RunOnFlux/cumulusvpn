@@ -16,14 +16,14 @@
    **6.9" 1320×2868**, 6.7" 1290×2796, 6.5" 1242×2688 (`store/assets/screenshots/ios/`) — are
    now genuine iOS captures from a **Release build on the iOS 18.6 Simulator (iPhone 16 Pro
    Max)**, framed in the official Apple bezel, with the canonical 9:41 marketing status bar.
-   Raws in `store/assets/screenshots/raw/ios/`; all dimensions verified exact. Two caveats:
+   Raws in `store/assets/screenshots/raw/ios/en/`; all dimensions verified exact. Two caveats:
    - `01-connect.png` is the **disconnected** state — packet-tunnel extensions cannot run on the
      Simulator. Uploadable and truthful as-is (the "One tap. Encrypted." headline reads
      correctly against the tap-to-connect orb), but a **connected** hero frame captured on a
      physical iPhone would be materially stronger marketing.
-   - **13" iPad set — DONE** (2026-07-22). Four real captures at **2064×2752** from a Release
+   - **13" iPad set — DONE** (2026-07-22). Real captures (now five frames) at **2064×2752** from a Release
      build on the iPad Pro 13-inch (M4) Simulator (`store/assets/screenshots/ios/ipad-13/`,
-     raws in `raw/ios-ipad/`). **Unframed** — the compositor has no iPad bezel, and Apple
+     raws in `raw/ios-ipad/en/`). **Unframed** — the compositor has no iPad bezel, and Apple
      accepts unframed screenshots at exact display resolution. Same disconnected-hero caveat as
      iPhone. This satisfies the universal-app iPad requirement.
 2. ✅ **Privacy Policy & Support pages LIVE** (blocker cleared, verified 2026-07-21).
@@ -143,7 +143,7 @@
   "manage on the web" copy (steps + URL + FLUX price) is deleted from `UpgradeScreen` — the
   1.0.2 rejection showed Apple treats that copy as external-purchase steering even without a
   tappable link. Live KV flag stays `false` for both platforms as a second layer.
-- [x] ✅ **Metadata external-purchase language removed** (2026-07-30): `listing.md` no longer
+- [x] ✅ **Metadata external-purchase language removed** (2026-07-30): the App Store listing text (`store/listings/en.json`) no longer
   contains "PREMIUM IS MANAGED ON THE WEB", "upgrade with FLUX", or the `crypto` keyword; the
   description mentions the free tier only (price info in the description is permitted per
   2.3.7), with no premium-purchase or website-payment references.
@@ -157,7 +157,8 @@
 
 ## 5. App Store Connect content
 
-- [x] ✅ Listing copy ready (`store/app-store/listing.md`): name (10), subtitle (24), promo
+- [x] ✅ Listing copy ready (`store/listings/en.json`, `appStore` block; one file per locale, see
+  `store/listings/README.md`): name (10), subtitle (24), promo
   (149), keywords (82), description (<4000) — all within limits. Revised 2026-07-30 to drop
   all purchase/price steering (3.1.1) after the 1.0.2 rejection.
 - [ ] ⬜ **Age rating — redo under the new system.** The new questionnaire (4+/9+/13+/16+/18+)
@@ -175,9 +176,13 @@
 - [x] ✅ App icon 1024×1024, no alpha (`store/assets/icon/ios-appstore-1024.png`).
 - [x] ✅ **iPhone screenshots** — 6.9" **1320×2868** (the base slot, not 1290×2796 which is
   6.7"), 6.7" 1290×2796 and 6.5" 1242×2688 are all **real iOS captures**, correctly framed and
-  verified at exact dimensions (see §0.1 for the disconnected-hero caveat). (Repo's
+  verified at exact dimensions (see §0.1 for the disconnected-hero caveat). Each slot holds the
+  6-frame English set: 01-connect, 02-privacy, 03-countries, 04-killswitch, 05-multihop,
+  06-brand (captions in `store/listings/en.json`; localized sets are generated, not committed,
+  see `store/assets/screenshots/ios/README.md`). (Repo's
   `assets-checklist.md` still says "6.7" required" — outdated; 6.9" is the base.)
-- [x] ✅ **13" iPad (2064×2752) set** — 4 real captures in `ios/ipad-13/`, unframed at exact
+- [x] ✅ **13" iPad (2064×2752) set** — 5 real captures in `ios/ipad-13/` (01-connect, 02-privacy, 03-countries, 04-killswitch,
+  05-multihop), unframed at exact
   resolution (Apple-accepted). Satisfies the universal-app requirement (see §0.1).
 - [ ] ⬜ App preview video (optional, 15–30s).
 
