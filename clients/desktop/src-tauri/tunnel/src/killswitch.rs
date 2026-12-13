@@ -11,14 +11,20 @@
 //!
 //! **Timing.** `engage` is called *before* the wireguard-go sidecars spawn (so
 //! there is a fail-closed window from the very start), which means the real
-//! kernel tun name (`utunN` on macOS) is not known yet. Two consequences:
-//!   - **Linux + Windows** wireguard-go uses the logical interface name, so we
-//!     allow it by the `cvpn*` prefix (covers `cvpn0`, `cvpn-entry`, `cvpn-exit`).
-//!   - **macOS** cannot name the tun up front, so `engage` runs in two phases.
-//!     Phase 1 (before the sidecar) blocks *all* egress but loopback and the
-//!     endpoint — nothing legitimate is moving yet, so a total block is free.
-//!     Phase 2 re-engages with the real `utunN` names once `Sidecar::spawn` has
-//!     reported them, adding the pass that lets tunnel traffic out.
+//! kernel tun (`utunN` on macOS, the wintun adapter on Windows) does not exist
+//! yet. Two consequences:
+//!   - **Linux** wireguard-go uses the logical interface name, and nftables
+//!     matches `oifname` per packet, so we allow it by the `cvpn*` prefix
+//!     (covers `cvpn0`, `cvpn-entry`, `cvpn-exit`) from the start.
+//!   - **macOS and Windows** cannot name the tun up front, so `engage` runs in
+//!     two phases. (macOS: pf only knows the `utunN` name once it is assigned.
+//!     Windows: the adapter takes the logical name, but Windows Firewall
+//!     refuses an `-InterfaceAlias` rule, wildcard or not, until an adapter
+//!     matches it.) Phase 1 (before the sidecar) blocks *all* egress but
+//!     loopback and the endpoint — nothing legitimate is moving yet, so a total
+//!     block is free. Phase 2 re-engages with the real names once
+//!     `Sidecar::spawn` has created the devices, adding the pass that lets
+//!     tunnel traffic out.
 //!
 //! **Never scope the block to an interface.** An earlier version blocked only on
 //! the physical default interface captured at connect time. That fails *open* the
@@ -168,9 +174,12 @@ pub struct LeakPolicy<'a> {
     /// Logical tunnel interface label (see module docs on naming).
     pub interface: &'a str,
     /// The **real** kernel tun names (`utun6`, `cvpn0`), once known. Empty on the
-    /// phase-1 engage that runs before the sidecar exists. Only macOS needs
-    /// these: Linux and Windows match the tun by the `cvpn*` prefix, which is
-    /// the real name there, so they ignore this field.
+    /// phase-1 engage that runs before the sidecar exists. macOS and Windows
+    /// need these. Linux matches the tun by the `cvpn*` prefix (nftables
+    /// resolves `oifname` per packet, so the device may appear later) and
+    /// ignores this field. Windows Firewall resolves `-InterfaceAlias` when the
+    /// rule is created, and refuses a name with no adapter behind it, so its
+    /// tunnel allow waits for the phase-2 engage that names the adapter.
     pub tun_interfaces: &'a [String],
     /// UDP for vanilla/awg, TCP for the wg-tls relay connection.
     pub proto: Proto,
@@ -215,8 +224,9 @@ fn is_safe_iface(name: &str) -> bool {
 /// everything else. Idempotent — re-engaging replaces the rule set.
 ///
 /// `policy.interface` is the *logical* label (the real tun name isn't known yet
-/// — see the module docs); the rules match the tun by prefix (Linux/Windows) or
-/// ignore it and block on the physical (macOS).
+/// — see the module docs). Linux matches the tun by prefix; macOS and Windows
+/// allow the devices in `policy.tun_interfaces` once the phase-2 engage names
+/// them.
 pub fn engage(backend: Backend, policy: &LeakPolicy<'_>) -> Result<(), TunnelError> {
     let _ = policy.interface;
     let _ = policy.bypass_apps; // Phase 4 (desktop app rules)
@@ -251,6 +261,7 @@ pub fn engage(backend: Backend, policy: &LeakPolicy<'_>) -> Result<(), TunnelErr
             endpoint_port,
             policy.proto,
             policy.bypass_cidrs,
+            policy.tun_interfaces,
             policy.dns_servers,
             policy.tunnel_address,
         ),
@@ -631,12 +642,21 @@ fn windows_dns_block_script(
 /// allow and the DNS blocks, and only then flip the default to block, so the
 /// block is never active without its exceptions. Pure, so it is tested from
 /// any host.
+///
+/// `tun_interfaces` names the tunnel adapters to allow. It is empty on the
+/// phase-1 engage, before the sidecar has created any adapter, and then there
+/// is no tunnel rule at all: `New-NetFirewallRule -InterfaceAlias` fails with
+/// "The specified interface was not found on the system" for a name (or a
+/// wildcard) that matches no adapter yet, and that error used to abort the
+/// whole engage. The phase-2 engage, right after `Sidecar::spawn` has created
+/// the wintun adapter and before the first handshake, adds the rule by name.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 fn windows_engage_script(
     endpoint_ip: &str,
     endpoint_port: &str,
     proto: Proto,
     bypass_cidrs: &[String],
+    tun_interfaces: &[String],
     dns_servers: &[IpAddr],
     tunnel_address: Option<IpAddr>,
 ) -> String {
@@ -651,13 +671,21 @@ fn windows_engage_script(
              -Direction Outbound -Action Allow -Protocol {proto_s} -RemoteAddress {endpoint_ip} \
              -RemotePort {endpoint_port} | Out-Null"
         ),
-        // Everything out the tunnel adapter(s): cvpn0 (single) / cvpn-entry +
-        // cvpn-exit (multi-hop). -InterfaceAlias accepts a wildcard.
-        format!(
-            "New-NetFirewallRule -DisplayName 'CumulusVPN kill switch — tunnel' -Group '{GROUP}' \
-             -Direction Outbound -Action Allow -InterfaceAlias 'cvpn*' | Out-Null"
-        ),
     ];
+    // Everything out the tunnel adapter(s): cvpn0 (single) / cvpn-entry +
+    // cvpn-exit (multi-hop), each by its exact name. `engage` has already
+    // checked every name with `is_safe_iface`.
+    if !tun_interfaces.is_empty() {
+        let aliases = tun_interfaces
+            .iter()
+            .map(|i| format!("'{i}'"))
+            .collect::<Vec<_>>()
+            .join(",");
+        steps.push(format!(
+            "New-NetFirewallRule -DisplayName 'CumulusVPN kill switch — tunnel' -Group '{GROUP}' \
+             -Direction Outbound -Action Allow -InterfaceAlias {aliases} | Out-Null"
+        ));
+    }
     // Split-tunneling bypass prefixes: one rule for the whole set (Windows
     // Firewall accepts a CIDR list in -RemoteAddress).
     if !bypass_cidrs.is_empty() {
@@ -691,32 +719,70 @@ fn windows_disengage_script() -> String {
     )
 }
 
+/// Runs the engage script. On failure the PowerShell error goes to the log in
+/// full and, as one short line, into the error the app shows ("failed to
+/// engage" alone gave nobody anything to go on).
 #[cfg(target_os = "windows")]
 fn engage_windows(
     endpoint_ip: &str,
     endpoint_port: &str,
     proto: Proto,
     bypass_cidrs: &[String],
+    tun_interfaces: &[String],
     dns_servers: &[IpAddr],
     tunnel_address: Option<IpAddr>,
 ) -> Result<(), TunnelError> {
-    run(
-        "powershell",
-        &[
-            "-NoProfile",
-            "-NonInteractive",
-            "-Command",
-            &windows_engage_script(
-                endpoint_ip,
-                endpoint_port,
-                proto,
-                bypass_cidrs,
-                dns_servers,
-                tunnel_address,
-            ),
-        ],
-        "failed to engage the kill switch",
-    )
+    let script = windows_engage_script(
+        endpoint_ip,
+        endpoint_port,
+        proto,
+        bypass_cidrs,
+        tun_interfaces,
+        dns_servers,
+        tunnel_address,
+    );
+    let out = Command::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", &script])
+        .output();
+    match out {
+        Ok(out) if out.status.success() => Ok(()),
+        Ok(out) => {
+            let stderr = String::from_utf8_lossy(&out.stderr);
+            eprintln!("cumulusvpn: kill switch engage failed: {}", stderr.trim());
+            Err(TunnelError::KillSwitchFailed(format!(
+                "failed to engage{}",
+                powershell_error_summary(&stderr)
+                    .map(|m| format!(" ({m})"))
+                    .unwrap_or_default()
+            )))
+        }
+        Err(e) => {
+            eprintln!("cumulusvpn: kill switch engage could not start PowerShell: {e}");
+            Err(TunnelError::KillSwitch("failed to engage"))
+        }
+    }
+}
+
+/// The first line of a PowerShell error with the cmdlet prefix dropped, cut to
+/// a length the app can show: `New-NetFirewallRule : The specified interface
+/// was not found on the system.` becomes `The specified interface was not found
+/// on the system.` `None` when there is nothing to show. Pure, so it is tested
+/// from any host.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn powershell_error_summary(stderr: &str) -> Option<String> {
+    const MAX: usize = 160;
+    let line = stderr.lines().map(str::trim).find(|l| !l.is_empty())?;
+    let msg = match line.split_once(" : ") {
+        Some((cmdlet, rest)) if !cmdlet.contains(' ') && !rest.trim().is_empty() => rest.trim(),
+        _ => line,
+    };
+    let msg: String = msg.chars().filter(|c| !c.is_control()).collect();
+    Some(if msg.chars().count() > MAX {
+        let cut: String = msg.chars().take(MAX).collect();
+        format!("{cut}…")
+    } else {
+        msg
+    })
 }
 
 #[cfg(target_os = "windows")]
@@ -756,15 +822,6 @@ fn run_stdin(
     }
     match child.wait() {
         Ok(status) if status.success() => Ok(()),
-        _ => Err(TunnelError::KillSwitch(err)),
-    }
-}
-
-/// Run a command (args only), mapping a non-zero exit or spawn failure to `err`.
-#[cfg(target_os = "windows")]
-fn run(program: &str, args: &[&str], err: &'static str) -> Result<(), TunnelError> {
-    match Command::new(program).args(args).output() {
-        Ok(out) if out.status.success() => Ok(()),
         _ => Err(TunnelError::KillSwitch(err)),
     }
 }
@@ -1206,6 +1263,7 @@ mod windows_ruleset_tests {
             "51820",
             Proto::Udp,
             &["192.168.1.0/24".to_string()],
+            &["cvpn0".to_string()],
             &["1.1.1.1".parse().unwrap()],
             Some("10.8.0.2".parse().unwrap()),
         );
@@ -1219,7 +1277,7 @@ mod windows_ruleset_tests {
             s.contains("-RemoteAddress 203.0.113.7 -RemotePort 51820"),
             "{s}"
         );
-        assert!(s.contains("-InterfaceAlias 'cvpn*'"), "{s}");
+        assert!(s.contains("-InterfaceAlias 'cvpn0' "), "{s}");
         assert!(s.contains("-RemoteAddress 192.168.1.0/24"), "{s}");
         assert!(
             s.ends_with("Set-NetFirewallProfile -All -DefaultOutboundAction Block"),
@@ -1230,9 +1288,84 @@ mod windows_ruleset_tests {
 
     #[test]
     fn the_windows_engage_without_split_has_no_bypass_rule() {
-        let s = windows_engage_script("203.0.113.7", "443", Proto::Tcp, &[], &[], None);
+        let s = windows_engage_script("203.0.113.7", "443", Proto::Tcp, &[], &[], &[], None);
         assert!(!s.contains("split bypass"), "{s}");
         assert!(s.contains("-Protocol TCP"), "{s}");
+    }
+
+    /// Phase 1 runs before the sidecar has created the wintun adapter, and
+    /// Windows Firewall refuses an `-InterfaceAlias` rule (wildcard or not)
+    /// with no adapter behind it. That error aborted the whole engage, so
+    /// phase 1 must carry no interface rule at all, and still block last.
+    #[test]
+    fn the_windows_phase_1_engage_names_no_interface() {
+        let s = windows_engage_script(
+            "203.0.113.7",
+            "51820",
+            Proto::Udp,
+            &[],
+            &[],
+            &["1.1.1.1".parse().unwrap()],
+            Some("10.8.0.2".parse().unwrap()),
+        );
+        assert!(!s.contains("-InterfaceAlias"), "{s}");
+        assert!(!s.contains("kill switch — tunnel"), "{s}");
+        // endpoint + 4 DNS rules
+        assert_eq!(s.matches("New-NetFirewallRule").count(), 5, "{s}");
+        assert!(
+            s.contains("-RemoteAddress 203.0.113.7 -RemotePort 51820"),
+            "{s}"
+        );
+        assert!(
+            s.ends_with("Set-NetFirewallProfile -All -DefaultOutboundAction Block"),
+            "{s}"
+        );
+    }
+
+    /// Phase 2 names the adapters that now exist, exactly, in one rule — a
+    /// wildcard would pass only while some `cvpn*` adapter already exists.
+    #[test]
+    fn the_windows_phase_2_engage_allows_each_named_adapter() {
+        let tuns = ["cvpn-entry".to_string(), "cvpn-exit".to_string()];
+        let s = windows_engage_script("203.0.113.7", "51820", Proto::Udp, &[], &tuns, &[], None);
+        assert_eq!(s.matches("kill switch — tunnel").count(), 1, "{s}");
+        assert!(
+            s.contains("-Direction Outbound -Action Allow -InterfaceAlias 'cvpn-entry','cvpn-exit' | Out-Null"),
+            "{s}"
+        );
+        assert!(!s.contains('*'), "{s}");
+        // The tunnel allow is in before the block flips.
+        let tunnel = s.find("kill switch — tunnel").unwrap();
+        let block = s.find("DefaultOutboundAction Block").unwrap();
+        assert!(tunnel < block, "{s}");
+    }
+
+    /// The reporter's error, as the app now shows it.
+    #[test]
+    fn a_powershell_error_is_cut_to_its_message() {
+        let stderr = "New-NetFirewallRule : The specified interface was not found on the system.\r\n\
+                      At line:1 char:281\r\n\
+                      + ... New-NetFirewallRule -DisplayName 'CumulusVPN kill switch — tunnel' ...\r\n\
+                          + FullyQualifiedErrorId : HRESULT 0x80070057,New-NetFirewallRule\r\n";
+        assert_eq!(
+            powershell_error_summary(stderr).as_deref(),
+            Some("The specified interface was not found on the system.")
+        );
+    }
+
+    #[test]
+    fn a_powershell_error_summary_is_bounded() {
+        assert_eq!(powershell_error_summary(""), None);
+        assert_eq!(powershell_error_summary("  \r\n \n"), None);
+        // No "Cmdlet : " prefix: the line as it is.
+        assert_eq!(
+            powershell_error_summary("Access is denied.").as_deref(),
+            Some("Access is denied.")
+        );
+        let long = format!("Set-NetFirewallProfile : {}", "x".repeat(400));
+        let got = powershell_error_summary(&long).unwrap();
+        assert_eq!(got.chars().count(), 161, "{got}");
+        assert!(got.ends_with('…'), "{got}");
     }
 
     /// Traffic flows again first; removing our rules comes second.
