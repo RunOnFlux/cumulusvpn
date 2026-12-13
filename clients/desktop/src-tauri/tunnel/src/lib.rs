@@ -178,6 +178,10 @@ pub enum TunnelError {
     Uapi(&'static str),
     #[error("kill switch error: {0}")]
     KillSwitch(&'static str),
+    /// A kill-switch failure that carries the platform's own reason (today:
+    /// the first line of a Windows PowerShell error).
+    #[error("kill switch error: {0}")]
+    KillSwitchFailed(String),
     #[error("sidecar error: {0}")]
     Sidecar(&'static str),
     #[error("no active tunnel")]
@@ -461,13 +465,28 @@ fn wall_ms() -> i64 {
 }
 
 /// Whether the kill switch needs the phase-2 re-engage once the kernel tun
-/// names are known. Only macOS does: pf cannot name `utunN` up front, so phase 1
-/// blocks it and phase 2 passes it. Linux (nftables) and Windows (WFP) already
-/// allow the tun by the `cvpn*` prefix in phase 1 and ignore `tun_interfaces`,
-/// so re-engaging there would only re-apply the identical ruleset. On Windows
-/// that costs several PowerShell round-trips per hop. Skipping it keeps their
-/// connect sequence exactly what it was before the helper split: one engage.
-const KILL_SWITCH_NEEDS_TUN_PASS: bool = cfg!(target_os = "macos");
+/// names are known.
+///
+/// - macOS: pf cannot name `utunN` up front, so phase 1 blocks it and phase 2
+///   passes it.
+/// - Windows: Windows Firewall resolves `-InterfaceAlias` when the rule is
+///   created and refuses a name with no adapter behind it ("The specified
+///   interface was not found on the system"), even as a `cvpn*` wildcard. The
+///   wintun adapter only exists once `Sidecar::spawn` returns, so phase 1 has
+///   no tunnel rule and phase 2 adds it by name. Phase 1 used to include the
+///   rule, and every kill-switch connect failed with "failed to engage".
+/// - Linux: nftables matches `oifname "cvpn*"` per packet, so phase 1 already
+///   covers the device and re-engaging would only re-apply the same table.
+const KILL_SWITCH_NEEDS_TUN_PASS: bool = cfg!(any(target_os = "macos", target_os = "windows"));
+
+/// A phase-1 engage error as the app shows it: the platform's reason when
+/// there is one, otherwise plain "failed to engage".
+fn phase1_engage_error(e: TunnelError) -> TunnelError {
+    match e {
+        TunnelError::KillSwitchFailed(_) => e,
+        _ => TunnelError::KillSwitch("failed to engage"),
+    }
+}
 
 /// Phase-2 kill-switch engage: replace the ruleset with one that also passes
 /// traffic out the named kernel tun devices.
@@ -718,14 +737,15 @@ impl TunnelManager {
         // while appearing configured (docs/17 §7.1).
         if kill_switch {
             inner.ks_engaged = true;
-            killswitch::engage(
+            if let Err(e) = killswitch::engage(
                 inner.backend,
                 &killswitch::LeakPolicy {
                     endpoint,
                     interface: IFACE,
                     // Phase 1: the sidecar does not exist yet, so there is no tun
                     // name to allow — and nothing to allow it for. Phase 2 runs
-                    // below, once `Sidecar::spawn` reports the real name.
+                    // below (macOS, Windows), once `Sidecar::spawn` reports the
+                    // real name.
                     tun_interfaces: &[],
                     proto,
                     bypass_cidrs: split_bypass,
@@ -733,8 +753,16 @@ impl TunnelManager {
                     dns_servers: &dns_servers,
                     tunnel_address,
                 },
-            )
-            .map_err(|_| TunnelError::KillSwitch("failed to engage"))?;
+            ) {
+                // Clear whatever part of the ruleset did go in (Windows left
+                // its endpoint allow behind on every failed try), as every
+                // later failure below does.
+                let e = phase1_engage_error(e);
+                inner.lift_kill_switch();
+                inner.state = TunnelState::Error;
+                inner.error = Some(e.to_string());
+                return Err(e);
+            }
         } else {
             inner.lift_kill_switch();
         }
@@ -776,8 +804,8 @@ impl TunnelManager {
 
         // Phase 2: the kernel tun name is known now, so re-engage with the pass
         // that lets tunnel traffic out. Before `configure`, so the rule is in
-        // place ahead of the first handshake rather than racing it. macOS only:
-        // on Linux and Windows the `cvpn*` prefix already covers the real name
+        // place ahead of the first handshake rather than racing it. macOS and
+        // Windows; on Linux the `cvpn*` prefix already covers the real name
         // (see `KILL_SWITCH_NEEDS_TUN_PASS`).
         if kill_switch && KILL_SWITCH_NEEDS_TUN_PASS {
             let tuns = [sidecar.interface.clone()];
@@ -968,7 +996,7 @@ impl TunnelManager {
         // bypass can never shadow the entry allowance (§7.2).
         if params.kill_switch {
             inner.ks_engaged = true;
-            killswitch::engage(
+            if let Err(e) = killswitch::engage(
                 inner.backend,
                 &killswitch::LeakPolicy {
                     endpoint: params.entry_endpoint,
@@ -981,8 +1009,13 @@ impl TunnelManager {
                     dns_servers: &dns_servers,
                     tunnel_address,
                 },
-            )
-            .map_err(|_| TunnelError::KillSwitch("failed to engage"))?;
+            ) {
+                let e = phase1_engage_error(e);
+                inner.lift_kill_switch();
+                inner.state = TunnelState::Error;
+                inner.error = Some(e.to_string());
+                return Err(e);
+            }
         } else {
             inner.lift_kill_switch();
         }
@@ -1019,7 +1052,8 @@ impl TunnelManager {
         // Phase 2a: allow the entry tun. This is not just for the entry's own
         // payload — the EXIT device's handshake is encapsulated and leaves the
         // host through this device, so it must be passable before the exit
-        // sidecar is configured below. macOS only (`KILL_SWITCH_NEEDS_TUN_PASS`).
+        // sidecar is configured below. macOS and Windows
+        // (`KILL_SWITCH_NEEDS_TUN_PASS`).
         if params.kill_switch && KILL_SWITCH_NEEDS_TUN_PASS {
             let tuns = [entry_sidecar.interface.clone()];
             if let Err(e) = engage_with_tuns(
@@ -1044,7 +1078,7 @@ impl TunnelManager {
             Ok(s) => s,
             Err(e) => return fail(&mut inner, Some(entry_sidecar), None, false, e),
         };
-        // Phase 2b: both devices known. macOS only, as above.
+        // Phase 2b: both devices known. macOS and Windows, as above.
         if params.kill_switch && KILL_SWITCH_NEEDS_TUN_PASS {
             let tuns = [
                 entry_sidecar.interface.clone(),
