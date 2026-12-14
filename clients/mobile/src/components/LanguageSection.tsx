@@ -6,17 +6,17 @@
  *
  * Text switches at once. Moving into or out of Arabic/Persian also flips the
  * layout direction, which React Native applies only on the next start, so the
- * user is told to restart in that case.
+ * row shows a restart notice until then. It is derived from state, not a dialog:
+ * Android recreates the activity on a locale change, which would drop a dialog.
  */
 import { useEffect, useState } from 'react';
-import { Alert, FlatList, I18nManager, Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, I18nManager, Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { detectLocale, LOCALE_NAMES, RTL_LOCALES, SUPPORTED_LOCALES } from '@cumulusvpn/core';
 import type { Locale } from '@cumulusvpn/core';
 import { Text } from './Text';
 import { useI18n } from '../i18n/I18nProvider';
 import { chevronFor } from '../i18n/rtl';
 import { canSetAppLanguage, getAppLanguage, setAppLanguage } from '../native/appLanguage';
-import { getPreferredLanguages } from '../native/preferredLanguages';
 import { color, radius, space } from '../theme/tokens';
 
 interface Choice {
@@ -51,6 +51,10 @@ export function LanguageSection(): React.JSX.Element {
       ? `${t('settings_language_phone')} · ${LOCALE_NAMES[locale]}`
       : LOCALE_NAMES[locale];
 
+  // The language in effect: the in-app choice, else what the phone resolves to.
+  const effective = chosen ?? locale;
+  const needsRestart = RTL_LOCALES.includes(effective) !== I18nManager.isRTL;
+
   const onPress = (): void => {
     if (inApp) {
       setOpen(true);
@@ -63,12 +67,6 @@ export function LanguageSection(): React.JSX.Element {
     setOpen(false);
     await setAppLanguage(next);
     setChosen(next);
-    const effective = next ?? detectLocale(await getPreferredLanguages());
-    if (RTL_LOCALES.includes(effective) !== I18nManager.isRTL) {
-      Alert.alert(t('settings_section_language'), t('settings_language_restart'), [
-        { text: t('settings_done') },
-      ]);
-    }
   };
 
   const choices: Choice[] = [
@@ -89,6 +87,7 @@ export function LanguageSection(): React.JSX.Element {
         <View style={styles.meta}>
           <Text style={styles.title}>{current}</Text>
           {inApp ? null : <Text style={styles.sub}>{t('settings_language_ios_sub')}</Text>}
+          {needsRestart ? <Text style={styles.notice}>{t('settings_language_restart')}</Text> : null}
         </View>
         <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
       </Pressable>
@@ -154,6 +153,7 @@ const styles = StyleSheet.create({
   meta: { flex: 1 },
   title: { color: color.ink, fontSize: 15, fontWeight: '600' },
   sub: { color: color.inkDim, fontSize: 12, marginTop: 2 },
+  notice: { color: color.cyan, fontSize: 12, marginTop: 4 },
   chev: { color: color.inkDim, fontSize: 20 },
   pickerRoot: {
     flex: 1,

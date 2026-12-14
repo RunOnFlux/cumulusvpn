@@ -1,9 +1,9 @@
 /**
  * Settings → Language (#221): Android picks in-app and writes the OS per-app
- * language; iOS opens the app's Settings page; an RTL switch asks for a restart.
+ * language; iOS opens the app's Settings page; an RTL switch shows a restart notice.
  */
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
-import { Alert, I18nManager, Linking, NativeModules, Platform, Text } from 'react-native';
+import { I18nManager, Linking, NativeModules, Platform, Text } from 'react-native';
 import { LanguageSection } from './LanguageSection';
 import { withI18n } from '../test/withI18n';
 
@@ -81,22 +81,24 @@ describe('Android', () => {
     expect(native.setAppLanguage).toHaveBeenLastCalledWith(null);
   });
 
-  it('asks for a restart only when the layout direction changes', async () => {
-    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  it('shows a restart notice only when the layout direction changes', async () => {
+    // A locale change recreates the Android activity, so the notice must be
+    // derived from state (and survive a remount), not a one-shot dialog.
+    const notice = 'Restart CumulusVPN to switch the layout direction.';
     const r = await render();
     await press(r, 'Phone language · English');
     await press(r, 'Deutsch');
-    expect(alert).not.toHaveBeenCalled();
+    expect(texts(r)).not.toContain(notice);
 
     expect(I18nManager.isRTL).toBe(false);
     await press(r, 'English');
     await press(r, 'العربية');
-    expect(alert).toHaveBeenCalledWith(
-      'Language',
-      'Restart CumulusVPN to switch the layout direction.',
-      expect.any(Array),
-    );
-    alert.mockRestore();
+    expect(texts(r)).toContain(notice);
+
+    // After the activity is recreated the screen mounts fresh.
+    native.getAppLanguage.mockResolvedValueOnce('ar');
+    const again = await render();
+    expect(texts(again)).toContain(notice);
   });
 });
 
