@@ -568,8 +568,12 @@ def asc_upload(http, locales: list[AscLocale], version: str, text_only: bool,
     info_id = asc_find_app_info(http, app_id)
     log(f"asc: app {app_id}, version {version} ({version_id}) editable, appInfo {info_id}")
     types = asc_display_types(iphone69_type)
-    ver_locs = {x["attributes"]["locale"]: x["id"] for x in
-                get_all(http, f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")}
+    ver_rows = get_all(http, f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")
+    ver_locs = {x["attributes"]["locale"]: x["id"] for x in ver_rows}
+    # Support URL is required per locale; reuse the en-US URLs for every language.
+    en_attrs = next((x.get("attributes", {}) for x in ver_rows
+                     if x["attributes"]["locale"] == "en-US"), {})
+    shared_urls = {k: en_attrs[k] for k in ("supportUrl", "marketingUrl") if en_attrs.get(k)}
     info_locs = {x["attributes"]["locale"]: x["id"] for x in
                  get_all(http, f"/v1/appInfos/{info_id}/appInfoLocalizations")}
     stats = {"ok": [], "failed": [], "screenshots": 0}
@@ -578,7 +582,8 @@ def asc_upload(http, locales: list[AscLocale], version: str, text_only: bool,
         try:
             vid, vact = asc_upsert(
                 http, ver_locs, loc.code, "appStoreVersionLocalizations", "appStoreVersionLocalizations",
-                {k: t[k] for k in ("description", "keywords", "promotionalText", "whatsNew")},
+                dict({k: t[k] for k in ("description", "keywords", "promotionalText", "whatsNew")},
+                     **shared_urls),
                 "appStoreVersion", "appStoreVersions", version_id)
             if loc.code not in info_locs:
                 # Creating a version localization makes Apple add the matching

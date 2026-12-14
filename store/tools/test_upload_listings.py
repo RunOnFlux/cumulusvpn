@@ -434,3 +434,28 @@ def test_play_send_for_review_commits_without_draft_flag():
     assert "changesNotSentForReview" not in kwargs
     ul.play_upload(svc, [], True, lambda p: p, log=lambda *_: None)
     assert svc.edits.return_value.commit.call_args.kwargs["changesNotSentForReview"] is True
+
+
+def test_asc_copies_en_us_urls_to_new_locales():
+    import upload_listings as ul
+    calls = []
+    class H:
+        def request(self, m, url, params=None, json_body=None):
+            calls.append((m, url, json_body))
+            if url.startswith("/v1/apps") and m == "GET" and "appStoreVersions" not in url and "appInfos" not in url:
+                return {"data": [{"id": "A"}]}
+            if url == "/v1/apps/A/appStoreVersions":
+                return {"data": [{"id": "V", "attributes": {"versionString": "1.4.0", "appStoreState": "PREPARE_FOR_SUBMISSION"}}]}
+            if url == "/v1/apps/A/appInfos":
+                return {"data": [{"id": "I", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION", "state": "PREPARE_FOR_SUBMISSION"}}]}
+            if url.endswith("appStoreVersionLocalizations") and m == "GET":
+                return {"data": [{"id": "E", "attributes": {"locale": "en-US", "supportUrl": "https://x/s", "marketingUrl": None}}]}
+            if url.endswith("appInfoLocalizations") and m == "GET":
+                return {"data": [{"id": "IE", "attributes": {"locale": "de-DE"}}]}
+            return {"data": {"id": "N"}}
+    loc = ul.AscLocale(code="de-DE", text={"description": "d", "keywords": "k", "promotionalText": "p",
+                                           "whatsNew": "w", "name": "n", "subtitle": "s"}, folders={})
+    ul.asc_upload(H(), [loc], "1.4.0", True, log=lambda *_: None)
+    post = [b for m, u, b in calls if m == "POST" and u == "/v1/appStoreVersionLocalizations"][0]
+    assert post["data"]["attributes"]["supportUrl"] == "https://x/s"
+    assert "marketingUrl" not in post["data"]["attributes"]
