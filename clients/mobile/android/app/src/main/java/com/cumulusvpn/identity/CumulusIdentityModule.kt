@@ -1,6 +1,7 @@
 package com.cumulusvpn.identity
 
 import com.cumulusvpn.i18n.AppLocale
+import com.facebook.react.bridge.UiThreadUtil
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -129,6 +130,32 @@ class CumulusIdentityModule(
             promise.resolve(out)
         } catch (e: Exception) {
             promise.reject("E_LOCALE", e.message, e)
+        }
+    }
+
+    /**
+     * The per-app language the user chose (BCP-47 tags, comma-separated), or null when
+     * the app follows the phone's language. See AppLocale.chosen.
+     */
+    @ReactMethod
+    fun getAppLanguage(promise: Promise) {
+        try {
+            promise.resolve(AppLocale.chosen(reactApplicationContext)?.toLanguageTags())
+        } catch (e: Exception) {
+            promise.reject("E_LOCALE", e.message, e)
+        }
+    }
+
+    /** Sets the per-app language (a BCP-47 tag), or null to follow the phone. */
+    @ReactMethod
+    fun setAppLanguage(tag: String?, promise: Promise) {
+        UiThreadUtil.runOnUiThread {
+            try {
+                AppLocale.setChosen(reactApplicationContext, tag)
+                promise.resolve(null)
+            } catch (e: Exception) {
+                promise.reject("E_LOCALE", e.message, e)
+            }
         }
     }
 

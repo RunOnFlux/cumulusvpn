@@ -6,6 +6,7 @@ import type { Locale, Params } from '@cumulusvpn/core';
 import { CATALOGS } from './index';
 import type { MessageKey } from './index';
 import { getPreferredLanguages } from '../native/preferredLanguages';
+import { onAppLanguageChanged } from '../native/appLanguage';
 import { logI18nProbeOnce } from './probe';
 import { formatRich } from './rich';
 import type { RichHandlers } from './rich';
@@ -76,10 +77,13 @@ export function I18nProvider({
         detect();
       }
     });
+    // A language picked in-app (Settings → Language) takes effect at once.
+    const unsubscribe = onAppLanguageChanged(detect);
     return () => {
       alive = false;
       clearTimeout(timer);
       sub.remove();
+      unsubscribe();
     };
   }, [fixed]);
 

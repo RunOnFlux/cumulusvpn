@@ -26,6 +26,7 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     // Before React Native reads its layout direction (I18nManager.isRTL).
+    AppLocale.applyStoredChoice(this)
     AppLocale.applyLayoutDirection(this)
     loadReactNative(this)
   }

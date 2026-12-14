@@ -293,6 +293,10 @@ export const fr: Catalog = {
   settings_section_dns: 'DNS',
   settings_section_split: 'Split tunneling',
   settings_section_identity: 'Votre identité',
+  settings_section_language: 'Langue',
+  settings_language_phone: 'Langue du téléphone',
+  settings_language_ios_sub: 'Modifiez-la dans Réglages',
+  settings_language_restart: 'Redémarrez CumulusVPN pour changer le sens de l’affichage.',
   settings_section_privacy: 'Confidentialité et assistance',
   settings_privacy_data_label:
     'Quelles données CumulusVPN collecte et comment elles sont utilisées',

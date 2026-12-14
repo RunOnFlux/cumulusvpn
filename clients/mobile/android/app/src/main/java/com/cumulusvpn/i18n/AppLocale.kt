@@ -4,6 +4,8 @@ import android.app.LocaleManager
 import android.content.Context
 import android.os.Build
 import android.os.LocaleList
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import com.facebook.react.modules.i18nmanager.I18nUtil
 
 /** The app's effective language list, and the layout direction that follows from it. */
@@ -49,19 +51,55 @@ object AppLocale {
     /** Whether the app language for this list lays out right to left. */
     fun isRtl(tags: List<String>): Boolean = appLanguage(tags) in RTL_LANGUAGES
 
+    /** Where the in-app language choice is kept below API 33 (no system per-app language). */
+    private const val PREFS = "cumulus_app_locale"
+    private const val PREFS_KEY = "tags"
+
     /**
-     * The per-app language chosen in system Settings (API 33+, LocaleManager), or else
-     * the system language list. Below API 33 the system offers no per-app language and
-     * the app never sets one through AppCompat, so the system list is the effective one.
+     * The per-app language the user chose, or null for "follow the phone". API 33+: the
+     * platform value (LocaleManager), which the in-app picker and the system App
+     * languages page both write, so they never disagree. Older: the in-app picker's
+     * choice, kept in SharedPreferences because these versions have no system setting.
      */
-    fun preferred(context: Context): LocaleList {
+    fun chosen(context: Context): LocaleList? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val app = context.getSystemService(LocaleManager::class.java)?.applicationLocales
-            if (app != null && !app.isEmpty) {
-                return app
-            }
+            return if (app != null && !app.isEmpty) app else null
         }
-        return LocaleList.getDefault()
+        val tags = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(PREFS_KEY, null)
+        return if (tags.isNullOrEmpty()) null else LocaleList.forLanguageTags(tags)
+    }
+
+    /** The chosen per-app language, else the system language list. */
+    fun preferred(context: Context): LocaleList = chosen(context) ?: LocaleList.getDefault()
+
+    /**
+     * Sets the per-app language (BCP-47 tags, e.g. "de" or "zh-Hans"), or clears it with
+     * null / "" to follow the phone. Call on the main thread: AppCompat recreates the
+     * running activities so native text switches at once. API 33+ AppCompat forwards to
+     * LocaleManager; older versions also keep the choice for the next start
+     * ([applyStoredChoice]). The layout direction still changes only on restart.
+     */
+    fun setChosen(context: Context, tags: String?) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            if (tags.isNullOrEmpty()) prefs.remove(PREFS_KEY) else prefs.putString(PREFS_KEY, tags)
+            prefs.commit()
+        }
+        AppCompatDelegate.setApplicationLocales(
+            if (tags.isNullOrEmpty()) LocaleListCompat.getEmptyLocaleList()
+            else LocaleListCompat.forLanguageTags(tags),
+        )
+    }
+
+    /**
+     * Below API 33, re-applies the in-app choice at process start (the platform keeps
+     * no per-app language there). Call from Application.onCreate, before any activity.
+     */
+    fun applyStoredChoice(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+        val tags = chosen(context)?.toLanguageTags() ?: return
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tags))
     }
 
     /**

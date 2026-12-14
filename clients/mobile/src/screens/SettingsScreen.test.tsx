@@ -196,6 +196,8 @@ describe('<SettingsScreen />', () => {
       'AdGuard DNS',
       'Cloudflare for Families',
       'cumulusvpn.com',
+      // Language names are shown in their own language, never translated.
+      'Deutsch',
     ];
     const r = await render(
       makeVpn({

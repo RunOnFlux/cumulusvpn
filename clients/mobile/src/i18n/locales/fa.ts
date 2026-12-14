@@ -285,6 +285,10 @@ export const fa: Catalog = {
   settings_section_dns: '\u200FDNS',
   settings_section_split: 'تقسیم تونل',
   settings_section_identity: 'هویت شما',
+  settings_section_language: 'زبان',
+  settings_language_phone: 'زبان تلفن',
+  settings_language_ios_sub: 'در تنظیمات تغییرش دهید',
+  settings_language_restart: 'برای تغییر جهت صفحه، CumulusVPN را دوباره باز کنید.',
   settings_section_privacy: 'حریم خصوصی و پشتیبانی',
   settings_privacy_data_label:
     '\u200FCumulusVPN چه داده‌هایی جمع می‌کند و چگونه از آن‌ها استفاده می‌شود',
