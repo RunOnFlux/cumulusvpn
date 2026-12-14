@@ -264,7 +264,7 @@ export const ko: Catalog = {
   settings_autoconnect_sub: '앱을 열면 자동으로 연결합니다',
   settings_killswitch_title: '킬 스위치',
   settings_killswitch_sub: 'VPN이 끊기면 모든 트래픽 차단',
-  settings_stealth_title: 'Stealth 모드',
+  settings_stealth_title: '스텔스 모드',
   settings_stealth_sub: 'VPN 트래픽을 위장해 차단을 우회합니다. 속도가 느려집니다.',
   settings_diversity_title: '노드 다양성',
   settings_diversity_sub: '멀티홉의 진입과 종료를 서로 다른 네트워크로 강제합니다',

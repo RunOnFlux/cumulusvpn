@@ -251,7 +251,7 @@ export const zh: Catalog = {
   settings_autoconnect_sub: '打开应用时自动连接',
   settings_killswitch_title: '终止开关',
   settings_killswitch_sub: 'VPN 断开时拦截所有流量',
-  settings_stealth_title: 'Stealth 模式',
+  settings_stealth_title: '隐身模式',
   settings_stealth_sub: '伪装 VPN 流量以突破封锁。速度较慢。',
   settings_diversity_title: '节点多样性',
   settings_diversity_sub: '强制多跳的入口和出口使用不同的网络',
