@@ -12,7 +12,7 @@ re-shoot on a physical iPhone for a connected hero (see below).
 
 Captured 2026-07-22 from a **Release** build running on the **iOS 18.6 Simulator
 (iPhone 16 Pro Max)**, seated in the official Apple iPhone bezel by
-`.claude/skills/appstore-screenshots/compositor.py`. Raws live in `../raw/ios/`.
+`.claude/skills/appstore-screenshots/compositor.py`. Raws live in `../raw/ios/en/`.
 This replaces the previous Android-in-bezel placeholder set, which was **not**
 uploadable under Apple 2.3.3 / 2.3.10.
 
@@ -28,6 +28,31 @@ Build provenance:
 
 Slots: `iphone-6.9/` (1320×2868, master), `iphone-6.7/` (1290×2796),
 `iphone-6.5/` (1242×2688). All verified at those exact dimensions.
+
+## Frames (6 per slot)
+
+| File | Screen |
+|------|--------|
+| `01-connect.png`    | Connect: tap-to-connect hero |
+| `02-privacy.png`    | Privacy disclosure |
+| `03-countries.png`  | Choose location: country list |
+| `04-killswitch.png` | Kill switch |
+| `05-multihop.png`   | Multi-hop routing |
+| `06-brand.png`      | Brand frame |
+
+There is no tier frame (no purchase UI in the iOS app) and no dns frame (Play only). The kicker
+and headline on each frame come from the `screenshots` block of `store/listings/en.json`; this
+folder is not the source for the text.
+
+The files here are the English set only. Localized sets are generated per locale by
+`.claude/skills/appstore-screenshots` and are not committed:
+
+```
+cd .claude/skills/appstore-screenshots && python3 compositor.py --locale all
+```
+
+Output goes to `.claude/skills/appstore-screenshots/output/apple/<locale>/<slot>/`. After
+changing English captions or raws, regenerate and copy the `en` output over these folders.
 
 **Re-captures (2026-07-23):**
 - `02-countries.png` re-taken after the fleet expansion, from a Release build
@@ -47,12 +72,10 @@ iPhone (Netherlands exit, elapsed time, live throughput — raw 1170×2532).
 Packet-tunnel extensions still do not run on the iOS Simulator, so any future
 connected-state re-capture must again use a physical device: run the Release
 build, connect, capture via Xcode → Devices and Simulators (or
-`xcrun devicectl`), replace `../raw/ios/connect.png`, regenerate with
+`xcrun devicectl`), replace `../raw/ios/en/connect.png`, regenerate with
 `cd .claude/skills/appstore-screenshots && python3 compositor.py --locale en`,
 and copy the output back over these files.
 
-## iPad — still missing
+## iPad
 
-The app is universal (`TARGETED_DEVICE_FAMILY "1,2"`), so App Store Connect also
-requires a **13" iPad (2064×2752)** set, which does not exist yet. Either
-capture one or drop iPad support (`TARGETED_DEVICE_FAMILY "1"`).
+The 13" iPad set (2064×2752, unframed) lives in `ipad-13/`; see its README.

@@ -5,7 +5,7 @@ slot, required because the app is universal, `TARGETED_DEVICE_FAMILY "1,2"`).
 
 Captured 2026-07-22 from a **Release** build on the **iPad Pro 13-inch (M4)
 Simulator**, at the exact **2064×2752** the 13" slot requires. Raws in
-`../../raw/ios-ipad/`.
+`../../raw/ios-ipad/en/`.
 
 ## Unframed — on purpose
 
@@ -25,10 +25,14 @@ following the 1.0.2 (15) rejection.
 
 | File | Screen |
 |------|--------|
-| `01-connect.png`   | Connect — **connected**, Germany, session stats |
-| `02-countries.png` | Choose location — country list with quality ratings |
-| `03-tier.png`      | Settings — plan status, kill switch, Stealth mode |
-| `04-multihop.png`  | Connect — multi-hop route-style selector |
+| `01-connect.png`    | Connect — **connected**, Germany, session stats |
+| `02-privacy.png`    | Privacy disclosure |
+| `03-countries.png`  | Choose location — country list with quality ratings |
+| `04-killswitch.png` | Kill switch |
+| `05-multihop.png`   | Connect — multi-hop route-style selector |
+
+These are the English raws (`../../raw/ios-ipad/en/`), flattened to RGB. The set matches the
+iPhone frame list minus the brand frame; there is no tier frame.
 
 `01-connect` is a live connected hero now. Packet-tunnel extensions still do not
 run on the Simulator; screenshot mode supplies the session, and the latency
@@ -38,11 +42,9 @@ documented in `screenshot.ts` — the short version is representative-not-invent
 numbers, throughput under the free tier's own 100 KB/s cap, and no fabricated
 features. `yarn verify:no-demo-data` proves none of it ships.
 
-`03-tier` is the Settings screen, restored in place of the privacy-disclosure
-frame that briefly held slot 3. This does not re-open the 2.3.7 finding: Apple
-cited the **overlay copy** the iPhone set puts on this frame ("FREE TIER / Free
-to use…"), not the screen. The iPad set is unframed and carries no overlay copy
-at all, so there is nothing here for 2.3.7 to attach to.
+The Settings/tier screen is not in the set: the 2.3.7 finding cited overlay copy on the iPhone
+frames, and the iPad set carries no overlay copy at all, so dropping the frame is a choice about
+the frame list, not a compliance fix.
 
 ### Known cosmetic artifact
 

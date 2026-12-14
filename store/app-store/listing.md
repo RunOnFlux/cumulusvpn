@@ -1,44 +1,47 @@
-# App Store Connect — Listing Copy (CumulusVPN, iOS)
+# App Store Connect — Listing (CumulusVPN, iOS)
 
-All fields below are ready to paste into App Store Connect. Character limits are Apple's;
-counts are noted and were verified to fit. Primary locale: **English (U.S.)**.
+Primary locale: **English (U.S.)**. Bundle ID: `com.cumulusvpn.app` · Tunnel extension:
+`com.cumulusvpn.app.PacketTunnel`
 
-Bundle ID: `com.cumulusvpn.app` · Tunnel extension: `com.cumulusvpn.app.PacketTunnel`
+**The listing text is not in this file.** Name, subtitle, promotional text, keywords, description
+and "What's New" for the 24 App Store languages (all but `fa` and `sw`) live in
+`store/listings/<locale>.json` (English source: `store/listings/en.json`; schema, limits and
+validator: `store/listings/README.md`). Paste from there. Character limits are Apple's: name 30,
+subtitle 30, promotional text 170, keywords 100, description 4000, what's new 4000.
 
 ---
 
-## App Name (max 30) — 10 chars
-```
-CumulusVPN
-```
-Note: The generic "FluxVPN" name is crowded on the stores (see docs/08). We ship as
-**CumulusVPN** and describe "powered by Flux Cloud" in the subtitle/body rather than in
-the app name, to keep the name clearable and distinct.
+## Why the copy reads the way it does (English)
 
-## Subtitle (max 30) — 24 chars
-```
-Private VPN. No account.
-```
-Alternate (22): `No-account private VPN`
+**Name** (`CumulusVPN`, 10 chars): unchanged; the name is the brand and stays clear of the crowded
+generic names (the generic "FluxVPN" name is crowded on the stores, see docs/08). "Powered by Flux
+Cloud" is described in the body rather than in the name, to keep the name clearable and distinct.
 
-## Promotional Text (max 170, editable anytime without review) — 149 chars
-```
-No sign-up, no email, no logs. Generate a key, tap connect. Multi-hop routing means no single server ever sees both who you are and where you go.
-```
+**Subtitle** (`Stay private. No sign-up.`, 25 chars): outcome first, then the thing that makes this
+app different. "VPN" is already in the name and the keywords, so the subtitle does not need to
+repeat it. Alternate that keeps the word visible: `Private VPN. No sign-up.` (24).
 
-## Keywords (max 100, comma-separated, no spaces) — 90 chars
-```
-vpn,wireguard,privacy,no log,decentralized,flux,secure,tunnel,anonymous,wifi,proxy,cumulus
-```
-Rationale: the app name and subtitle already carry "CumulusVPN / private / account", so keywords
-avoid repeating them (Apple indexes name+subtitle+keywords together). No competitor brand names
-(Apple rejects those).
+**Promotional text** (149 chars; editable anytime without review): situations the reader
+recognises, then the two differentiators, then how little effort it takes. No price wording.
 
-`cumulus` is the one deliberate exception. Apple indexes name+subtitle+keywords as one token set,
-and it is undocumented whether it splits the compound `CumulusVPN` into `cumulus` + `vpn`. If it
-does not, the very common query "cumulus vpn" matches only the `vpn` half and we lose our own
-brand search. The standalone token costs 8 of the 18 spare characters and removes that risk —
-`cumulus` is not a repeat of `cumulusvpn`, it is the token that might otherwise not exist.
+**Keywords** (95 chars): `cumulus` and `vpn` stay as standalone tokens. Apple indexes
+name + subtitle + keywords as one token set, and it is undocumented whether it splits the compound
+`CumulusVPN` into `cumulus` + `vpn`. If it does not, the very common query "cumulus vpn" matches
+only the `vpn` half and we lose our own brand search; the standalone token removes that risk
+(`cumulus` is not a repeat of `cumulusvpn`, it is the token that might otherwise not exist).
+`private`, `sign` and `up` are covered by the subtitle, so they are not repeated. `anonymous` is
+removed because the listing says the app is not anonymity software, and a keyword should not
+contradict that (this costs some search volume and was the owner's call). `tunnel` is replaced by
+`kill switch` and `multi hop`, which are real features people search for. No competitor names
+(Apple rejects those), no price words, no coin ticker.
+
+**Description**: same structure as the Play text, with the Keychain backup, Apple subscription
+names, prices, EULA and privacy links (Guideline 3.1.2). No words from the iOS exclusion list
+(cryptocurrency, wallet, voucher, blockchain, the FLUX ticker); "Flux" appears only as the brand.
+Split tunneling is not mentioned on iOS (owner decision 2026-12-10). "Premium belongs to your key,
+not to an account" follows the app's own wording.
+
+---
 
 ## Support URL
 ```
@@ -67,7 +70,8 @@ display names + prices appear on the product page under "In-App Purchases" once 
 
 **Auto-renewable subscription metadata requirements (Guideline 3.1.2):** the app metadata must
 carry a functional **Terms of Use (EULA)** link and the **Privacy Policy** link. We use Apple's
-standard EULA, so no custom EULA upload — reference it in the description/metadata:
+standard EULA, so no custom EULA upload — it is referenced in the description (see
+`store/listings/<locale>.json`):
 
 - Terms of Use (EULA): `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
 - Privacy Policy: `https://cumulusvpn.com/privacy`
@@ -89,68 +93,7 @@ Utilities
 Productivity
 ```
 
----
-
-## Description (max 4000)
-
-```
-CumulusVPN is a decentralized VPN that respects your privacy by design — not by promise.
-
-NO ACCOUNT, EVER
-There is no sign-up, no email, no password, no phone number. Open the app and it generates a
-private key on your device. That key is your only identity, and it is never sent to us or to any
-VPN server. The app keeps one encrypted backup of it in your iPhone's Keychain, so reinstalling
-keeps it — on by default, and you can turn it off in the app's Settings.
-
-NO LOGS, AND WE MEAN IT
-We do not record the sites you visit, your DNS queries, your traffic, or your connection
-history. Our servers keep the minimum routing state in memory only — it is erased when the
-server restarts. There is no activity database to leak, sell, or hand over, because it does
-not exist.
-
-ONE TAP TO CONNECT
-Pick a country, tap connect. Modern WireGuard® encryption protects your traffic on public
-Wi-Fi, hotels, airports, and untrusted networks. Fast handshakes, automatic reconnection, and
-gateway failover keep you online.
-
-FREE TIER FOREVER
-Every install includes a genuinely free tier — no trial, no card, no account.
-
-PREMIUM, IF YOU WANT IT
-Premium lifts the speed cap and gives you full speed on every server in the network. It is an
-optional auto-renewable subscription — Premium Monthly at $1.99/month, or Premium Annual at
-$14.99/year — and the free tier never expires if you skip it. Because there is no account,
-premium applies to the device you buy it on rather than to a person, so a second device needs
-its own subscription. Cancel any time in your App Store subscriptions.
-
-Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://cumulusvpn.com/privacy
-
-RUN ON A DECENTRALIZED NETWORK
-CumulusVPN servers run as apps on the Flux decentralized cloud, on nodes with static IPs run
-by independent operators — not on a single company's servers, and never on other users'
-devices. It is a different, more resilient shape for a VPN.
-
-OPTIONAL MULTI-HOP FOR MAXIMUM PRIVACY
-Turn on multi-hop and your traffic is routed through two servers, so that no single server ever
-sees both who you are and where you are going. It is slower — we tell you exactly how much — and
-it is your choice, off by default.
-
-HONEST ABOUT WHAT A VPN CAN AND CANNOT DO
-CumulusVPN protects you from local-network snooping, ISP logging, and geo-restrictions. It is
-not anonymity software like Tor, and we say so plainly. No overselling.
-
-Built by the Flux team. Powered by Flux Cloud. Privacy that is structural, not a slogan.
-
-WireGuard is a registered trademark of Jason A. Donenfeld.
-```
-
-## What's New in This Version (release notes, 26-language release)
-```
-Now in 26 languages — the app follows your phone's language (or the per-app language setting).
-```
-
-## What's New in This Version (release notes, first release)
+## What's New in This Version (release notes, first release — historical)
 ```
 First public release of CumulusVPN.
 - One-tap WireGuard connection, no account required

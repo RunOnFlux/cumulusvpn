@@ -1,0 +1,53 @@
+{
+  "locale": "fi",
+  "play": {
+    "code": "fi-FI",
+    "title": "CumulusVPN: VPN ilman lokeja",
+    "shortDescription": "Cumulus VPN: yksityisyys joka verkossa. Ei rekisteröintiä, ei lokeja, ilmainen.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) pitää tekemisesi verkossa yksityisenä kysymättä, kuka olet. Ei tiliä, ei toimintalokeja, yhteys yhdellä napautuksella.\n\nYKSITYISESTI MISSÄ TAHANSA VERKOSSA\nKahvilan, hotellin tai lentokentän julkista Wi-Fiä voi seurata se, joka verkkoa ylläpitää. CumulusVPN salaa yhteytesi WireGuardilla, joten käyttämäsi verkko ja internetoperaattorisi eivät näe, millä sivuilla käyt. Yhdistä yhdellä napautuksella. Jos yhteys katkeaa, sovellus yhdistää uudelleen itse.\n\nKÄYTÄ KERTOMATTA, KUKA OLET\nEi rekisteröitymistä, sähköpostia, salasanaa eikä puhelinnumeroa. Sovellus luo laitteellesi yksityisen avaimen, ja se avain on ainoa identiteettisi. Sitä ei koskaan lähetetä meille eikä millekään VPN-palvelimelle. Androidin Block Storeen tallennettu salattu varmuuskopio palauttaa sen, kun asennat sovelluksen uudelleen. Varmuuskopio on oletuksena päällä, ja voit poistaa sen käytöstä asetuksista.\n\nTEKEMISIÄSI EI KIRJATA LOKEIHIN\nEmme tallenna, millä sivuilla käyt, DNS-hakujasi, liikennettäsi emmekä yhteyshistoriaasi. Palvelimet pitävät muistissa vain reitityksen vaatimat tiedot, ja ne poistuvat, kun palvelin käynnistyy uudelleen. Toimintatietokantaa ei ole, joten mitään ei voi vuotaa, myydä tai luovuttaa.\n\nILMAINEN, NIIN PITKÄÄN KUIN HALUAT\nIlmaisversio ei vaadi kokeilujaksoa, korttia eikä tiliä, eikä se vanhene. Nopeus on rajattu 100 KB/s:iin, ja sovellus näyttää rajan päänäkymässään.\n\nVALITSE, MISTÄ NÄYTÄT TULEVAN\nValitse maa tai anna sovelluksen valita lähin ja vähiten kuormitettu palvelin. Näet jokaisen palvelimen vasteajan ja kuormituksen ennen yhdistämistä.\n\nEI SUOJAAMATONTA LIIKENNETTÄ, JOS VPN KATKEAA\nOta kill switch käyttöön, niin sovellus estää kaiken liikenteen, kunnes VPN-yhteys palaa.\n\nLISÄÄ YKSITYISYYTTÄ TARPEEN MUKAAN\nMulti-hop ohjaa liikenteesi kahden palvelimen kautta, joten mikään yksittäinen palvelin ei näe sekä sitä, kuka olet, että sitä, minne olet menossa. Se on hitaampi, sovellus kertoo kuinka paljon, ja oletuksena se on pois päältä.\n\nENEMMÄN HALLINTAA\n- Valitse DNS-palvelu, myös sellainen, joka estää seurannan tai tunnetut haitalliset sivustot.\n- Stealth-tila naamioi VPN-liikenteen verkoissa, jotka yrittävät estää VPN:t. Se on hitaampi.\n- Jaettu tunnelointi (Premium): valitse, mitkä sovellukset tai osoitteet käyttävät VPN:ää.\n- Sovellus noudattaa laitteesi kieltä: 26 kieltä.\n\nPALVELIMIA YLLÄPITÄVÄT RIIPPUMATTOMAT TOIMIJAT\nCumulusVPN:n palvelimet toimivat sovelluksina hajautetussa Flux-pilvessä, kiinteän IP-osoitteen solmuilla, joita ylläpitävät riippumattomat toimijat. Ne eivät ole yhden yrityksen konesalissa, eivätkä ne koskaan toimi muiden käyttäjien laitteilla.\n\nMITÄ VPN VOI JA EI VOI TEHDÄ\nCumulusVPN suojaa sinua urkinnalta paikallisissa verkoissa ja internetoperaattorisi lokikirjauksilta, ja sen avulla voit yhdistää toisen maan kautta. Se ei ole Torin kaltainen anonymiteettiohjelmisto, ja sivustot, joille kirjaudut, tietävät edelleen, kuka olet.\n\nPREMIUM, JOS HALUAT\nPremium antaa täyden nopeuden kaikilla palvelimilla ja avaa jaetun tunneloinnin. Se on vapaaehtoinen tilaus: $1.99/kk tai $14.99/vuosi, laskutus Google Playn kautta. Voit peruuttaa milloin tahansa Play-tilauksistasi. VPN:n käyttö ei koskaan vaadi ostoa. Premium kuuluu avaimellesi, ei tilille: tallenna palautusavaimesi (asetuksissa), niin saat Premiumin takaisin uudelleenasennuksen jälkeen tai uudella puhelimella.\n\nToimii Flux Cloudissa.\n\nKäyttöoikeudet: CumulusVPN käyttää Androidin VpnServiceä salatun tunnelin luomiseen. Se on ainoa arkaluonteinen käyttöoikeus, jota sovellus tarvitsee. Se ei pyydä sijaintiasi, yhteystietojasi, kameraa, mikrofonia eikä tallennustilaa.\n\nWireGuard on Jason A. Donenfeldin rekisteröity tavaramerkki.",
+    "whatsNew": "Käytä CumulusVPN:ää omalla kielelläsi. Sovellus on nyt saatavilla 26 kielellä ja noudattaa puhelimesi kieltä (tai sovelluskohtaista kieliasetusta)."
+  },
+  "appStore": {
+    "code": "fi",
+    "name": "CumulusVPN",
+    "subtitle": "Yksityisesti. Ilman tiliä.",
+    "promotionalText": "Pysy yksityisenä julkisessa Wi-Fissä, kotona ja matkoilla. Ei rekisteröintiä eikä toimintalokeja: avaa sovellus, napauta kerran, ja yhteytesi on salattu.",
+    "keywords": "vpn,cumulus,wireguard,flux,yksityisyys,tietoturva,salaus,wifi,proxy,lokit,kill switch,multi hop",
+    "description": "CumulusVPN pitää tekemisesi verkossa yksityisenä kysymättä, kuka olet. Ei tiliä, ei toimintalokeja, yhteys yhdellä napautuksella.\n\nYKSITYISESTI MISSÄ TAHANSA VERKOSSA\nKahvilan, hotellin tai lentokentän julkista Wi-Fiä voi seurata se, joka verkkoa ylläpitää. CumulusVPN salaa yhteytesi WireGuardilla, joten käyttämäsi verkko ja internetoperaattorisi eivät näe, millä sivuilla käyt. Yhdistä yhdellä napautuksella. Jos yhteys katkeaa, sovellus yhdistää uudelleen itse.\n\nKÄYTÄ KERTOMATTA, KUKA OLET\nEi rekisteröitymistä, sähköpostia, salasanaa eikä puhelinnumeroa. Sovellus luo laitteellesi yksityisen avaimen, ja se avain on ainoa identiteettisi. Sitä ei koskaan lähetetä meille eikä millekään VPN-palvelimelle. iPhonesi Keychainiin tallennettu salattu kopio palauttaa sen, kun asennat sovelluksen uudelleen. Varmuuskopio on oletuksena päällä, ja voit poistaa sen käytöstä asetuksista.\n\nTEKEMISIÄSI EI KIRJATA LOKEIHIN\nEmme tallenna, millä sivuilla käyt, DNS-hakujasi, liikennettäsi emmekä yhteyshistoriaasi. Palvelimet pitävät muistissa vain reitityksen vaatimat tiedot, ja ne poistuvat, kun palvelin käynnistyy uudelleen. Toimintatietokantaa ei ole, joten mitään ei voi vuotaa, myydä tai luovuttaa.\n\nILMAINEN, NIIN PITKÄÄN KUIN HALUAT\nIlmaisversio ei vaadi kokeilujaksoa, korttia eikä tiliä, eikä se vanhene. Nopeus on rajattu 100 KB/s:iin, ja sovellus näyttää rajan päänäkymässään.\n\nVALITSE, MISTÄ NÄYTÄT TULEVAN\nValitse maa tai anna sovelluksen valita lähin ja vähiten kuormitettu palvelin. Näet jokaisen palvelimen vasteajan ja kuormituksen ennen yhdistämistä.\n\nEI SUOJAAMATONTA LIIKENNETTÄ, JOS VPN KATKEAA\nOta kill switch käyttöön, niin sovellus estää kaiken liikenteen, kunnes VPN-yhteys palaa.\n\nLISÄÄ YKSITYISYYTTÄ TARPEEN MUKAAN\nMulti-hop ohjaa liikenteesi kahden palvelimen kautta, joten mikään yksittäinen palvelin ei näe sekä sitä, kuka olet, että sitä, minne olet menossa. Se on hitaampi, sovellus kertoo kuinka paljon, ja oletuksena se on pois päältä.\n\nENEMMÄN HALLINTAA\n- Valitse DNS-palvelu, myös sellainen, joka estää seurannan tai tunnetut haitalliset sivustot.\n- Stealth-tila naamioi VPN-liikenteen verkoissa, jotka yrittävät estää VPN:t. Se on hitaampi.\n- Sovellus noudattaa laitteesi kieltä: 26 kieltä.\n\nPALVELIMIA YLLÄPITÄVÄT RIIPPUMATTOMAT TOIMIJAT\nCumulusVPN:n palvelimet toimivat sovelluksina hajautetussa Flux-pilvessä, kiinteän IP-osoitteen solmuilla, joita ylläpitävät riippumattomat toimijat. Ne eivät ole yhden yrityksen konesalissa, eivätkä ne koskaan toimi muiden käyttäjien laitteilla.\n\nMITÄ VPN VOI JA EI VOI TEHDÄ\nCumulusVPN suojaa sinua urkinnalta paikallisissa verkoissa ja internetoperaattorisi lokikirjauksilta, ja sen avulla voit yhdistää toisen maan kautta. Se ei ole Torin kaltainen anonymiteettiohjelmisto, ja sivustot, joille kirjaudut, tietävät edelleen, kuka olet.\n\nPREMIUM, JOS HALUAT\nPremium antaa täyden nopeuden kaikilla palvelimilla. Se on vapaaehtoinen, automaattisesti uusiutuva tilaus: Premium Monthly hintaan $1.99/kk tai Premium Annual hintaan $14.99/vuosi. Jos et tilaa, ilmaisversio ei vanhene koskaan. Voit peruuttaa milloin tahansa App Store -tilauksistasi. Premium kuuluu avaimellesi, ei tilille: tallenna palautusavaimesi (asetuksissa), niin saat Premiumin takaisin uudelleenasennuksen jälkeen tai uudella iPhonella.\n\nKäyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nTietosuojakäytäntö: https://cumulusvpn.com/privacy\n\nFlux-tiimin tekemä. Toimii Flux Cloudissa.\n\nWireGuard on Jason A. Donenfeldin rekisteröity tavaramerkki.",
+    "whatsNew": "Käytä CumulusVPN:ää omalla kielelläsi. Sovellus on nyt saatavilla 26 kielellä ja noudattaa iPhonesi kieltä (tai sovelluskohtaista kieliasetusta)."
+  },
+  "screenshots": {
+    "connect": {
+      "label": "YKSITYINEN VPN",
+      "headline": "Yksi napautus,\nja olet suojassa."
+    },
+    "privacy": {
+      "label": "EI LOKEJA",
+      "headline": "Emme kysy,\nkuka olet."
+    },
+    "countries": {
+      "label": "MAAT",
+      "headline": "Valitse, mistä\nnäytät tulevan."
+    },
+    "tier": {
+      "label": "ILMAISVERSIO",
+      "headline": "Ilmainen, selkeällä\nnopeusrajalla."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "Yhteys katkeaa?\nLiikenne pysähtyy."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "Mikään palvelin\nei näe kaikkea."
+    },
+    "dns": {
+      "label": "YKSITYINEN DNS",
+      "headline": "Estä seuranta\nyhdellä asetuksella."
+    },
+    "brand": {
+      "label": "HAJAUTETTU",
+      "headline": "Palvelimia ei pyöritä\nyksi yritys."
+    }
+  }
+}

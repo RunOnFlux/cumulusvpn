@@ -1,0 +1,53 @@
+{
+  "locale": "en",
+  "play": {
+    "code": "en-US",
+    "title": "CumulusVPN: Private No-Log VPN",
+    "shortDescription": "Cumulus VPN keeps you private on any network. No sign-up, no logs, free to use.",
+    "fullDescription": "CumulusVPN (Cumulus VPN) keeps what you do online private without asking who you are. No account, no activity logs, one tap to connect.\n\nSTAY PRIVATE ON ANY NETWORK\nPublic Wi-Fi in a cafe, hotel or airport can be watched by whoever runs it. CumulusVPN encrypts your connection with WireGuard, so the network you are on and your internet provider cannot see which sites you visit. Tap once to connect. If the connection drops, the app reconnects on its own.\n\nUSE IT WITHOUT TELLING US WHO YOU ARE\nThere is no sign-up, no email, no password and no phone number. The app creates a private key on your device, and that key is your only identity. It is never sent to us or to any VPN server. An encrypted backup in Android's Block Store brings it back when you reinstall. The backup is on by default and you can turn it off in Settings.\n\nNOTHING YOU DO IS LOGGED\nWe do not record the sites you visit, your DNS lookups, your traffic or your connection history. Servers hold only the routing state they need, in memory, and it is erased when they restart. There is no activity database to leak, sell or hand over.\n\nFREE TO USE, FOR AS LONG AS YOU LIKE\nThe free plan needs no trial, no card and no account, and it does not expire. It is limited to 100 KB/s, and the app shows that limit on its main screen.\n\nCHOOSE WHERE YOU APPEAR ONLINE\nPick a country, or let the app choose the nearest, least busy server. You see each server's response time and load before you connect.\n\nNO UNPROTECTED TRAFFIC IF THE VPN DROPS\nTurn on the kill switch and the app blocks all traffic until the VPN is back.\n\nEXTRA PRIVACY WHEN YOU NEED IT\nMulti-hop sends your traffic through two servers, so no single server sees both who you are and where you are going. It is slower, the app tells you by how much, and it is off by default.\n\nMORE CONTROL\n- Choose your DNS provider, including ones that block trackers or known malicious sites.\n- Stealth mode disguises VPN traffic on networks that try to block VPNs. It is slower.\n- Split tunneling (Premium): choose which apps or addresses use the VPN.\n- The app follows your device language: 26 languages.\n\nSERVERS RUN BY INDEPENDENT OPERATORS\nCumulusVPN servers run as apps on the Flux decentralized cloud, on nodes with static IPs run by independent operators. They do not sit in one company's data centre, and they never run on other users' devices.\n\nWHAT A VPN CAN AND CANNOT DO\nCumulusVPN protects you from snooping on local networks and from logging by your internet provider, and lets you connect through another country. It is not anonymity software like Tor, and websites you sign in to still know who you are.\n\nPREMIUM, IF YOU WANT IT\nPremium gives you full speed on every server and unlocks split tunneling. It is an optional subscription: $1.99/month or $14.99/year, billed through Google Play. Cancel anytime in your Play subscriptions. No purchase is ever needed to use the VPN. Premium belongs to your key, not to an account: save your recovery key (in Settings) to bring Premium back after a reinstall or on a new phone.\n\nPowered by Flux Cloud.\n\nPermissions: CumulusVPN uses Android's VpnService to create the encrypted tunnel. That is the only sensitive capability it needs. It does not request your location, contacts, camera, microphone or storage.\n\nWireGuard is a registered trademark of Jason A. Donenfeld.",
+    "whatsNew": "Use CumulusVPN in your own language. The app now comes in 26 languages and follows your phone's language (or the per-app language setting)."
+  },
+  "appStore": {
+    "code": "en-US",
+    "name": "CumulusVPN",
+    "subtitle": "Stay private. No sign-up.",
+    "promotionalText": "Stay private on public Wi-Fi, at home and when you travel. No sign-up and no activity logs: open the app, tap once, and your connection is encrypted.",
+    "keywords": "vpn,cumulus,wireguard,privacy,secure,no log,wifi,proxy,kill switch,multi hop,decentralized,flux",
+    "description": "CumulusVPN keeps what you do online private without asking who you are. No account, no activity logs, one tap to connect.\n\nSTAY PRIVATE ON ANY NETWORK\nPublic Wi-Fi in a cafe, hotel or airport can be watched by whoever runs it. CumulusVPN encrypts your connection with WireGuard, so the network you are on and your internet provider cannot see which sites you visit. Tap once to connect. If the connection drops, the app reconnects on its own.\n\nUSE IT WITHOUT TELLING US WHO YOU ARE\nThere is no sign-up, no email, no password and no phone number. The app creates a private key on your device, and that key is your only identity. It is never sent to us or to any VPN server. An encrypted copy in your iPhone's Keychain brings it back when you reinstall. The backup is on by default and you can turn it off in Settings.\n\nNOTHING YOU DO IS LOGGED\nWe do not record the sites you visit, your DNS lookups, your traffic or your connection history. Servers hold only the routing state they need, in memory, and it is erased when they restart. There is no activity database to leak, sell or hand over.\n\nFREE TO USE, FOR AS LONG AS YOU LIKE\nThe free plan needs no trial, no card and no account, and it does not expire. It is limited to 100 KB/s, and the app shows that limit on its main screen.\n\nCHOOSE WHERE YOU APPEAR ONLINE\nPick a country, or let the app choose the nearest, least busy server. You see each server's response time and load before you connect.\n\nNO UNPROTECTED TRAFFIC IF THE VPN DROPS\nTurn on the kill switch and the app blocks all traffic until the VPN is back.\n\nEXTRA PRIVACY WHEN YOU NEED IT\nMulti-hop sends your traffic through two servers, so no single server sees both who you are and where you are going. It is slower, the app tells you by how much, and it is off by default.\n\nMORE CONTROL\n- Choose your DNS provider, including ones that block trackers or known malicious sites.\n- Stealth mode disguises VPN traffic on networks that try to block VPNs. It is slower.\n- The app follows your device language: 26 languages.\n\nSERVERS RUN BY INDEPENDENT OPERATORS\nCumulusVPN servers run as apps on the Flux decentralized cloud, on nodes with static IPs run by independent operators. They do not sit in one company's data centre, and they never run on other users' devices.\n\nWHAT A VPN CAN AND CANNOT DO\nCumulusVPN protects you from snooping on local networks and from logging by your internet provider, and lets you connect through another country. It is not anonymity software like Tor, and websites you sign in to still know who you are.\n\nPREMIUM, IF YOU WANT IT\nPremium gives you full speed on every server. It is an optional auto-renewable subscription: Premium Monthly at $1.99/month, or Premium Annual at $14.99/year. The free plan never expires if you skip it. Cancel any time in your App Store subscriptions. Premium belongs to your key, not to an account: save your recovery key (in Settings) to bring Premium back after a reinstall or on a new iPhone.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://cumulusvpn.com/privacy\n\nBuilt by the Flux team. Powered by Flux Cloud.\n\nWireGuard is a registered trademark of Jason A. Donenfeld.",
+    "whatsNew": "Use CumulusVPN in your own language. The app now comes in 26 languages and follows your iPhone's language (or the per-app language setting)."
+  },
+  "screenshots": {
+    "connect": {
+      "label": "PRIVATE VPN",
+      "headline": "One tap and\nyou're protected."
+    },
+    "privacy": {
+      "label": "NO LOGS",
+      "headline": "We never ask\nwho you are."
+    },
+    "countries": {
+      "label": "COUNTRIES",
+      "headline": "Choose where\nyou appear online."
+    },
+    "tier": {
+      "label": "FREE PLAN",
+      "headline": "Free, with one\nclear speed limit."
+    },
+    "killswitch": {
+      "label": "KILL SWITCH",
+      "headline": "Connection drops?\nYour traffic stops."
+    },
+    "multihop": {
+      "label": "MULTI-HOP",
+      "headline": "No single server\nsees everything."
+    },
+    "dns": {
+      "label": "PRIVATE DNS",
+      "headline": "Block trackers\nwith one setting."
+    },
+    "brand": {
+      "label": "DECENTRALIZED",
+      "headline": "No single company\nruns the servers."
+    }
+  }
+}

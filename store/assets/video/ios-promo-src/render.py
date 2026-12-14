@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 REPO = Path(__file__).resolve().parents[4]  # store/assets/video/ios-promo-src -> repo root
 SKILL = REPO / ".claude/skills/appstore-screenshots"
-RAW = REPO / "store/assets/screenshots/raw/ios"
+RAW = REPO / "store/assets/screenshots/raw/ios/en"
 sys.path.insert(0, str(SKILL))
 
 from lib.fonts import load_font          # noqa: E402
