@@ -14,6 +14,7 @@ export const th: Catalog = {
   common_loading: 'กำลังโหลด…',
   boot_connecting: 'กำลังเชื่อมต่อกับเครือข่าย Flux แบบกระจายศูนย์…',
   error_connect_failed: 'เชื่อมต่อไม่สำเร็จ',
+  error_boot_failed: 'โหลดตำแหน่งที่ตั้งไม่สำเร็จ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ',
   error_disconnect_failed: 'ตัดการเชื่อมต่อไม่สำเร็จ',
   error_purchase_failed: 'การซื้อไม่สำเร็จ',
   error_restore_failed: 'กู้คืนการซื้อไม่สำเร็จ',

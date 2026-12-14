@@ -14,6 +14,7 @@ export const ar: Catalog = {
   common_loading: 'جارٍ التحميل…',
   boot_connecting: 'جارٍ الاتصال بشبكة Flux اللامركزية…',
   error_connect_failed: 'تعذّر الاتصال.',
+  error_boot_failed: 'تعذّر تحميل المواقع. تحقّق من اتصالك بالإنترنت.',
   error_disconnect_failed: 'تعذّر قطع الاتصال.',
   error_purchase_failed: 'لم تكتمل عملية الشراء.',
   error_restore_failed: 'تعذّرت استعادة مشترياتك.',

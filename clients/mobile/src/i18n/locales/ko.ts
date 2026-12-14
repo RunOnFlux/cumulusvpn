@@ -14,6 +14,7 @@ export const ko: Catalog = {
   common_loading: '불러오는 중…',
   boot_connecting: '탈중앙화 Flux 네트워크에 연결하는 중…',
   error_connect_failed: '연결하지 못했습니다.',
+  error_boot_failed: '위치를 불러오지 못했습니다. 인터넷 연결을 확인하세요.',
   error_disconnect_failed: '연결을 끊지 못했습니다.',
   error_purchase_failed: '구매가 완료되지 않았습니다.',
   error_restore_failed: '구매 항목을 복원하지 못했습니다.',

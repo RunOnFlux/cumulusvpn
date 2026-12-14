@@ -14,6 +14,7 @@ export const nb: Catalog = {
   common_loading: 'Laster inn…',
   boot_connecting: 'Kobler til det desentraliserte Flux-nettverket…',
   error_connect_failed: 'Kunne ikke koble til.',
+  error_boot_failed: 'Kunne ikke laste inn steder. Sjekk internettforbindelsen din.',
   error_disconnect_failed: 'Kunne ikke koble fra.',
   error_purchase_failed: 'Kjøpet gikk ikke gjennom.',
   error_restore_failed: 'Kunne ikke gjenopprette kjøpet ditt.',

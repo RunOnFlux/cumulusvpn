@@ -837,7 +837,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
         await refresh();
       } catch (e) {
         if (alive) {
-          setError(toUiError(e, 'error_connect_failed'));
+          setError(toUiError(e, 'error_boot_failed'));
         }
       } finally {
         if (alive) {

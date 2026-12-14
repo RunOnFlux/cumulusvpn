@@ -14,6 +14,7 @@ export const ru: Catalog = {
   common_loading: 'Загрузка…',
   boot_connecting: 'Подключаемся к децентрализованной сети Flux…',
   error_connect_failed: 'Не удалось подключиться.',
+  error_boot_failed: 'Не удалось загрузить локации. Проверьте подключение к интернету.',
   error_disconnect_failed: 'Не удалось отключиться.',
   error_purchase_failed: 'Покупка не прошла.',
   error_restore_failed: 'Не удалось восстановить покупку.',

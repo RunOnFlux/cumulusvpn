@@ -14,6 +14,7 @@ export const fa: Catalog = {
   common_loading: 'در حال بارگذاری…',
   boot_connecting: 'در حال اتصال به شبکهٔ غیرمتمرکز Flux…',
   error_connect_failed: 'اتصال برقرار نشد.',
+  error_boot_failed: 'بارگیری مکان‌ها ممکن نشد. اتصال اینترنت خود را بررسی کنید.',
   error_disconnect_failed: 'قطع اتصال انجام نشد.',
   error_purchase_failed: 'خرید انجام نشد.',
   error_restore_failed: 'بازیابی خرید شما انجام نشد.',

@@ -14,6 +14,7 @@ export const fr: Catalog = {
   common_loading: 'Chargement…',
   boot_connecting: 'Connexion au réseau décentralisé Flux…',
   error_connect_failed: 'Connexion impossible.',
+  error_boot_failed: 'Impossible de charger les emplacements. Vérifiez votre connexion Internet.',
   error_disconnect_failed: 'Déconnexion impossible.',
   error_purchase_failed: 'L’achat n’a pas abouti.',
   error_restore_failed: 'Impossible de restaurer votre achat.',

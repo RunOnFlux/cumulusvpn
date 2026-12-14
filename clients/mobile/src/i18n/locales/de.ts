@@ -14,6 +14,7 @@ export const de: Catalog = {
   common_loading: 'Wird geladen…',
   boot_connecting: 'Verbindung mit dem dezentralen Flux-Netzwerk…',
   error_connect_failed: 'Verbindung fehlgeschlagen.',
+  error_boot_failed: 'Standorte konnten nicht geladen werden. Prüfe deine Internetverbindung.',
   error_disconnect_failed: 'Trennen fehlgeschlagen.',
   error_purchase_failed: 'Der Kauf wurde nicht abgeschlossen.',
   error_restore_failed: 'Dein Kauf konnte nicht wiederhergestellt werden.',

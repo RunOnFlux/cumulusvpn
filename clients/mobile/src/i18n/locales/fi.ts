@@ -14,6 +14,7 @@ export const fi: Catalog = {
   common_loading: 'Ladataan…',
   boot_connecting: 'Yhdistetään hajautettuun Flux-verkkoon…',
   error_connect_failed: 'Yhdistäminen epäonnistui.',
+  error_boot_failed: 'Sijaintien lataaminen epäonnistui. Tarkista internetyhteytesi.',
   error_disconnect_failed: 'Yhteyden katkaiseminen epäonnistui.',
   error_purchase_failed: 'Osto ei onnistunut.',
   error_restore_failed: 'Ostoksen palauttaminen epäonnistui.',

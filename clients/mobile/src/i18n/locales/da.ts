@@ -14,6 +14,7 @@ export const da: Catalog = {
   common_loading: 'Indlæser…',
   boot_connecting: 'Opretter forbindelse til det decentrale Flux-netværk…',
   error_connect_failed: 'Kunne ikke oprette forbindelse.',
+  error_boot_failed: 'Kunne ikke hente placeringer. Tjek din internetforbindelse.',
   error_disconnect_failed: 'Kunne ikke afbryde forbindelsen.',
   error_purchase_failed: 'Købet gik ikke igennem.',
   error_restore_failed: 'Kunne ikke gendanne dit køb.',

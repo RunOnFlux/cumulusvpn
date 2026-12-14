@@ -14,6 +14,7 @@ export const it: Catalog = {
   common_loading: 'Caricamento…',
   boot_connecting: 'Connessione alla rete decentralizzata Flux…',
   error_connect_failed: 'Impossibile connettersi.',
+  error_boot_failed: 'Impossibile caricare le località. Controlla la connessione a internet.',
   error_disconnect_failed: 'Impossibile disconnettersi.',
   error_purchase_failed: 'L’acquisto non è andato a buon fine.',
   error_restore_failed: 'Impossibile ripristinare l’acquisto.',

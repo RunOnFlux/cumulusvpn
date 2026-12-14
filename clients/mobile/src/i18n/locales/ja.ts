@@ -14,6 +14,7 @@ export const ja: Catalog = {
   common_loading: '読み込み中…',
   boot_connecting: '分散型 Flux ネットワークに接続しています…',
   error_connect_failed: '接続できませんでした。',
+  error_boot_failed: 'ロケーションを読み込めませんでした。インターネット接続を確認してください。',
   error_disconnect_failed: '切断できませんでした。',
   error_purchase_failed: '購入を完了できませんでした。',
   error_restore_failed: '購入を復元できませんでした。',

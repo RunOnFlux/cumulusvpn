@@ -14,6 +14,7 @@ export const zh: Catalog = {
   common_loading: '加载中…',
   boot_connecting: '正在连接去中心化的 Flux 网络…',
   error_connect_failed: '无法连接。',
+  error_boot_failed: '无法加载位置列表。请检查网络连接。',
   error_disconnect_failed: '无法断开连接。',
   error_purchase_failed: '购买未能完成。',
   error_restore_failed: '无法恢复你的购买。',

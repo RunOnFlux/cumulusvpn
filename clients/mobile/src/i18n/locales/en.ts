@@ -24,6 +24,7 @@ export const en = {
   // ---- errors (see ../errors.ts: sentence here, raw English detail below it) ----
   // Situation sentences: shown when a raw error has no sentence of its own.
   error_connect_failed: 'Couldn’t connect.',
+  error_boot_failed: 'Couldn’t load locations. Check your internet connection.',
   error_disconnect_failed: 'Couldn’t disconnect.',
   error_purchase_failed: 'The purchase didn’t go through.',
   error_restore_failed: 'Couldn’t restore your purchase.',

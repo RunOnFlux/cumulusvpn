@@ -14,6 +14,7 @@ export const es: Catalog = {
   common_loading: 'Cargando…',
   boot_connecting: 'Conectando a la red descentralizada de Flux…',
   error_connect_failed: 'No se pudo conectar.',
+  error_boot_failed: 'No se pudieron cargar las ubicaciones. Revisa tu conexión a internet.',
   error_disconnect_failed: 'No se pudo desconectar.',
   error_purchase_failed: 'La compra no se completó.',
   error_restore_failed: 'No se pudo restaurar tu compra.',

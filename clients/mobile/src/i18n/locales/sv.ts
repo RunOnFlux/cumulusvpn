@@ -14,6 +14,7 @@ export const sv: Catalog = {
   common_loading: 'Läser in…',
   boot_connecting: 'Ansluter till det decentraliserade Flux-nätverket…',
   error_connect_failed: 'Det gick inte att ansluta.',
+  error_boot_failed: 'Det gick inte att läsa in platser. Kontrollera din internetanslutning.',
   error_disconnect_failed: 'Det gick inte att koppla från.',
   error_purchase_failed: 'Köpet gick inte igenom.',
   error_restore_failed: 'Det gick inte att återställa ditt köp.',

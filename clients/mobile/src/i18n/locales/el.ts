@@ -14,6 +14,7 @@ export const el: Catalog = {
   common_loading: 'Φόρτωση…',
   boot_connecting: 'Σύνδεση στο αποκεντρωμένο δίκτυο Flux…',
   error_connect_failed: 'Η σύνδεση απέτυχε.',
+  error_boot_failed: 'Δεν ήταν δυνατή η φόρτωση των τοποθεσιών. Έλεγξε τη σύνδεσή σου στο διαδίκτυο.',
   error_disconnect_failed: 'Η αποσύνδεση απέτυχε.',
   error_purchase_failed: 'Η αγορά δεν ολοκληρώθηκε.',
   error_restore_failed: 'Δεν ήταν δυνατή η επαναφορά της αγοράς σου.',

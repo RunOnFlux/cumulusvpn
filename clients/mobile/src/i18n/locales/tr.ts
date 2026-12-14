@@ -14,6 +14,7 @@ export const tr: Catalog = {
   common_loading: 'Yükleniyor…',
   boot_connecting: 'Merkeziyetsiz Flux ağına bağlanılıyor…',
   error_connect_failed: 'Bağlanılamadı.',
+  error_boot_failed: 'Konumlar yüklenemedi. İnternet bağlantınızı kontrol edin.',
   error_disconnect_failed: 'Bağlantı kesilemedi.',
   error_purchase_failed: 'Satın alma tamamlanamadı.',
   error_restore_failed: 'Satın alman geri yüklenemedi.',

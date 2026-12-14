@@ -14,6 +14,7 @@ export const pl: Catalog = {
   common_loading: 'Wczytywanie…',
   boot_connecting: 'Łączenie ze zdecentralizowaną siecią Flux…',
   error_connect_failed: 'Nie udało się połączyć.',
+  error_boot_failed: 'Nie udało się wczytać lokalizacji. Sprawdź połączenie z internetem.',
   error_disconnect_failed: 'Nie udało się rozłączyć.',
   error_purchase_failed: 'Zakup nie został zrealizowany.',
   error_restore_failed: 'Nie udało się przywrócić zakupu.',

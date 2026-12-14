@@ -14,6 +14,7 @@ export const id: Catalog = {
   common_loading: 'Memuat…',
   boot_connecting: 'Menghubungkan ke jaringan Flux yang terdesentralisasi…',
   error_connect_failed: 'Tidak dapat terhubung.',
+  error_boot_failed: 'Tidak dapat memuat lokasi. Periksa koneksi internet Anda.',
   error_disconnect_failed: 'Tidak dapat memutuskan koneksi.',
   error_purchase_failed: 'Pembelian tidak berhasil.',
   error_restore_failed: 'Tidak dapat memulihkan pembelian Anda.',

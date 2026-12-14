@@ -14,6 +14,7 @@ export const nl: Catalog = {
   common_loading: 'Laden…',
   boot_connecting: 'Verbinden met het gedecentraliseerde Flux-netwerk…',
   error_connect_failed: 'Verbinden mislukt.',
+  error_boot_failed: 'Locaties laden mislukt. Controleer je internetverbinding.',
   error_disconnect_failed: 'Verbreken mislukt.',
   error_purchase_failed: 'De aankoop is niet gelukt.',
   error_restore_failed: 'Je aankoop kon niet worden hersteld.',

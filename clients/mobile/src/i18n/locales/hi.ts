@@ -14,6 +14,7 @@ export const hi: Catalog = {
   common_loading: 'लोड हो रहा है…',
   boot_connecting: 'विकेंद्रीकृत Flux नेटवर्क से कनेक्ट हो रहा है…',
   error_connect_failed: 'कनेक्ट नहीं हो सका।',
+  error_boot_failed: 'लोकेशन लोड नहीं हो सकीं। अपना इंटरनेट कनेक्शन जांचें।',
   error_disconnect_failed: 'डिस्कनेक्ट नहीं हो सका।',
   error_purchase_failed: 'खरीदारी पूरी नहीं हुई।',
   error_restore_failed: 'आपकी खरीदारी रिस्टोर नहीं हो सकी।',

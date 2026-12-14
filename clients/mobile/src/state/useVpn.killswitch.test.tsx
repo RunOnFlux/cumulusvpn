@@ -294,3 +294,16 @@ describe('connect watchdog (#222)', () => {
     expect(vpn.error).toEqual({ key: 'error_connect_timeout' });
   });
 });
+
+describe('boot', () => {
+  it('says the locations could not load, not "Couldn’t connect", when discovery fails', async () => {
+    const { discoverFleet } = jest.requireMock('../lib/gateways');
+    (discoverFleet as jest.Mock).mockRejectedValueOnce(new Error('network down'));
+    await saveKeypair(generateKeypair());
+    await act(async () => {
+      tree = create(<Probe />);
+    });
+    await until(() => vpn.error !== null, 'boot error');
+    expect(vpn.error?.key).toBe('error_boot_failed');
+  });
+});

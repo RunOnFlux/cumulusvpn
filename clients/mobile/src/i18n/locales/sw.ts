@@ -14,6 +14,7 @@ export const sw: Catalog = {
   common_loading: 'Inapakia…',
   boot_connecting: 'Inaunganisha kwenye mtandao uliogatuliwa wa Flux…',
   error_connect_failed: 'Imeshindwa kuunganisha.',
+  error_boot_failed: 'Imeshindwa kupakia maeneo. Angalia muunganisho wako wa intaneti.',
   error_disconnect_failed: 'Imeshindwa kukata muunganisho.',
   error_purchase_failed: 'Ununuzi haukufanikiwa.',
   error_restore_failed: 'Imeshindwa kurejesha ununuzi wako.',

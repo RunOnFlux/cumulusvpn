@@ -14,6 +14,7 @@ export const vi: Catalog = {
   common_loading: 'Đang tải…',
   boot_connecting: 'Đang kết nối với mạng phi tập trung Flux…',
   error_connect_failed: 'Không thể kết nối.',
+  error_boot_failed: 'Không thể tải danh sách vị trí. Hãy kiểm tra kết nối internet.',
   error_disconnect_failed: 'Không thể ngắt kết nối.',
   error_purchase_failed: 'Giao dịch mua không thành công.',
   error_restore_failed: 'Không thể khôi phục giao dịch mua của bạn.',
