@@ -7,6 +7,7 @@
 <title>CumulusVPN — VPN แบบกระจายศูนย์บน Flux Cloud</title>
 <meta name="description" content="VPN ส่วนตัวแตะเดียวบนเครือข่าย Flux ไม่มีบัญชี ไม่มีบันทึก ไม่ต้องใช้อีเมล ฟรีตลอดไปที่ 100 KB/s — ความเร็วเต็มในราคา $0.99/เดือนด้วย FLUX หรือ $1.99 ด้วยบัตร" />
 <meta name="theme-color" content="#070B11" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
 <meta property="og:title" content="CumulusVPN — อินเทอร์เน็ตส่วนตัว ไม่มีบัญชี ไม่มีล็อก" />
 <meta property="og:description" content="VPN แบบกระจายศูนย์บน Flux Cloud ขับเคลื่อนโดย RunOnFlux ฟรีที่ 100 KB/s ความเร็วเต็มในราคา $0.99/เดือนด้วย FLUX หรือ $1.99 ด้วยบัตร" />
 <meta property="og:type" content="website" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "th",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/th/",
       "inLanguage": "th",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "ฟรีตลอดไปที่ 100 KB/s ไม่มีบัญชี ไม่มีอีเมล" },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "เต็มสปีด รายเดือน จ่ายด้วย FLUX จาก wallet ของคุณเอง" }
       ]
     }

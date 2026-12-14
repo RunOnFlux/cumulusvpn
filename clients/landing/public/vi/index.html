@@ -7,6 +7,7 @@
 <title>CumulusVPN — VPN phi tập trung trên Flux Cloud</title>
 <meta name="description" content="VPN riêng tư chỉ một chạm trên mạng Flux. Không tài khoản, không nhật ký, không email. Miễn phí mãi mãi ở 100 KB/s — tốc độ tối đa với giá 0,99&nbsp;$/tháng bằng FLUX, hoặc 1,99&nbsp;$ bằng thẻ." />
 <meta name="theme-color" content="#070B11" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
 <meta property="og:title" content="CumulusVPN — Internet riêng tư, không tài khoản, không log." />
 <meta property="og:description" content="VPN phi tập trung trên Flux Cloud. Được hỗ trợ bởi RunOnFlux. Miễn phí ở 100 KB/s, tốc độ tối đa với giá 0,99&nbsp;$/tháng bằng FLUX hoặc 1,99&nbsp;$ bằng thẻ." />
 <meta property="og:type" content="website" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "vi",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/vi/",
       "inLanguage": "vi",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Miễn phí mãi mãi ở 100 KB/s. Không tài khoản, không email." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Tốc độ tối đa, hằng tháng, thanh toán bằng FLUX từ chính ví của bạn." }
       ]
     }

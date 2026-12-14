@@ -7,6 +7,7 @@
 <title>CumulusVPN — децентралізований VPN на Flux Cloud</title>
 <meta name="description" content="Приватний VPN одним дотиком у мережі Flux. Без облікових записів, без логів, без пошти. Безкоштовно назавжди на 100 KB/s — повна швидкість за 0,99&nbsp;$/місяць у FLUX або 1,99&nbsp;$ карткою." />
 <meta name="theme-color" content="#070B11" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
 <meta property="og:title" content="CumulusVPN — приватний інтернет, без акаунта, без логів." />
 <meta property="og:description" content="Децентралізований VPN у Flux Cloud. Powered by RunOnFlux. Безкоштовно на 100 KB/s, повна швидкість за 0,99&nbsp;$/місяць у FLUX або 1,99&nbsp;$ карткою." />
 <meta property="og:type" content="website" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "uk",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/uk/",
       "inLanguage": "uk",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Назавжди безкоштовно на 100 KB/s. Без акаунта, без email." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Повна швидкість, щомісяця, оплата в FLUX із власного гаманця." }
       ]
     }

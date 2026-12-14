@@ -7,6 +7,7 @@
 <title>CumulusVPN — Αποκεντρωμένο VPN πάνω σε Flux Cloud</title>
 <meta name="description" content="Ιδιωτικό VPN με ένα άγγιγμα στο δίκτυο Flux. Χωρίς λογαριασμούς, χωρίς αρχεία καταγραφής, χωρίς email. Δωρεάν για πάντα στα 100 KB/s — πλήρης ταχύτητα με 0,99&nbsp;$/μήνα σε FLUX ή 1,99&nbsp;$ με κάρτα." />
 <meta name="theme-color" content="#070B11" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
 <meta property="og:title" content="CumulusVPN — Ιδιωτικό ίντερνετ, χωρίς λογαριασμό, χωρίς logs." />
 <meta property="og:description" content="Αποκεντρωμένο VPN στο Flux Cloud. Powered by RunOnFlux. Δωρεάν στα 100 KB/s, πλήρης ταχύτητα με 0,99&nbsp;$/μήνα σε FLUX ή 1,99&nbsp;$ με κάρτα." />
 <meta property="og:type" content="website" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "el",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/el/",
       "inLanguage": "el",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Δωρεάν για πάντα στα 100 KB/s. Χωρίς λογαριασμό, χωρίς email." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Πλήρης ταχύτητα, ανά μήνα, πληρωμένη σε FLUX από το δικό σου wallet." }
       ]
     }

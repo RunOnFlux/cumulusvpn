@@ -7,6 +7,7 @@
 <title>CumulusVPN — VPN غیرمتمرکز روی Flux Cloud</title>
 <meta name="description" content="وی‌پی‌ان خصوصی با یک لمس روی شبکهٔ Flux. بدون حساب، بدون لاگ، بدون ایمیل. برای همیشه رایگان با ۱۰۰ کیلوبایت بر ثانیه — سرعت کامل به قیمت ۰٫۹۹&nbsp;دلار در ماه با FLUX یا ۱٫۹۹&nbsp;دلار با کارت." />
 <meta name="theme-color" content="#070B11" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
 <meta property="og:title" content="CumulusVPN — اینترنت خصوصی، بدون حساب کاربری، بدون ثبت لاگ." />
 <meta property="og:description" content="وی‌پی‌ان غیرمتمرکز روی Flux Cloud. قدرت‌گرفته از RunOnFlux. رایگان با ۱۰۰ کیلوبایت بر ثانیه، سرعت کامل به قیمت ۰٫۹۹&nbsp;دلار در ماه با FLUX یا ۱٫۹۹&nbsp;دلار با کارت." />
 <meta property="og:type" content="website" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "fa",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/fa/",
       "inLanguage": "fa",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "برای همیشه رایگان با سرعت 100 KB/s. بدون حساب کاربری، بدون ایمیل." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "سرعت کامل، ماهانه، پرداخت‌شده با FLUX از کیف پول خودتان." }
       ]
     }
