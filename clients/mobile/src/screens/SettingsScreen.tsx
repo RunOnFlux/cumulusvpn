@@ -20,6 +20,7 @@ import type { VpnActions, VpnModel } from '../state/useVpn';
 import { CVPN_DIRECTORY_PUBKEY } from '../lib/directory';
 import { DnsSection } from '../components/DnsSection';
 import { IdentitySection } from '../components/IdentitySection';
+import { LanguageSection } from '../components/LanguageSection';
 import { PoweredByFlux } from '../components/PoweredByFlux';
 import { SplitTunnelingSection } from '../components/SplitTunnelingSection';
 import { TierPill } from '../components/TierPill';
@@ -224,6 +225,8 @@ export function SettingsScreen({
           <Text style={styles.section}>{t('settings_section_identity')}</Text>
           <IdentitySection vpn={vpn} revealKey={focusIdentity} />
         </View>
+
+        <LanguageSection />
 
         <Text style={styles.section}>{t('settings_section_privacy')}</Text>
         <Pressable

@@ -87,7 +87,7 @@ jest.mock('@cumulusvpn/core', () => {
   };
 });
 
-import { useVpn, DEAD_TIMING } from './useVpn';
+import { useVpn, DEAD_TIMING, CONNECT_TIMING } from './useVpn';
 import { saveKeypair, saveKillSwitch, saveSelectedCountry } from './storage';
 
 type Vpn = ReturnType<typeof useVpn>;
@@ -252,5 +252,58 @@ describe('kill switch off', () => {
       'switch',
     );
     expect(mockNative.stopTunnel).not.toHaveBeenCalled();
+  });
+});
+
+describe('connect watchdog (#222)', () => {
+  afterEach(() => {
+    CONNECT_TIMING.budgetMs = null;
+  });
+
+  it('does not count time spent in the VPN consent dialog', async () => {
+    await boot(false);
+    CONNECT_TIMING.budgetMs = 300;
+    mockNative.isPrepared.mockResolvedValueOnce(false);
+    // The user reads the system dialog for three times the watchdog budget.
+    mockNative.requestPermission.mockImplementationOnce(
+      () => new Promise<boolean>((r) => setTimeout(() => r(true), 900)),
+    );
+    mockNative.startTunnel.mockImplementationOnce(async () => {
+      mockStatus = healthy();
+    });
+    // Effects (the watchdog) only run once act() returns, so start the connect
+    // and let it run in real time, as it does on a device.
+    await act(async () => {
+      void vpn.connect();
+    });
+    await until(() => vpn.state === 'connected' || vpn.state === 'error', 'connect settles');
+    expect({ state: vpn.state, error: vpn.error }).toEqual({ state: 'connected', error: null });
+    expect(mockNative.requestPermission).toHaveBeenCalledTimes(1);
+    // The watchdog firing mid-dialog would have torn the attempt down (#222).
+    expect(mockNative.stopTunnel).not.toHaveBeenCalled();
+  });
+
+  it('still times out a connect that hangs after consent', async () => {
+    await boot(false);
+    CONNECT_TIMING.budgetMs = 300;
+    mockNative.startTunnel.mockImplementationOnce(() => new Promise<void>(() => undefined));
+    await act(async () => {
+      void vpn.connect();
+    });
+    await until(() => vpn.state === 'error', 'watchdog');
+    expect(vpn.error).toEqual({ key: 'error_connect_timeout' });
+  });
+});
+
+describe('boot', () => {
+  it('says the locations could not load, not "Couldn’t connect", when discovery fails', async () => {
+    const { discoverFleet } = jest.requireMock('../lib/gateways');
+    (discoverFleet as jest.Mock).mockRejectedValueOnce(new Error('network down'));
+    await saveKeypair(generateKeypair());
+    await act(async () => {
+      tree = create(<Probe />);
+    });
+    await until(() => vpn.error !== null, 'boot error');
+    expect(vpn.error?.key).toBe('error_boot_failed');
   });
 });

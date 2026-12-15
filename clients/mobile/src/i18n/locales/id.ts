@@ -14,6 +14,7 @@ export const id: Catalog = {
   common_loading: 'Memuat…',
   boot_connecting: 'Menghubungkan ke jaringan Flux yang terdesentralisasi…',
   error_connect_failed: 'Tidak dapat terhubung.',
+  error_boot_failed: 'Tidak dapat memuat lokasi. Periksa koneksi internet Anda.',
   error_disconnect_failed: 'Tidak dapat memutuskan koneksi.',
   error_purchase_failed: 'Pembelian tidak berhasil.',
   error_restore_failed: 'Tidak dapat memulihkan pembelian Anda.',
@@ -279,6 +280,10 @@ export const id: Catalog = {
   settings_section_dns: 'DNS',
   settings_section_split: 'Split tunneling',
   settings_section_identity: 'Identitas Anda',
+  settings_section_language: 'Bahasa',
+  settings_language_phone: 'Bahasa ponsel',
+  settings_language_ios_sub: 'Ubah di Pengaturan',
+  settings_language_restart: 'Mulai ulang CumulusVPN untuk mengganti arah tata letak.',
   settings_section_privacy: 'Privasi & dukungan',
   settings_privacy_data_label:
     'Data apa yang dikumpulkan CumulusVPN dan bagaimana data itu digunakan',

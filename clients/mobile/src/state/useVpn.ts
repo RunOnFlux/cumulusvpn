@@ -448,6 +448,12 @@ export function isTunnelDead(s: { state: string; lastHandshake: number }): boole
  *
  * Mutable only so hook-level tests can shorten it; the app never changes it.
  */
+/**
+ * Connect watchdog budget. `null` = derived from the transport chain (see the
+ * watchdog effect); tests set a small number instead of waiting 40+ s.
+ */
+export const CONNECT_TIMING: { budgetMs: number | null } = { budgetMs: null };
+
 export const DEAD_TIMING = {
   confirmMs: 30_000,
   /**
@@ -582,6 +588,12 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
   const deadWatchRef = useRef<DeadWatch>(DEAD_WATCH_IDLE);
   /** POST_NOTIFICATIONS asked this session (Android 13+); never re-prompt. */
   const notifPermAskedRef = useRef(false);
+  /**
+   * True while an OS permission dialog (VPN consent, notifications) is up.
+   * The connect watchdog waits for it: time a user spends reading a system
+   * dialog is not a slow connect (#222).
+   */
+  const [permissionPending, setPermissionPending] = useState(false);
 
   // Latest enrolled gateway IP, kept in a ref for the status poller.
   const gatewayIpRef = useRef<string | null>(null);
@@ -825,7 +837,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
         await refresh();
       } catch (e) {
         if (alive) {
-          setError(toUiError(e, 'error_connect_failed'));
+          setError(toUiError(e, 'error_boot_failed'));
         }
       } finally {
         if (alive) {
@@ -1063,7 +1075,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
   // was still legitimately working through the chain: a 3-transport chain costs
   // 3 probes plus 2 teardowns, on top of enrollment.
   useEffect(() => {
-    if (state !== 'connecting') {
+    if (state !== 'connecting' || permissionPending) {
       return;
     }
     // Must strictly EXCEED the worst-case sweep, or the backstop would tear down
@@ -1072,7 +1084,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
     // enrollment (PoW + two round trips) up front, doubled for multi-hop.
     const maxChain = IMPLEMENTED_TRANSPORTS.size;
     const perAttempt = PROBE_MS + PROBE_SETTLE_MS + TEARDOWN_MS;
-    const budget = Math.max(40_000, 15_000 + maxChain * perAttempt);
+    const budget = CONNECT_TIMING.budgetMs ?? Math.max(40_000, 15_000 + maxChain * perAttempt);
     const id = setTimeout(() => {
       // Cancel the sweep before tearing anything down. Otherwise stopTunnel()
       // below makes the in-flight probe report a dead tunnel, the loop reads that
@@ -1092,7 +1104,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
       void CumulusTunnel.stopTunnel().catch(() => undefined);
     }, budget);
     return () => clearTimeout(id);
-  }, [state]);
+  }, [state, permissionPending]);
 
   // ---- disconnect watchdog: never hang on "disconnecting" forever ---------
   // stopTunnel() can resolve without a following native status event (e.g. iOS
@@ -1232,6 +1244,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
       // without it the native backend throws (Android: GoBackend BackendException).
       // Ask once — no-op if already granted (VpnService.prepare()==null).
       if (!(await CumulusTunnel.isPrepared())) {
+        setPermissionPending(true);
         // requestPermission REJECTS with a specific reason on platforms that
         // can never grant it (the iOS Simulator has no VPN subsystem, so no
         // consent dialog can appear); surface that instead of the generic line,
@@ -1241,11 +1254,13 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
         try {
           granted = await CumulusTunnel.requestPermission();
         } catch (e) {
+          setPermissionPending(false);
           setState('error');
           setError(toUiError(e, 'error_vpn_permission'));
           return;
         }
         if (!granted) {
+          setPermissionPending(false);
           setState('error');
           setError({ key: 'error_vpn_permission' });
           return;
@@ -1258,12 +1273,15 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
       // tunnel works regardless), so the answer is not checked.
       if (Platform.OS === 'android' && !notifPermAskedRef.current) {
         notifPermAskedRef.current = true;
+        setPermissionPending(true);
         try {
           await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
         } catch {
           // Pre-13 Android has no such permission — nothing to ask.
         }
       }
+      // Dialogs answered: the watchdog's budget starts now, not at the tap.
+      setPermissionPending(false);
 
       if (isMultihop(routeStyle)) {
         // Picks are reconciled at selection time, but a pair persisted under an

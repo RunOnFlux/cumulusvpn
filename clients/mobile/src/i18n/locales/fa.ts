@@ -14,6 +14,7 @@ export const fa: Catalog = {
   common_loading: 'در حال بارگذاری…',
   boot_connecting: 'در حال اتصال به شبکهٔ غیرمتمرکز Flux…',
   error_connect_failed: 'اتصال برقرار نشد.',
+  error_boot_failed: 'بارگیری مکان‌ها ممکن نشد. اتصال اینترنت خود را بررسی کنید.',
   error_disconnect_failed: 'قطع اتصال انجام نشد.',
   error_purchase_failed: 'خرید انجام نشد.',
   error_restore_failed: 'بازیابی خرید شما انجام نشد.',
@@ -284,6 +285,10 @@ export const fa: Catalog = {
   settings_section_dns: '\u200FDNS',
   settings_section_split: 'تقسیم تونل',
   settings_section_identity: 'هویت شما',
+  settings_section_language: 'زبان',
+  settings_language_phone: 'زبان تلفن',
+  settings_language_ios_sub: 'در تنظیمات تغییرش دهید',
+  settings_language_restart: 'برای تغییر جهت صفحه، CumulusVPN را دوباره باز کنید.',
   settings_section_privacy: 'حریم خصوصی و پشتیبانی',
   settings_privacy_data_label:
     '\u200FCumulusVPN چه داده‌هایی جمع می‌کند و چگونه از آن‌ها استفاده می‌شود',
