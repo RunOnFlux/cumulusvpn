@@ -154,7 +154,9 @@ describe('store listings: set of files', () => {
 
   // Switched on in Task 4, when all 25 translations exist.
   it('has a file for every supported locale', () => {
-    expect(files.map((f) => f.replace(/\.json$/, '')).sort()).toEqual([...SUPPORTED_LOCALES].sort());
+    expect(files.map((f) => f.replace(/\.json$/, '')).sort()).toEqual(
+      [...SUPPORTED_LOCALES].sort(),
+    );
   });
 });
 

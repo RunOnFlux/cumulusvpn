@@ -10,7 +10,16 @@
  * Android recreates the activity on a locale change, which would drop a dialog.
  */
 import { useEffect, useState } from 'react';
-import { FlatList, I18nManager, Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  I18nManager,
+  Linking,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { detectLocale, LOCALE_NAMES, RTL_LOCALES, SUPPORTED_LOCALES } from '@cumulusvpn/core';
 import type { Locale } from '@cumulusvpn/core';
 import { Text } from './Text';
@@ -87,7 +96,9 @@ export function LanguageSection(): React.JSX.Element {
         <View style={styles.meta}>
           <Text style={styles.title}>{current}</Text>
           {inApp ? null : <Text style={styles.sub}>{t('settings_language_ios_sub')}</Text>}
-          {needsRestart ? <Text style={styles.notice}>{t('settings_language_restart')}</Text> : null}
+          {needsRestart ? (
+            <Text style={styles.notice}>{t('settings_language_restart')}</Text>
+          ) : null}
         </View>
         <Text style={styles.chev}>{chevronFor(isRtl)}</Text>
       </Pressable>
