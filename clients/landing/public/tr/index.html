@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>CumulusVPN — Flux Cloud üzerinde merkeziyetsiz VPN</title>
-<meta name="description" content="Flux ağında tek dokunuşla özel VPN. Hesap yok, günlük yok, e-posta yok. 100 KB/s ile sonsuza dek ücretsiz — tam hız FLUX ile 0,99&nbsp;$/ay ya da kartla 1,99&nbsp;$." />
+<title>CumulusVPN — Hesapsız, Kayıtsız WireGuard VPN</title>
+<meta name="description" content="Hesap ve kayıt tutmayan özel WireGuard VPN. 100 KB/s hızda ücretsiz. Premium kartla 1,99&nbsp;$/ay veya 14,99&nbsp;$/yıl, ya da FLUX ile 0,99&nbsp;$/ay." />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — Özel internet, hesap yok, kayıt yok." />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — Özel VPN, hesap yok, kayıt yok" />
 <meta property="og:description" content="Flux Cloud üzerinde merkeziyetsiz VPN. Powered by RunOnFlux. 100 KB/s ücretsiz, tam hız FLUX ile 0,99&nbsp;$/ay ya da kartla 1,99&nbsp;$." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/tr/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — Özel internet, hesap yok, kayıt yok." />
+<meta name="twitter:title" content="CumulusVPN — Özel VPN, hesap yok, kayıt yok" />
 <meta name="twitter:description" content="Flux Cloud üzerinde merkeziyetsiz VPN. Powered by RunOnFlux. 100 KB/s ücretsiz, tam hız FLUX ile 0,99&nbsp;$/ay ya da kartla 1,99&nbsp;$." />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/tr/" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "tr",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/tr/",
       "inLanguage": "tr",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "100 KB/s'de sonsuza dek ücretsiz. Hesap yok, e-posta yok." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Tam hız, aylık, kendi cüzdanından FLUX ile ödenir." }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Flux Cloud üzerinde merkeziyetsiz VPN</span>
-      <h1>Özel internet,<br><span class="glow">hesap yok, kayıt yok.</span></h1>
+      <span class="eyebrow">Flux üzerinde merkeziyetsiz WireGuard VPN</span>
+      <h1>Özel VPN,<br><span class="glow">hesap yok, kayıt yok.</span></h1>
       <p class="lede">Tek dokunuşla onlarca ülkedeki bağımsız Flux düğümleri üzerinden bağlanırsın. 100&nbsp;KB/s ile sonsuza dek ücretsiz. Tam hız, kendi cüzdanından FLUX ile 0,99&nbsp;$/ay veya kartla 1,99&nbsp;$. E-posta yok, hesap yok, hiç sahip olmadığı şeyi teslim edebilecek bir şirket yok.</p>
       <div class="cta">
         <a class="btn primary" href="#apps">Uygulamayı al</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>CumulusVPN nedir?</h2>
+      <p>CumulusVPN, hesap gerektirmeyen özel bir VPN’dir. E-posta, parola ya da kayıt yok: uygulama cihazınızda bir WireGuard anahtarı oluşturur ve bu anahtar tek kimliğinizdir. Trafiğiniz WireGuard protokolüyle şifrelenir ve tek bir şirketin sunucularından değil, onlarca ülkedeki bağımsız Flux düğümlerinde çalışan ağ geçitlerinden çıkar. CumulusVPN ziyaret ettiğiniz sitelerin kaydını tutmaz. Ücretsiz plan her ülkede 100&nbsp;KB/s hızda çalışır; gezinme ve mesajlaşma için yeterlidir. Premium hız sınırını kaldırır: kartla ayda 1,99&nbsp;$ veya yılda 14,99&nbsp;$, ya da FLUX ile ayda 0,99&nbsp;$. Uygulamalar iPhone, Android, Mac, Windows, Linux ve web için mevcuttur ve kaynak kodu açıktır (MIT). CumulusVPN’i InFlux Technologies USA LLC işletir.</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Nasıl çalışır</span>
-      <h2>Hesap yok. Bizim sunucumuz yok. Sadece chain.</h2>
-      <p>WireGuard anahtarın senin kimliğindir. Ödeme, her gateway'in bağımsız olarak okuduğu Flux blok zincirinde bir gerçektir. Şirketimiz yarın ortadan kaybolsa bile, kurulu gateway'ler çalışmaya devam eder.</p>
+      <h2>CumulusVPN hesap olmadan nasıl çalışır?</h2>
+      <p>Hesap yok. Bizim sunucumuz yok. Sadece chain. WireGuard anahtarın senin kimliğindir. Ödeme, her gateway'in bağımsız olarak okuduğu Flux blok zincirinde bir gerçektir. Şirketimiz yarın ortadan kaybolsa bile, kurulu gateway'ler çalışmaya devam eder.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -544,8 +578,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Fiyatlandırma</span>
-      <h2>Gerçekten işe yarayan ücretsiz. Daha fazlasına ihtiyacın olduğunda ucuz.</h2>
-      <p>Ücretsiz katman abonelerce finanse edilir ve kötüye kullanılamayacak şekilde sınırlandırılmıştır — gezinme ve mesajlaşma için gerçekten kullanılabilir. Tam hız, tek bir cüzdan transferi kadar yakın.</p>
+      <h2>CumulusVPN ne kadar?</h2>
+      <p>Gerçekten işe yarayan ücretsiz. Daha fazlasına ihtiyacın olduğunda ucuz. Ücretsiz katman abonelerce finanse edilir ve kötüye kullanılamayacak şekilde sınırlandırılmıştır — gezinme ve mesajlaşma için gerçekten kullanılabilir. Tam hız, tek bir cüzdan transferi kadar yakın.</p>
     </div>
     <div class="tiers">
       <div class="tier">
@@ -561,7 +595,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">PREMIUM</span></div>
-        <div class="price">10 FLUX<span class="per"> / ay</span><small>0,99&nbsp;$/ay · chain üzerinden ödenir, birikir</small></div>
+        <div class="price">10 FLUX<span class="per"> / ay</span><small>ya da kartla 1,99&nbsp;$/ay · 14,99&nbsp;$/yıl</small></div>
         <ul>
           <li><span class="ck">✓</span> Hızlı — anlık 200 Mbit/s'e kadar, sürekli 50 Mbit/s, veri sınırı yok</li>
           <li><span class="ck">✓</span> Tüm gateway'lerde aynı anda açılır</li>
@@ -578,8 +612,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Uygulamayı al</span>
-      <h2>Sahip olduğun her ekranda tek bir bağlan düğmesi.</h2>
-      <p>Web, mobil, Mac, Windows ve Linux'ta aynı güzel istemci — her ekranda tek bir tasarım dili. Web'de telefonunun cihaz koduyla öde; telefonun bir dakika içinde chain üzerinden otomatik olarak açılır.</p>
+      <h2>CumulusVPN hangi cihazlarda çalışır?</h2>
+      <p>Sahip olduğun her ekranda tek bir bağlan düğmesi. Web, mobil, Mac, Windows ve Linux'ta aynı güzel istemci — her ekranda tek bir tasarım dili. Web'de telefonunun cihaz koduyla öde; telefonun bir dakika içinde chain üzerinden otomatik olarak açılır.</p>
     </div>
     <div class="apps">
 
@@ -621,8 +655,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Mimariyle gizlilik</span>
-      <h2>Hiçbir zaman sahip olmadığımız bir şeyi teslim edemeyiz.</h2>
-      <p>Çoğu VPN, kayıt tutmama sözüne güvenmeni ister. CumulusVPN, güvenmen gereken şeyi ortadan kaldırır: kaydedilecek bir hesap yoktur, kullanıcı veritabanı yoktur ve filoya sahip merkezi bir sunucu yoktur.</p>
+      <h2>CumulusVPN neleri kaydeder?</h2>
+      <p>Hiçbir zaman sahip olmadığımız bir şeyi teslim edemeyiz. Çoğu VPN, kayıt tutmama sözüne güvenmeni ister. CumulusVPN, güvenmen gereken şeyi ortadan kaldırır: kaydedilecek bir hesap yoktur, kullanıcı veritabanı yoktur ve filoya sahip merkezi bir sunucu yoktur.</p>
     </div>
     <div class="trust-grid">
       <div class="trust">
@@ -654,7 +688,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>Altyapıda WireGuard</h3>
-        <p>Modern, denetlenmiş, hızlı. Bir yapılandırma dosyasına asla dokunmazsın — uygulama anahtarları, tünelleri ve yedeklemeyi yönetir. WireGuard tel ise, deneyim tek bir düğmedir.</p>
+        <p>Modern ve hızlı; geniş çapta incelenmiş WireGuard protokolü üzerine kurulu. Bir yapılandırma dosyasına asla dokunmazsın — uygulama anahtarları, tünelleri ve yedeklemeyi yönetir. WireGuard tel ise, deneyim tek bir düğmedir.</p>
       </div>
     </div>
   </div>
@@ -713,6 +747,7 @@
         CumulusVPN
       </div>
       <p class="disclaimer">Flux Cloud üzerinde merkeziyetsiz VPN · cumulusvpn.com. CumulusVPN, Flux altyapısı üzerine kurulu bağımsız bir projedir; WireGuard'ın yapımcılarıyla bağlantılı değildir. WireGuard, Jason A. Donenfeld'in tescilli ticari markasıdır. FLUX ile ödenen Premium'un ücreti 0,99&nbsp;$/ay; bir aylık FLUX tutarı, FLUX kuru değiştikçe ayarlanabilir. VPN'lerin yasa dışı olduğu yerlerde kullanılabilirlik kısıtlanabilir.</p>
+      <p class="disclaimer">CumulusVPN’i InFlux Technologies USA LLC işletir. Cumulus Networks ile bağlantısı yoktur.</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

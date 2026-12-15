@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>CumulusVPN — Flux Cloud 上の分散型 VPN</title>
-<meta name="description" content="Flux ネットワーク上のワンタップ・プライベート VPN。アカウントなし、ログなし、メールアドレス不要。100 KB/s はずっと無料 — フル速度は FLUX で月 0.99 ドル、カードなら月 1.99 ドル。" />
+<title>CumulusVPN — アカウント不要・ノーログの WireGuard VPN</title>
+<meta name="description" content="アカウント不要・ログなしのプライベート WireGuard VPN。100 KB/s なら無料。プレミアムはカードで月 1.99 ドル・年 14.99 ドル、または FLUX で月 0.99 ドル。" />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — プライベートなインターネット、アカウント不要、ログなし。" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — プライベート VPN、アカウント不要、ログなし" />
 <meta property="og:description" content="Flux Cloud 上の分散型 VPN。Powered by RunOnFlux。100 KB/s は無料、フル速度は FLUX で月 0.99 ドル、カードなら 1.99 ドル。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/ja/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — プライベートなインターネット、アカウント不要、ログなし。" />
+<meta name="twitter:title" content="CumulusVPN — プライベート VPN、アカウント不要、ログなし" />
 <meta name="twitter:description" content="Flux Cloud 上の分散型 VPN。Powered by RunOnFlux。100 KB/s は無料、フル速度は FLUX で月 0.99 ドル、カードなら 1.99 ドル。" />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/ja/" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/ja/",
       "inLanguage": "ja",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "100 KB/s でずっと無料。アカウントもメールも不要。" },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "フルスピード、月額制、自分のウォレットから FLUX で支払い。" }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Flux Cloud 上の分散型 VPN</span>
-      <h1>プライベートなインターネット、<br><span class="glow">アカウント不要、ログなし。</span></h1>
+      <span class="eyebrow">Flux 上の分散型 WireGuard VPN</span>
+      <h1>プライベート VPN、<br><span class="glow">アカウント不要、ログなし。</span></h1>
       <p class="lede">ワンタップで数十か国の独立した Flux ノード経由で接続します。100&nbsp;KB/s ならずっと無料。フル速度は自分のウォレットから FLUX で払えば月 0.99 ドル、カードなら月 1.99 ドル。メールアドレスも、アカウントも不要 — 持っていないものは、どんな会社にも差し出せません。</p>
       <div class="cta">
         <a class="btn primary" href="#apps">アプリを入手</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>CumulusVPN とは？</h2>
+      <p>CumulusVPN は、アカウントのいらないプライベート VPN です。メールアドレスもパスワードも登録もありません。アプリがデバイス上で WireGuard の鍵を作り、その鍵だけがあなたの ID になります。通信は WireGuard プロトコルで暗号化され、1 社が所有するサーバーではなく、数十か国の独立した Flux ノード上で動くゲートウェイから出ていきます。CumulusVPN は、あなたが訪れたサイトのログを一切残しません。無料プランはどの国でも 100&nbsp;KB/s で使え、ブラウジングやメッセージには十分です。プレミアムは速度制限をなくし、カードなら月 1.99 ドルまたは年 14.99 ドル、FLUX 払いなら月 0.99 ドルです。アプリは iPhone、Android、Mac、Windows、Linux、Web 向けに提供され、ソースコードは公開されています（MIT）。CumulusVPN は InFlux Technologies USA LLC が運営しています。</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">使い方</span>
-      <h2>アカウントなし。自社サーバーもなし。あるのはチェーンだけ。</h2>
-      <p>あなたの WireGuard 鍵があなたの識別情報です。支払いは Flux のブロックチェーン上に刻まれた事実であり、
+      <h2>CumulusVPN はアカウントなしでどう動くのか？</h2>
+      <p>アカウントなし。自社サーバーもなし。あるのはチェーンだけ。 あなたの WireGuard 鍵があなたの識別情報です。支払いは Flux のブロックチェーン上に刻まれた事実であり、
         すべてのゲートウェイがそれぞれ独立して読み取ります。仮に私たちの会社が明日消えても、すでに稼働しているゲートウェイは動き続けます。</p>
     </div>
     <div class="steps">
@@ -548,8 +582,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">料金</span>
-      <h2>ちゃんと使える無料プラン。もっと欲しくなったら安い。</h2>
-      <p>無料プランは有料会員によって支えられ、悪用されないよう上限が設けられています——ブラウジングや
+      <h2>CumulusVPN の料金は？</h2>
+      <p>ちゃんと使える無料プラン。もっと欲しくなったら安い。 無料プランは有料会員によって支えられ、悪用されないよう上限が設けられています——ブラウジングや
         チャットには十分実用的です。フルスピードは、ウォレットからの送金一回で手に入ります。</p>
     </div>
     <div class="tiers">
@@ -566,7 +600,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">プレミアム</span></div>
-        <div class="price">10 FLUX<span class="per"> / 月</span><small>月 0.99 ドル · オンチェーン払い、積み増し可</small></div>
+        <div class="price">10 FLUX<span class="per"> / 月</span><small>またはカードで月 1.99 ドル · 年 14.99 ドル</small></div>
         <ul>
           <li><span class="ck">✓</span> 高速——最大 200 Mbit/s のバースト、常時 50 Mbit/s、データ量無制限</li>
           <li><span class="ck">✓</span> すべてのゲートウェイで同時にロック解除</li>
@@ -583,8 +617,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">アプリを入手</span>
-      <h2>接続ボタンひとつで、あなたの持つすべての画面に。</h2>
-      <p>ウェブ、モバイル、Mac、Windows、Linux で同じ、洗練されたクライアント——どの画面でもひとつの
+      <h2>CumulusVPN はどのデバイスで使える？</h2>
+      <p>接続ボタンひとつで、あなたの持つすべての画面に。 ウェブ、モバイル、Mac、Windows、Linux で同じ、洗練されたクライアント——どの画面でもひとつの
         デザイン言語です。スマートフォンの端末コードを使ってウェブで支払えば、スマートフォンはチェーンを通じて 1 分以内に自動でロック解除されます。</p>
     </div>
     <div class="apps">
@@ -627,8 +661,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">アーキテクチャによるプライバシー</span>
-      <h2>私たちは、持ってもいないものを引き渡すことはできません。</h2>
-      <p>多くの VPN は「ログを取らない」という約束をただ信じるよう求めてきます。CumulusVPN は、あなたが信頼しなければならないものそのものを
+      <h2>CumulusVPN は何を記録する？</h2>
+      <p>私たちは、持ってもいないものを引き渡すことはできません。 多くの VPN は「ログを取らない」という約束をただ信じるよう求めてきます。CumulusVPN は、あなたが信頼しなければならないものそのものを
         取り除きます——記録するアカウントがなく、ユーザーのデータベースもなく、ゲートウェイ群を所有する中央サーバーも存在しません。</p>
     </div>
     <div class="trust-grid">
@@ -665,7 +699,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>内部で動くのは WireGuard</h3>
-        <p>モダンで、監査済みで、高速。設定ファイルに触れることは一切ありません——鍵、トンネル、
+        <p>モダンで高速。広くレビューされてきた WireGuard プロトコルの上に作られています。設定ファイルに触れることは一切ありません——鍵、トンネル、
           フェイルオーバーはすべてアプリが処理します。WireGuard は配線であり、体験はボタンひとつです。</p>
       </div>
     </div>
@@ -730,6 +764,7 @@
         Jason A. Donenfeld の登録商標です。FLUX で支払うプレミアムは月 0.99 ドルです。1 か月分の FLUX の金額は、
         FLUX の為替レートの変動に応じて調整される場合があります。VPN が違法な地域では、ご利用いただけない場合があります。
       </p>
+      <p class="disclaimer">CumulusVPN は InFlux Technologies USA LLC が運営しています。Cumulus Networks とは無関係です。</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

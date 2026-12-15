@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>CumulusVPN — децентралізований VPN на Flux Cloud</title>
-<meta name="description" content="Приватний VPN одним дотиком у мережі Flux. Без облікових записів, без логів, без пошти. Безкоштовно назавжди на 100 KB/s — повна швидкість за 0,99&nbsp;$/місяць у FLUX або 1,99&nbsp;$ карткою." />
+<title>CumulusVPN — WireGuard VPN без акаунта і без логів</title>
+<meta name="description" content="Приватний WireGuard VPN без акаунта і без логів. Безкоштовно на 100 KB/s. Преміум коштує 1,99&nbsp;$/місяць або 14,99&nbsp;$/рік карткою чи 0,99&nbsp;$/місяць у FLUX." />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — приватний інтернет, без акаунта, без логів." />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — Приватний VPN, без акаунта, без логів" />
 <meta property="og:description" content="Децентралізований VPN у Flux Cloud. Powered by RunOnFlux. Безкоштовно на 100 KB/s, повна швидкість за 0,99&nbsp;$/місяць у FLUX або 1,99&nbsp;$ карткою." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/uk/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — приватний інтернет, без акаунта, без логів." />
+<meta name="twitter:title" content="CumulusVPN — Приватний VPN, без акаунта, без логів" />
 <meta name="twitter:description" content="Децентралізований VPN у Flux Cloud. Powered by RunOnFlux. Безкоштовно на 100 KB/s, повна швидкість за 0,99&nbsp;$/місяць у FLUX або 1,99&nbsp;$ карткою." />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/uk/" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "uk",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/uk/",
       "inLanguage": "uk",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Назавжди безкоштовно на 100 KB/s. Без акаунта, без email." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Повна швидкість, щомісяця, оплата в FLUX із власного гаманця." }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Децентралізований VPN на Flux Cloud</span>
-      <h1>Приватний інтернет,<br><span class="glow">без акаунта, без логів.</span></h1>
+      <span class="eyebrow">Децентралізований WireGuard VPN на Flux</span>
+      <h1>Приватний VPN,<br><span class="glow">без акаунта, без логів.</span></h1>
       <p class="lede">Один дотик з’єднує тебе через незалежні вузли Flux у десятках країн. Безкоштовно на 100&nbsp;KB/s назавжди. Повна швидкість за 0,99&nbsp;$/місяць у FLUX просто з твого гаманця або 1,99&nbsp;$ карткою. Без пошти, без облікового запису, без компанії, яка могла б видати те, чого ніколи не мала.</p>
       <div class="cta">
         <a class="btn primary" href="#apps">Отримати застосунок</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Що таке CumulusVPN?</h2>
+      <p>CumulusVPN — це приватний VPN, якому не потрібен акаунт. Ні пошти, ні пароля, ні реєстрації: застосунок створює на вашому пристрої ключ WireGuard, і цей ключ — ваша єдина ідентичність. Трафік шифрується протоколом WireGuard і виходить через шлюзи, що працюють на незалежних вузлах Flux у десятках країн, а не на серверах однієї компанії. CumulusVPN не веде логів сайтів, які ви відвідуєте. Безкоштовний тариф працює в будь-якій країні на швидкості 100&nbsp;KB/s — цього досить для сайтів і месенджерів. Преміум знімає обмеження швидкості за 1,99&nbsp;$ на місяць або 14,99&nbsp;$ на рік карткою чи за 0,99&nbsp;$ на місяць у FLUX. Застосунки є для iPhone, Android, Mac, Windows, Linux і вебу, а вихідний код відкритий (MIT). Оператор CumulusVPN — InFlux Technologies USA LLC.</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Як це працює</span>
-      <h2>Без акаунтів. Без нашого сервера. Лише chain.</h2>
-      <p>Твій ключ WireGuard — це твоя ідентичність. Платіж — це факт у блокчейні Flux, який кожен шлюз зчитує незалежно. Якби наша компанія зникла завтра, розгорнуті шлюзи продовжували б працювати.</p>
+      <h2>Як CumulusVPN працює без акаунта?</h2>
+      <p>Без акаунтів. Без нашого сервера. Лише chain. Твій ключ WireGuard — це твоя ідентичність. Платіж — це факт у блокчейні Flux, який кожен шлюз зчитує незалежно. Якби наша компанія зникла завтра, розгорнуті шлюзи продовжували б працювати.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -544,8 +578,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Тарифи</span>
-      <h2>Безкоштовно, що справді працює. Дешево, коли потрібно більше.</h2>
-      <p>Безкоштовний рівень фінансується підписниками й обмежений так, щоб його не можна було зловживати, — справді придатний для браузингу й месенджерів. До повної швидкості — лише один переказ із гаманця.</p>
+      <h2>Скільки коштує CumulusVPN?</h2>
+      <p>Безкоштовно, що справді працює. Дешево, коли потрібно більше. Безкоштовний рівень фінансується підписниками й обмежений так, щоб його не можна було зловживати, — справді придатний для браузингу й месенджерів. До повної швидкості — лише один переказ із гаманця.</p>
     </div>
     <div class="tiers">
       <div class="tier">
@@ -561,7 +595,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">ПРЕМІУМ</span></div>
-        <div class="price">10 FLUX<span class="per"> / місяць</span><small>0,99&nbsp;$/місяць · оплата on-chain, накопичується</small></div>
+        <div class="price">10 FLUX<span class="per"> / місяць</span><small>або 1,99&nbsp;$/місяць · 14,99&nbsp;$/рік карткою</small></div>
         <ul>
           <li><span class="ck">✓</span> Швидко — пікові до 200 Mbit/s, стабільно 50 Mbit/s, без ліміту даних</li>
           <li><span class="ck">✓</span> Розблоковується одразу на всіх шлюзах</li>
@@ -578,8 +612,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Отримати застосунок</span>
-      <h2>Одна кнопка підключення на кожному твоєму екрані.</h2>
-      <p>Той самий гарний клієнт у вебі, на мобільному, на Mac, на Windows і на Linux — одна мова дизайну на кожному екрані. Плати через веб із кодом пристрою свого телефона — і він розблокується автоматично через chain протягом хвилини.</p>
+      <h2>На яких пристроях працює CumulusVPN?</h2>
+      <p>Одна кнопка підключення на кожному твоєму екрані. Той самий гарний клієнт у вебі, на мобільному, на Mac, на Windows і на Linux — одна мова дизайну на кожному екрані. Плати через веб із кодом пристрою свого телефона — і він розблокується автоматично через chain протягом хвилини.</p>
     </div>
     <div class="apps">
 
@@ -621,8 +655,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Приватність за архітектурою</span>
-      <h2>Ми не можемо видати те, чого в нас ніколи не було.</h2>
-      <p>Більшість VPN просять тебе повірити обіцянці не вести логів. CumulusVPN прибирає саме те, у що довелося б повірити: немає акаунта для журналювання, немає бази даних користувачів і немає центрального сервера, який володіє флотом.</p>
+      <h2>Що записує CumulusVPN?</h2>
+      <p>Ми не можемо видати те, чого в нас ніколи не було. Більшість VPN просять тебе повірити обіцянці не вести логів. CumulusVPN прибирає саме те, у що довелося б повірити: немає акаунта для журналювання, немає бази даних користувачів і немає центрального сервера, який володіє флотом.</p>
     </div>
     <div class="trust-grid">
       <div class="trust">
@@ -654,7 +688,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>WireGuard під капотом</h3>
-        <p>Сучасний, перевірений аудитом, швидкий. Тобі ніколи не доведеться торкатися файлу конфігурації — застосунок керує ключами, тунелями й перемиканням у разі збою. WireGuard — це провід; досвід використання — одна кнопка.</p>
+        <p>Сучасний і швидкий, побудований на широко перевіреному протоколі WireGuard. Тобі ніколи не доведеться торкатися файлу конфігурації — застосунок керує ключами, тунелями й перемиканням у разі збою. WireGuard — це провід; досвід використання — одна кнопка.</p>
       </div>
     </div>
   </div>
@@ -713,6 +747,7 @@
         CumulusVPN
       </div>
       <p class="disclaimer">Децентралізований VPN на Flux Cloud · cumulusvpn.com. CumulusVPN — незалежний проєкт, побудований на інфраструктурі Flux; не пов'язаний із розробниками WireGuard. WireGuard — зареєстрована торгова марка Jason A. Donenfeld. Преміум з оплатою у FLUX коштує 0,99&nbsp;$/місяць; сума FLUX за місяць може коригуватися зі зміною курсу FLUX. Доступність може бути обмежена там, де VPN заборонені законом.</p>
+      <p class="disclaimer">Оператор CumulusVPN — InFlux Technologies USA LLC. Не пов’язаний із Cumulus Networks.</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

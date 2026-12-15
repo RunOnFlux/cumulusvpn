@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>CumulusVPN — VPN แบบกระจายศูนย์บน Flux Cloud</title>
-<meta name="description" content="VPN ส่วนตัวแตะเดียวบนเครือข่าย Flux ไม่มีบัญชี ไม่มีบันทึก ไม่ต้องใช้อีเมล ฟรีตลอดไปที่ 100 KB/s — ความเร็วเต็มในราคา $0.99/เดือนด้วย FLUX หรือ $1.99 ด้วยบัตร" />
+<title>CumulusVPN — WireGuard VPN ไม่ต้องมีบัญชี ไม่เก็บล็อก</title>
+<meta name="description" content="WireGuard VPN ส่วนตัว ไม่ต้องมีบัญชี ไม่เก็บล็อก ใช้ฟรีที่ 100 KB/s พรีเมียม $1.99/เดือน หรือ $14.99/ปี ด้วยบัตร หรือ $0.99/เดือน ด้วย FLUX" />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — อินเทอร์เน็ตส่วนตัว ไม่มีบัญชี ไม่มีล็อก" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — VPN ส่วนตัว ไม่มีบัญชี ไม่มีล็อก" />
 <meta property="og:description" content="VPN แบบกระจายศูนย์บน Flux Cloud ขับเคลื่อนโดย RunOnFlux ฟรีที่ 100 KB/s ความเร็วเต็มในราคา $0.99/เดือนด้วย FLUX หรือ $1.99 ด้วยบัตร" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/th/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — อินเทอร์เน็ตส่วนตัว ไม่มีบัญชี ไม่มีล็อก" />
+<meta name="twitter:title" content="CumulusVPN — VPN ส่วนตัว ไม่มีบัญชี ไม่มีล็อก" />
 <meta name="twitter:description" content="VPN แบบกระจายศูนย์บน Flux Cloud ขับเคลื่อนโดย RunOnFlux ฟรีที่ 100 KB/s ความเร็วเต็มในราคา $0.99/เดือนด้วย FLUX หรือ $1.99 ด้วยบัตร" />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/th/" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "th",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/th/",
       "inLanguage": "th",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "ฟรีตลอดไปที่ 100 KB/s ไม่มีบัญชี ไม่มีอีเมล" },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "เต็มสปีด รายเดือน จ่ายด้วย FLUX จาก wallet ของคุณเอง" }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">VPN แบบกระจายศูนย์บน Flux Cloud</span>
-      <h1>อินเทอร์เน็ตส่วนตัว<br><span class="glow">ไม่มีบัญชี ไม่มีล็อก</span></h1>
+      <span class="eyebrow">WireGuard VPN แบบกระจายศูนย์บน Flux</span>
+      <h1>VPN ส่วนตัว<br><span class="glow">ไม่มีบัญชี ไม่มีล็อก</span></h1>
       <p class="lede">แตะครั้งเดียวก็เชื่อมต่อผ่านโหนด Flux อิสระในหลายสิบประเทศ ฟรีที่ 100&nbsp;KB/s ตลอดไป ความเร็วเต็มในราคา $0.99/เดือน จ่ายด้วย FLUX จากกระเป๋าเงินของคุณเอง หรือ $1.99 ด้วยบัตร ไม่ต้องใช้อีเมล ไม่มีบัญชี ไม่มีบริษัทที่จะส่งมอบสิ่งที่ไม่เคยมีได้</p>
       <div class="cta">
         <a class="btn primary" href="#apps">รับแอป</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>CumulusVPN คืออะไร</h2>
+      <p>CumulusVPN คือ VPN ส่วนตัวที่ไม่ต้องมีบัญชี ไม่ต้องใช้อีเมล รหัสผ่าน หรือการสมัคร แอปจะสร้างคีย์ WireGuard บนอุปกรณ์ของคุณ และคีย์นั้นคือตัวตนเดียวของคุณ ทราฟฟิกของคุณถูกเข้ารหัสด้วยโปรโตคอล WireGuard และออกผ่านเกตเวย์ที่ทำงานบนโหนด Flux อิสระในหลายสิบประเทศ ไม่ใช่บนเซิร์ฟเวอร์ของบริษัทเดียว CumulusVPN ไม่เก็บล็อกของเว็บไซต์ที่คุณเข้าชม แพ็กเกจฟรีใช้ได้ทุกประเทศที่ 100&nbsp;KB/s เพียงพอสำหรับท่องเว็บและส่งข้อความ พรีเมียมปลดล็อกความเร็วในราคา $1.99 ต่อเดือน หรือ $14.99 ต่อปีด้วยบัตร หรือ $0.99 ต่อเดือนเมื่อจ่ายด้วย FLUX มีแอปสำหรับ iPhone, Android, Mac, Windows, Linux และเว็บ และซอร์สโค้ดเปิดเผย (MIT) CumulusVPN ดำเนินการโดย InFlux Technologies USA LLC</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">วิธีใช้งาน</span>
-      <h2>ไม่มีบัญชี ไม่มีเซิร์ฟเวอร์ของเรา มีแค่ chain</h2>
-      <p>คีย์ WireGuard ของคุณคือตัวตนของคุณ การชำระเงินคือข้อเท็จจริงบนบล็อกเชนของ Flux ที่ทุกเกตเวย์อ่านได้อย่างอิสระ ถ้าบริษัทของเราหายไปพรุ่งนี้ เกตเวย์ที่ deploy ไว้แล้วก็ยังทำงานต่อไป</p>
+      <h2>CumulusVPN ทำงานโดยไม่มีบัญชีได้อย่างไร</h2>
+      <p>ไม่มีบัญชี ไม่มีเซิร์ฟเวอร์ของเรา มีแค่ chain คีย์ WireGuard ของคุณคือตัวตนของคุณ การชำระเงินคือข้อเท็จจริงบนบล็อกเชนของ Flux ที่ทุกเกตเวย์อ่านได้อย่างอิสระ ถ้าบริษัทของเราหายไปพรุ่งนี้ เกตเวย์ที่ deploy ไว้แล้วก็ยังทำงานต่อไป</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -544,8 +578,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">ราคา</span>
-      <h2>ฟรีที่ใช้งานได้จริง ราคาถูกเมื่อคุณต้องการมากกว่านั้น</h2>
-      <p>ระดับฟรีได้รับทุนจากผู้สมัครสมาชิกและถูกจำกัดไว้เพื่อป้องกันการใช้งานในทางที่ผิด — ใช้งานได้จริง
+      <h2>CumulusVPN ราคาเท่าไร</h2>
+      <p>ฟรีที่ใช้งานได้จริง ราคาถูกเมื่อคุณต้องการมากกว่านั้น ระดับฟรีได้รับทุนจากผู้สมัครสมาชิกและถูกจำกัดไว้เพื่อป้องกันการใช้งานในทางที่ผิด — ใช้งานได้จริง
         สำหรับท่องเว็บและแชท เต็มสปีดอยู่ห่างแค่การโอนเงินจาก wallet ครั้งเดียว</p>
     </div>
     <div class="tiers">
@@ -562,7 +596,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">พรีเมียม</span></div>
-        <div class="price">10 FLUX<span class="per"> / เดือน</span><small>$0.99/เดือน · จ่ายบน-chain สะสมได้</small></div>
+        <div class="price">10 FLUX<span class="per"> / เดือน</span><small>หรือ $1.99/เดือน · $14.99/ปี ด้วยบัตร</small></div>
         <ul>
           <li><span class="ck">✓</span> เร็ว — พุ่งได้ถึง 200 Mbit/s คงที่ 50 Mbit/s ไม่จำกัดปริมาณข้อมูล</li>
           <li><span class="ck">✓</span> ปลดล็อกทุกเกตเวย์พร้อมกัน</li>
@@ -579,8 +613,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">รับแอป</span>
-      <h2>ปุ่มเชื่อมต่อเดียว บนทุกหน้าจอที่คุณมี</h2>
-      <p>ไคลเอนต์ที่สวยงามตัวเดียวกันบนเว็บ มือถือ Mac, Windows และ Linux — ใช้ภาษาการออกแบบเดียวกันบนทุกหน้าจอ
+      <h2>CumulusVPN ใช้ได้บนอุปกรณ์ใดบ้าง</h2>
+      <p>ปุ่มเชื่อมต่อเดียว บนทุกหน้าจอที่คุณมี ไคลเอนต์ที่สวยงามตัวเดียวกันบนเว็บ มือถือ Mac, Windows และ Linux — ใช้ภาษาการออกแบบเดียวกันบนทุกหน้าจอ
         จ่ายเงินบนเว็บด้วยรหัสอุปกรณ์ของโทรศัพท์คุณ แล้วโทรศัพท์จะปลดล็อกให้อัตโนมัติผ่าน chain ภายในหนึ่งนาที</p>
     </div>
     <div class="apps">
@@ -623,8 +657,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">ความเป็นส่วนตัวโดยสถาปัตยกรรม</span>
-      <h2>เราไม่สามารถส่งมอบสิ่งที่เราไม่เคยมีได้</h2>
-      <p>VPN ส่วนใหญ่ขอให้คุณเชื่อคำสัญญาว่าไม่มีล็อก CumulusVPN ตัดสิ่งที่คุณต้องเชื่อใจออกไป —
+      <h2>CumulusVPN บันทึกอะไรบ้าง</h2>
+      <p>เราไม่สามารถส่งมอบสิ่งที่เราไม่เคยมีได้ VPN ส่วนใหญ่ขอให้คุณเชื่อคำสัญญาว่าไม่มีล็อก CumulusVPN ตัดสิ่งที่คุณต้องเชื่อใจออกไป —
         ไม่มีบัญชีให้ล็อก ไม่มีฐานข้อมูลผู้ใช้ และไม่มีเซิร์ฟเวอร์กลางที่เป็นเจ้าของกองเกตเวย์ทั้งหมด</p>
     </div>
     <div class="trust-grid">
@@ -661,7 +695,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>ขับเคลื่อนด้วย WireGuard</h3>
-        <p>ทันสมัย ผ่านการตรวจสอบ รวดเร็ว คุณไม่ต้องแตะไฟล์ config เลย — แอปจัดการคีย์ tunnel และการสลับเกตเวย์ให้เอง
+        <p>ทันสมัยและรวดเร็ว สร้างบนโปรโตคอล WireGuard ที่ผ่านการตรวจทานอย่างกว้างขวาง คุณไม่ต้องแตะไฟล์ config เลย — แอปจัดการคีย์ tunnel และการสลับเกตเวย์ให้เอง
           WireGuard คือสายไฟ ส่วนประสบการณ์ใช้งานคือปุ่มเดียว</p>
       </div>
     </div>
@@ -726,6 +760,7 @@
         ของ Jason A. Donenfeld พรีเมียมที่ชำระด้วย FLUX ราคา $0.99/เดือน โดยจำนวน FLUX ต่อเดือน
         อาจมีการปรับตามอัตราแลกเปลี่ยนของ FLUX การให้บริการอาจถูกจำกัดในพื้นที่ที่ VPN ผิดกฎหมาย
       </p>
+      <p class="disclaimer">CumulusVPN ดำเนินการโดย InFlux Technologies USA LLC ไม่มีส่วนเกี่ยวข้องกับ Cumulus Networks</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

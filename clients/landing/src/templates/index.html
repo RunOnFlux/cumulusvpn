@@ -7,6 +7,7 @@
 <title>{{meta.index_title}}</title>
 <meta name="description" content="{{meta.index_desc}}" />
 <meta name="theme-color" content="#070B11" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
 <meta property="og:title" content="{{meta.index_social_title}}" />
 <meta property="og:description" content="{{meta.index_social_desc}}" />
 <meta property="og:type" content="website" />
@@ -375,19 +376,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "%LANG%",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "%CANONICAL%",
       "inLanguage": "%LANG%",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "{{meta.jsonld_offer_free}}" },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "{{meta.jsonld_offer_premium}}" }
       ]
     }
@@ -480,6 +505,15 @@
           <div class="big-disc">{{index.phone_disconnect}}</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>{{index.what_h2}}</h2>
+      <p>{{index.what_p}}</p>
     </div>
   </div>
 </section>
@@ -687,6 +721,7 @@
         CumulusVPN
       </div>
       <p class="disclaimer">{{shared.footer_disclaimer_index}}</p>
+      <p class="disclaimer">{{shared.footer_operator}}</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

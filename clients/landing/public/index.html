@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>(function(){try{var v=["en","es","pt","fr","de","it","nl","pl","el","uk","ru","tr","sv","da","nb","fi","ar","fa","sw","hi","id","th","vi","zh","ja","ko"],s=localStorage.getItem('cumulusvpn-locale');if(s&&s!=='en'&&v.indexOf(s)>-1)location.replace('/'+s+'/');}catch(e){}})();</script>
-<title>CumulusVPN — Decentralized VPN on Flux Cloud</title>
-<meta name="description" content="One-tap private VPN on the Flux network. No accounts, no logs, no email. Free forever at 100 KB/s — full speed for $0.99/month in FLUX, or $1.99 by card." />
+<title>CumulusVPN — No-Account, No-Log WireGuard VPN</title>
+<meta name="description" content="Private WireGuard VPN with no account and no logs. Free at 100 KB/s. Premium is $1.99/month or $14.99/year by card, or $0.99/month in FLUX." />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — Private internet, no account, no logs." />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — Private VPN, no account, no logs" />
 <meta property="og:description" content="Decentralized VPN on Flux Cloud. Powered by RunOnFlux. Free at 100 KB/s, full speed for $0.99/month in FLUX or $1.99 by card." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — Private internet, no account, no logs." />
+<meta name="twitter:title" content="CumulusVPN — Private VPN, no account, no logs" />
 <meta name="twitter:description" content="Decentralized VPN on Flux Cloud. Powered by RunOnFlux. Free at 100 KB/s, full speed for $0.99/month in FLUX or $1.99 by card." />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/" />
@@ -401,9 +402,24 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "en",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
@@ -412,8 +428,17 @@
       "inLanguage": "en",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free forever at 100 KB/s. No account, no email." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Full speed, per month, paid in FLUX from your own wallet." }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Decentralized VPN on Flux Cloud</span>
-      <h1>Private internet,<br><span class="glow">no account, no logs.</span></h1>
+      <span class="eyebrow">Decentralized WireGuard VPN on Flux</span>
+      <h1>Private VPN,<br><span class="glow">no account, no logs.</span></h1>
       <p class="lede">One tap connects you through independent Flux nodes in dozens of countries. Free at 100&nbsp;KB/s forever. Full speed for $0.99/month paid in FLUX straight from your wallet, or $1.99 by card. No email, no account, no company that can hand over what it never had.</p>
       <div class="cta">
         <a class="btn primary" href="#apps">Get the app</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What is CumulusVPN?</h2>
+      <p>CumulusVPN is a private VPN that needs no account. There is no email, password or sign-up: the app creates a WireGuard key on your device, and that key is your only identity. Your traffic is encrypted with the WireGuard protocol and leaves through gateways that run on independent Flux nodes in dozens of countries, not on servers owned by one company. CumulusVPN keeps no logs of the sites you visit. The free plan works in every country at 100&nbsp;KB/s, enough for browsing and messaging. Premium removes the speed limit for $1.99 a month or $14.99 a year by card, or $0.99 a month paid in FLUX. Apps are available for iPhone, Android, Mac, Windows, Linux and the web, and the source code is open (MIT). CumulusVPN is operated by InFlux Technologies USA LLC.</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">How it works</span>
-      <h2>No accounts. No server of ours. Just the chain.</h2>
-      <p>Your WireGuard key is your identity. Payment is a fact on the Flux blockchain that every
+      <h2>How does CumulusVPN work without an account?</h2>
+      <p>No accounts. No server of ours. Just the chain. Your WireGuard key is your identity. Payment is a fact on the Flux blockchain that every
         gateway reads independently. If our company vanished tomorrow, the deployed gateways keep running.</p>
     </div>
     <div class="steps">
@@ -548,8 +582,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Pricing</span>
-      <h2>Free that actually works. Cheap when you need more.</h2>
-      <p>The free tier is funded by subscribers and capped so it can't be abused — genuinely usable
+      <h2>How much does CumulusVPN cost?</h2>
+      <p>Free that actually works. Cheap when you need more. The free tier is funded by subscribers and capped so it can't be abused — genuinely usable
         for browsing and messaging. Full speed is one wallet transfer away.</p>
     </div>
     <div class="tiers">
@@ -566,7 +600,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">PREMIUM</span></div>
-        <div class="price">10 FLUX<span class="per"> / month</span><small>$0.99/month · paid on-chain, stacks</small></div>
+        <div class="price">10 FLUX<span class="per"> / month</span><small>or $1.99/month · $14.99/year by card</small></div>
         <ul>
           <li><span class="ck">✓</span> Fast — bursts up to 200 Mbit/s, 50 Mbit/s steady, no data caps</li>
           <li><span class="ck">✓</span> Unlocks on all gateways at once</li>
@@ -583,8 +617,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Get the app</span>
-      <h2>One connect button, on every screen you own.</h2>
-      <p>The same beautiful client on web, mobile, Mac, Windows and Linux — one design language on
+      <h2>Which devices does CumulusVPN run on?</h2>
+      <p>One connect button, on every screen you own. The same beautiful client on web, mobile, Mac, Windows and Linux — one design language on
         every screen. Pay on the web with your phone's Device code and it unlocks automatically over the chain within a minute.</p>
     </div>
     <div class="apps">
@@ -627,8 +661,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Privacy by architecture</span>
-      <h2>We can't hand over what we never had.</h2>
-      <p>Most VPNs ask you to trust a no-logs promise. CumulusVPN removes the thing you'd have to
+      <h2>What does CumulusVPN log?</h2>
+      <p>We can't hand over what we never had. Most VPNs ask you to trust a no-logs promise. CumulusVPN removes the thing you'd have to
         trust: there's no account to log, no database of users, and no central server that owns the fleet.</p>
     </div>
     <div class="trust-grid">
@@ -665,7 +699,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>WireGuard under the hood</h3>
-        <p>Modern, audited, fast. You never touch a config file — the app handles keys, tunnels and
+        <p>Modern and fast, built on the widely reviewed WireGuard protocol. You never touch a config file — the app handles keys, tunnels and
           failover. WireGuard is the wire; the experience is one button.</p>
       </div>
     </div>
@@ -731,6 +765,7 @@
         amount for a month may be adjusted as the FLUX exchange rate moves. Availability may be
         restricted where VPNs are unlawful.
       </p>
+      <p class="disclaimer">CumulusVPN is operated by InFlux Technologies USA LLC. Not affiliated with Cumulus Networks.</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

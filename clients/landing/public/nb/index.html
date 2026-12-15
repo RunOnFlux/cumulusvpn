@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>CumulusVPN — Desentralisert VPN på Flux Cloud</title>
-<meta name="description" content="Privat VPN med ett trykk på Flux-nettverket. Ingen kontoer, ingen logger, ingen e-post. Gratis for alltid på 100 KB/s — full hastighet for 0,99&nbsp;$/måned i FLUX, eller 1,99&nbsp;$ med kort." />
+<title>CumulusVPN — WireGuard-VPN uten konto og uten logger</title>
+<meta name="description" content="Privat WireGuard-VPN uten konto og uten logger. Gratis på 100 KB/s. Premium koster 1,99&nbsp;$/måned eller 14,99&nbsp;$/år med kort, eller 0,99&nbsp;$/måned i FLUX." />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — Privat internett, ingen konto, ingen logger." />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — Privat VPN, ingen konto, ingen logger" />
 <meta property="og:description" content="Desentralisert VPN på Flux Cloud. Powered by RunOnFlux. Gratis på 100 KB/s, full hastighet for 0,99&nbsp;$/måned i FLUX eller 1,99&nbsp;$ med kort." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/nb/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — Privat internett, ingen konto, ingen logger." />
+<meta name="twitter:title" content="CumulusVPN — Privat VPN, ingen konto, ingen logger" />
 <meta name="twitter:description" content="Desentralisert VPN på Flux Cloud. Powered by RunOnFlux. Gratis på 100 KB/s, full hastighet for 0,99&nbsp;$/måned i FLUX eller 1,99&nbsp;$ med kort." />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/nb/" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "nb",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/nb/",
       "inLanguage": "nb",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Gratis for alltid ved 100 KB/s. Ingen konto, ingen e-post." },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "Full hastighet, per måned, betalt i FLUX fra din egen lommebok." }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Desentralisert VPN på Flux Cloud</span>
-      <h1>Privat internett,<br><span class="glow">ingen konto, ingen logger.</span></h1>
+      <span class="eyebrow">Desentralisert WireGuard-VPN på Flux</span>
+      <h1>Privat VPN,<br><span class="glow">ingen konto, ingen logger.</span></h1>
       <p class="lede">Ett trykk kobler deg gjennom uavhengige Flux-noder i dusinvis av land. Gratis på 100&nbsp;KB/s for alltid. Full hastighet for 0,99&nbsp;$/måned betalt i FLUX rett fra din egen lommebok, eller 1,99&nbsp;$ med kort. Ingen e-post, ingen konto, ingen bedrift som kan utlevere det den aldri har hatt.</p>
       <div class="cta">
         <a class="btn primary" href="#apps">Få appen</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Hva er CumulusVPN?</h2>
+      <p>CumulusVPN er en privat VPN som ikke trenger konto. Ingen e-post, passord eller registrering: appen lager en WireGuard-nøkkel på enheten din, og den nøkkelen er din eneste identitet. Trafikken din krypteres med WireGuard-protokollen og går ut gjennom gatewayer som kjører på uavhengige Flux-noder i dusinvis av land, ikke på servere eid av ett selskap. CumulusVPN fører ingen logger over sidene du besøker. Gratisplanen fungerer i alle land på 100&nbsp;KB/s, nok til surfing og meldinger. Premium fjerner hastighetsgrensen for 1,99&nbsp;$ i måneden eller 14,99&nbsp;$ i året med kort, eller 0,99&nbsp;$ i måneden betalt i FLUX. Apper finnes for iPhone, Android, Mac, Windows, Linux og nettet, og kildekoden er åpen (MIT). CumulusVPN drives av InFlux Technologies USA LLC.</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Slik fungerer det</span>
-      <h2>Ingen kontoer. Ingen server fra oss. Bare kjeden.</h2>
-      <p>WireGuard-nøkkelen din er identiteten din. Betalingen er et faktum på Flux-blokkjeden som hver
+      <h2>Hvordan fungerer CumulusVPN uten konto?</h2>
+      <p>Ingen kontoer. Ingen server fra oss. Bare kjeden. WireGuard-nøkkelen din er identiteten din. Betalingen er et faktum på Flux-blokkjeden som hver
         gateway leser uavhengig av de andre. Om selskapet vårt forsvant i morgen, ville de utrullede gatewayene bare fortsette å kjøre.</p>
     </div>
     <div class="steps">
@@ -548,8 +582,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Priser</span>
-      <h2>Gratis som faktisk fungerer. Billig når du trenger mer.</h2>
-      <p>Gratisnivået er finansiert av abonnenter og begrenset slik at det ikke kan misbrukes — genuint brukbart
+      <h2>Hva koster CumulusVPN?</h2>
+      <p>Gratis som faktisk fungerer. Billig når du trenger mer. Gratisnivået er finansiert av abonnenter og begrenset slik at det ikke kan misbrukes — genuint brukbart
         for nettlesing og meldinger. Full hastighet er bare én lommeboksoverføring unna.</p>
     </div>
     <div class="tiers">
@@ -566,7 +600,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">PREMIUM</span></div>
-        <div class="price">10 FLUX<span class="per"> / måned</span><small>0,99&nbsp;$/måned · betalt on-chain, stables</small></div>
+        <div class="price">10 FLUX<span class="per"> / måned</span><small>eller 1,99&nbsp;$/måned · 14,99&nbsp;$/år med kort</small></div>
         <ul>
           <li><span class="ck">✓</span> Raskt — topper opptil 200 Mbit/s, 50 Mbit/s jevnt, ingen datagrense</li>
           <li><span class="ck">✓</span> Låses opp på alle gatewayer samtidig</li>
@@ -583,8 +617,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Få appen</span>
-      <h2>Én koble til-knapp, på hver skjerm du eier.</h2>
-      <p>Den samme gjennomførte klienten på web, mobil, Mac, Windows og Linux — ett felles designspråk på
+      <h2>Hvilke enheter kjører CumulusVPN på?</h2>
+      <p>Én koble til-knapp, på hver skjerm du eier. Den samme gjennomførte klienten på web, mobil, Mac, Windows og Linux — ett felles designspråk på
         hver skjerm. Betal på nettet med telefonens enhetskode, så låses den automatisk opp over kjeden i løpet av et minutt.</p>
     </div>
     <div class="apps">
@@ -627,8 +661,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Personvern gjennom arkitektur</span>
-      <h2>Vi kan ikke utlevere det vi aldri hadde.</h2>
-      <p>De fleste VPN-er ber deg stole på et løfte om ingen logger. CumulusVPN fjerner selve tingen du ellers måtte
+      <h2>Hva logger CumulusVPN?</h2>
+      <p>Vi kan ikke utlevere det vi aldri hadde. De fleste VPN-er ber deg stole på et løfte om ingen logger. CumulusVPN fjerner selve tingen du ellers måtte
         stole på: det finnes ingen konto å logge, ingen database over brukere, og ingen sentral server som eier flåten.</p>
     </div>
     <div class="trust-grid">
@@ -665,7 +699,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>WireGuard under panseret</h3>
-        <p>Moderne, revidert, raskt. Du rører aldri en konfigurasjonsfil — appen håndterer nøkler, tunneler og
+        <p>Moderne og raskt, bygget på den bredt gjennomgåtte WireGuard-protokollen. Du rører aldri en konfigurasjonsfil — appen håndterer nøkler, tunneler og
           failover. WireGuard er ledningen; opplevelsen er én knapp.</p>
       </div>
     </div>
@@ -730,6 +764,7 @@
         registrert varemerke tilhørende Jason A. Donenfeld. Premium betalt i FLUX koster 0,99&nbsp;$/måned; FLUX-beløpet for en
         måned kan bli justert når FLUX-kursen beveger seg. Tilgjengelighet kan være begrenset der VPN er ulovlig.
       </p>
+      <p class="disclaimer">CumulusVPN drives av InFlux Technologies USA LLC. Ikke tilknyttet Cumulus Networks.</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>

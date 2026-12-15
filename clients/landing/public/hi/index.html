@@ -4,10 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<title>CumulusVPN — Flux Cloud पर विकेंद्रीकृत VPN</title>
-<meta name="description" content="Flux नेटवर्क पर एक टैप में निजी VPN। न खाते, न लॉग, न ईमेल। 100 KB/s पर हमेशा मुफ़्त — पूरी स्पीड FLUX में $0.99/माह, या कार्ड से $1.99।" />
+<title>CumulusVPN — बिना खाते, बिना लॉग वाला WireGuard VPN</title>
+<meta name="description" content="बिना खाते और बिना लॉग वाला निजी WireGuard VPN। 100 KB/s पर मुफ़्त। प्रीमियम कार्ड से $1.99/माह या $14.99/वर्ष, या FLUX में $0.99/माह।" />
 <meta name="theme-color" content="#070B11" />
-<meta property="og:title" content="CumulusVPN — निजी इंटरनेट, न कोई खाता, न कोई लॉग।" />
+<meta name="apple-itunes-app" content="app-id=6792741863" />
+<meta property="og:title" content="CumulusVPN — निजी VPN, न खाता, न लॉग" />
 <meta property="og:description" content="Flux Cloud पर विकेंद्रीकृत VPN। RunOnFlux द्वारा संचालित। 100 KB/s पर मुफ़्त, पूरी स्पीड FLUX में $0.99/माह या कार्ड से $1.99।" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cumulusvpn.com/hi/" />
@@ -17,7 +18,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CumulusVPN — निजी इंटरनेट, न कोई खाता, न कोई लॉग।" />
+<meta name="twitter:title" content="CumulusVPN — निजी VPN, न खाता, न लॉग" />
 <meta name="twitter:description" content="Flux Cloud पर विकेंद्रीकृत VPN। RunOnFlux द्वारा संचालित। 100 KB/s पर मुफ़्त, पूरी स्पीड FLUX में $0.99/माह या कार्ड से $1.99।" />
 <meta name="twitter:image" content="https://cumulusvpn.com/og-image.png" />
 <link rel="canonical" href="https://cumulusvpn.com/hi/" />
@@ -401,19 +402,43 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cumulusvpn.com/#org",
+      "name": "CumulusVPN",
+      "legalName": "InFlux Technologies USA LLC",
+      "url": "https://cumulusvpn.com/",
+      "logo": "https://cumulusvpn.com/icon-512.png",
+      "sameAs": [
+        "https://github.com/RunOnFlux/cumulusvpn",
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cumulusvpn.com/#website",
       "name": "CumulusVPN",
       "url": "https://cumulusvpn.com/",
-      "logo": "https://cumulusvpn.com/icon-512.png"
+      "inLanguage": "hi",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "CumulusVPN",
-      "url": "https://cumulusvpn.com/",
+      "url": "https://cumulusvpn.com/hi/",
       "inLanguage": "hi",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+      "publisher": { "@id": "https://cumulusvpn.com/#org" },
+      "downloadUrl": [
+        "https://apps.apple.com/app/cumulusvpn/id6792741863",
+        "https://play.google.com/store/apps/details?id=com.cumulusvpn.app"
+      ],
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "100 KB/s पर हमेशा मुफ़्त। न कोई खाता, न कोई ईमेल।" },
+        { "@type": "Offer", "price": "1.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1.99", "priceCurrency": "USD", "unitCode": "MON" } },
+        { "@type": "Offer", "price": "14.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14.99", "priceCurrency": "USD", "unitCode": "ANN" } },
         { "@type": "Offer", "price": "0.99", "priceCurrency": "USD", "description": "पूरी स्पीड, हर महीने, आपके अपने वॉलेट से FLUX में चुकाई जाने वाली।" }
       ]
     }
@@ -459,8 +484,8 @@
   <div class="hero-glow"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Flux Cloud पर विकेंद्रीकृत VPN</span>
-      <h1>निजी इंटरनेट,<br><span class="glow">न कोई खाता, न कोई लॉग।</span></h1>
+      <span class="eyebrow">Flux पर विकेंद्रीकृत WireGuard VPN</span>
+      <h1>निजी VPN,<br><span class="glow">न कोई खाता, न कोई लॉग।</span></h1>
       <p class="lede">एक टैप आपको दर्जनों देशों के स्वतंत्र Flux नोड्स से जोड़ देता है। 100&nbsp;KB/s पर हमेशा के लिए मुफ़्त। पूरी स्पीड $0.99/माह में, अपनी ही वॉलेट से FLUX में भुगतान करके, या कार्ड से $1.99। न ईमेल, न खाता, न ऐसी कंपनी जो वह सौंप सके जो उसके पास कभी था ही नहीं।</p>
       <div class="cta">
         <a class="btn primary" href="#apps">ऐप पाएँ</a>
@@ -510,12 +535,21 @@
   </div>
 </section>
 
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>CumulusVPN क्या है?</h2>
+      <p>CumulusVPN एक निजी VPN है जिसके लिए किसी खाते की ज़रूरत नहीं। न ईमेल, न पासवर्ड, न साइन-अप: ऐप आपके डिवाइस पर एक WireGuard कुंजी बनाता है, और वही कुंजी आपकी एकमात्र पहचान है। आपका ट्रैफ़िक WireGuard प्रोटोकॉल से एन्क्रिप्ट होता है और दर्जनों देशों में स्वतंत्र Flux नोड्स पर चलने वाले गेटवे से बाहर जाता है, किसी एक कंपनी के सर्वरों से नहीं। CumulusVPN आपके देखे गए साइट्स का कोई लॉग नहीं रखता। मुफ़्त प्लान हर देश में 100&nbsp;KB/s पर चलता है, जो ब्राउज़िंग और मैसेजिंग के लिए काफ़ी है। प्रीमियम स्पीड की सीमा हटा देता है, कार्ड से $1.99 प्रति माह या $14.99 प्रति वर्ष में, या FLUX में $0.99 प्रति माह में। ऐप iPhone, Android, Mac, Windows, Linux और वेब के लिए उपलब्ध हैं, और सोर्स कोड खुला है (MIT)। CumulusVPN का संचालन InFlux Technologies USA LLC करती है।</p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">यह कैसे काम करता है</span>
-      <h2>न कोई खाता। न हमारा कोई सर्वर। सिर्फ़ चेन।</h2>
-      <p>आपकी WireGuard कुंजी ही आपकी पहचान है। भुगतान Flux ब्लॉकचेन पर दर्ज एक तथ्य है, जिसे हर गेटवे स्वतंत्र रूप से पढ़ता है। अगर हमारी कंपनी कल गायब हो जाए, तो तैनात गेटवे चलते रहेंगे।</p>
+      <h2>CumulusVPN बिना खाते के कैसे काम करता है?</h2>
+      <p>न कोई खाता। न हमारा कोई सर्वर। सिर्फ़ चेन। आपकी WireGuard कुंजी ही आपकी पहचान है। भुगतान Flux ब्लॉकचेन पर दर्ज एक तथ्य है, जिसे हर गेटवे स्वतंत्र रूप से पढ़ता है। अगर हमारी कंपनी कल गायब हो जाए, तो तैनात गेटवे चलते रहेंगे।</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -544,8 +578,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">कीमत</span>
-      <h2>मुफ़्त, जो सच में काम करता है। ज़्यादा चाहिए तो सस्ता।</h2>
-      <p>मुफ़्त टियर सब्सक्राइबर्स से फंड होता है और इसकी सीमा तय है ताकि इसका दुरुपयोग न हो सके — फिर भी यह ब्राउज़िंग और मैसेजिंग के लिए वाकई इस्तेमाल लायक है। पूरी स्पीड बस एक वॉलेट ट्रांसफ़र दूर है।</p>
+      <h2>CumulusVPN की कीमत कितनी है?</h2>
+      <p>मुफ़्त, जो सच में काम करता है। ज़्यादा चाहिए तो सस्ता। मुफ़्त टियर सब्सक्राइबर्स से फंड होता है और इसकी सीमा तय है ताकि इसका दुरुपयोग न हो सके — फिर भी यह ब्राउज़िंग और मैसेजिंग के लिए वाकई इस्तेमाल लायक है। पूरी स्पीड बस एक वॉलेट ट्रांसफ़र दूर है।</p>
     </div>
     <div class="tiers">
       <div class="tier">
@@ -561,7 +595,7 @@
       </div>
       <div class="tier prem">
         <div class="name"><span class="tier-pill prem">प्रीमियम</span></div>
-        <div class="price">10 FLUX<span class="per"> / महीना</span><small>$0.99/माह · चेन पर भुगतान, जुड़ता जाता है</small></div>
+        <div class="price">10 FLUX<span class="per"> / महीना</span><small>या कार्ड से $1.99/माह · $14.99/वर्ष</small></div>
         <ul>
           <li><span class="ck">✓</span> तेज़ — थोड़ी देर के लिए 200 Mbit/s तक, लगातार 50 Mbit/s, कोई डेटा सीमा नहीं</li>
           <li><span class="ck">✓</span> सभी गेटवे पर एक साथ अनलॉक</li>
@@ -578,8 +612,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">ऐप पाएँ</span>
-      <h2>एक कनेक्ट बटन, आपकी हर स्क्रीन पर।</h2>
-      <p>वेब, मोबाइल, Mac, Windows और Linux पर वही खूबसूरत क्लाइंट — हर स्क्रीन पर एक ही डिज़ाइन भाषा। अपने फ़ोन के डिवाइस कोड के साथ वेब पर भुगतान करें, और वह एक मिनट के भीतर चेन के ज़रिए अपने आप अनलॉक हो जाता है।</p>
+      <h2>CumulusVPN किन डिवाइस पर चलता है?</h2>
+      <p>एक कनेक्ट बटन, आपकी हर स्क्रीन पर। वेब, मोबाइल, Mac, Windows और Linux पर वही खूबसूरत क्लाइंट — हर स्क्रीन पर एक ही डिज़ाइन भाषा। अपने फ़ोन के डिवाइस कोड के साथ वेब पर भुगतान करें, और वह एक मिनट के भीतर चेन के ज़रिए अपने आप अनलॉक हो जाता है।</p>
     </div>
     <div class="apps">
 
@@ -621,8 +655,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">आर्किटेक्चर के ज़रिए प्राइवेसी</span>
-      <h2>हम वह नहीं सौंप सकते जो हमारे पास कभी था ही नहीं।</h2>
-      <p>ज़्यादातर VPN आपसे “नो-लॉग्स” के वादे पर भरोसा करने को कहते हैं। CumulusVPN उस चीज़ को ही हटा देता है जिस पर आपको भरोसा करना पड़ता — न कोई खाता है जिसे लॉग किया जाए, न यूज़र्स का कोई डेटाबेस, और न कोई केंद्रीय सर्वर जो पूरे फ़्लीट का मालिक हो।</p>
+      <h2>CumulusVPN क्या लॉग करता है?</h2>
+      <p>हम वह नहीं सौंप सकते जो हमारे पास कभी था ही नहीं। ज़्यादातर VPN आपसे “नो-लॉग्स” के वादे पर भरोसा करने को कहते हैं। CumulusVPN उस चीज़ को ही हटा देता है जिस पर आपको भरोसा करना पड़ता — न कोई खाता है जिसे लॉग किया जाए, न यूज़र्स का कोई डेटाबेस, और न कोई केंद्रीय सर्वर जो पूरे फ़्लीट का मालिक हो।</p>
     </div>
     <div class="trust-grid">
       <div class="trust">
@@ -654,7 +688,7 @@
       <div class="trust">
         <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
         <h3>अंदर WireGuard</h3>
-        <p>आधुनिक, ऑडिटेड, तेज़। आप कभी किसी कॉन्फ़िग फ़ाइल को नहीं छूते — ऐप कुंजियों, टनल्स और फ़ेलओवर को संभालता है। WireGuard तार है; अनुभव बस एक बटन है।</p>
+        <p>आधुनिक और तेज़, व्यापक रूप से जाँचे गए WireGuard प्रोटोकॉल पर बना। आप कभी किसी कॉन्फ़िग फ़ाइल को नहीं छूते — ऐप कुंजियों, टनल्स और फ़ेलओवर को संभालता है। WireGuard तार है; अनुभव बस एक बटन है।</p>
       </div>
     </div>
   </div>
@@ -715,6 +749,7 @@
       <p class="disclaimer">
         Flux Cloud पर विकेंद्रीकृत VPN · cumulusvpn.com। CumulusVPN, Flux इंफ्रास्ट्रक्चर पर बना एक स्वतंत्र प्रोजेक्ट है; यह WireGuard बनाने वालों से संबद्ध नहीं है। WireGuard, Jason A. Donenfeld का पंजीकृत ट्रेडमार्क है। FLUX में भुगतान किया गया प्रीमियम $0.99/माह का है; FLUX विनिमय दर बदलने पर एक महीने की FLUX राशि समायोजित की जा सकती है। जहाँ VPN गैरकानूनी हैं, वहाँ उपलब्धता सीमित हो सकती है।
       </p>
+      <p class="disclaimer">CumulusVPN का संचालन InFlux Technologies USA LLC करती है। Cumulus Networks से कोई संबंध नहीं।</p>
     </div>
     <div class="mono" style="align-self:flex-end;white-space:nowrap">© 2026 CumulusVPN</div>
   </div>
