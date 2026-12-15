@@ -9,7 +9,7 @@ import { withI18n } from '../test/withI18n';
 
 const native = {
   getAppLanguage: jest.fn(async (): Promise<string | null> => null),
-  setAppLanguage: jest.fn(async (_tag: string | null) => undefined),
+  setAppLanguage: jest.fn(async (tag: string | null) => void tag),
   preferredLanguages: jest.fn(async () => ['en-US']),
 };
 
