@@ -134,11 +134,11 @@
         $('login').hidden = true; $('app').hidden = false;
         var d = b.data;
         var when = new Date(d.computedAt);
-        $('meta').textContent = 'Data from ' + when.toLocaleString() + ' · refreshes once a day · FLUX at ' + (d.inputs.fluxUsd === null ? 'unknown' : '$' + d.inputs.fluxUsd.toFixed(4));
+        $('meta').textContent = 'Data from ' + when.toLocaleString() + ' · refreshes once a day · FLUX at ' + (d.inputs.fluxUsd === null ? 'unknown' : '$' + d.inputs.fluxUsd.toFixed(4) + (d.inputs.fluxUsdSource ? ' (' + d.inputs.fluxUsdSource + ')' : ''));
         var notes = [];
         if (b.stale) notes.push('Showing the last good data. Recompute failed: ' + b.error);
         if (d.inputs.truncated) notes.push('Only the first ' + d.inputs.txsScanned + ' transactions were scanned; raise EXPLORER_MAX_PAGES in worker.js.');
-        if (d.inputs.fluxUsd === null) notes.push('No FLUX price from CoinGecko, so FLUX revenue is left out of the totals.');
+        if (d.inputs.fluxUsd === null) notes.push('No FLUX price from the Flux rates API or CoinGecko, so FLUX revenue is left out of the totals.');
         $('banner').hidden = !notes.length; $('banner').textContent = notes.join(' ');
         render(d);
       })

@@ -241,3 +241,16 @@ export function summarize(payments, { now, fluxUsd, cardMonthlyUsd, cardAnnualUs
     },
   };
 }
+
+/**
+ * FLUX/USD from the Flux rates API (viprates): `[fiat, crypto, ...]` where
+ * fiat is `[{code, rate}]` per 1 BTC and crypto is `{SYMBOL: btc}` per coin.
+ * Null when the shape or values are unusable.
+ */
+export function fluxUsdFromRates(body) {
+  if (!Array.isArray(body) || !Array.isArray(body[0]) || !body[1]) return null;
+  const usdPerBtc = body[0].find((r) => r?.code === 'USD')?.rate;
+  const btcPerFlux = body[1].FLUX;
+  const usd = Number(usdPerBtc) * Number(btcPerFlux);
+  return Number.isFinite(usd) && usd > 0 ? usd : null;
+}

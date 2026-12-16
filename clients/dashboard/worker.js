@@ -18,7 +18,7 @@
  */
 
 import { connect } from 'cloudflare:sockets';
-import { normalizePayments, parseSchedule, summarize } from './revenue.js';
+import { fluxUsdFromRates, normalizePayments, parseSchedule, summarize } from './revenue.js';
 
 // Planned fleet (keep in sync with deploy/countries.yaml). Undeployed specs just
 // return zero instances — which is itself useful (shows roadmap vs live).
@@ -490,7 +490,7 @@ async function readFlags(env) {
 // ---- revenue (admin page /revenue.html) ----
 // Paying users, churn and recurring revenue, computed from the chain (see
 // revenue.js). Recomputed at most once per REVENUE_TTL_MS and kept in KV, so
-// the explorer, bridge and CoinGecko are hit about once a day.
+// the explorer, bridge and rates API are hit about once a day.
 const REVENUE_KEY = 'revenue:snapshot';
 const REVENUE_TTL_MS = 24 * 3600 * 1000;
 // A manual refresh is ignored while the snapshot is younger than this.
@@ -517,6 +517,28 @@ async function addressTxs(explorer, address) {
   return { txs, truncated: true };
 }
 
+// FLUX/USD: Flux's own rates API first (the one Zelcore uses), CoinGecko as a
+// fallback. `usd` is null only when both fail.
+async function fluxPrice(env) {
+  const rates = env.RATES_URL || 'https://viprates.runonflux.io/rates';
+  try {
+    const usd = fluxUsdFromRates(await getJson(rates));
+    if (usd) return { usd, source: 'Flux rates API' };
+  } catch {
+    // fall through to CoinGecko
+  }
+  try {
+    const b = await getJson(
+      'https://api.coingecko.com/api/v3/simple/price?ids=zelcash&vs_currencies=usd',
+      { headers: { accept: 'application/json', 'user-agent': 'cumulusvpn-dashboard' } },
+    );
+    if (b?.zelcash?.usd > 0) return { usd: b.zelcash.usd, source: 'CoinGecko' };
+  } catch {
+    // no price
+  }
+  return { usd: null, source: null };
+}
+
 async function computeRevenue(env) {
   if (!env.PAYMENT_ADDRESS || !env.BRIDGE_URL || !env.BRIDGE_ADMIN_TOKEN) {
     throw new Error('revenue not configured (PAYMENT_ADDRESS, BRIDGE_URL, BRIDGE_ADMIN_TOKEN)');
@@ -528,9 +550,7 @@ async function computeRevenue(env) {
       headers: { authorization: `Bearer ${env.BRIDGE_ADMIN_TOKEN}` },
     }),
     addressTxs(explorer, env.PAYMENT_ADDRESS),
-    getJson('https://api.coingecko.com/api/v3/simple/price?ids=zelcash&vs_currencies=usd')
-      .then((b) => (typeof b?.zelcash?.usd === 'number' ? b.zelcash.usd : null))
-      .catch(() => null),
+    fluxPrice(env),
   ]);
   const scheduleText = health?.data?.price_schedule;
   const schedule = parseSchedule(scheduleText);
@@ -548,7 +568,8 @@ async function computeRevenue(env) {
   return {
     computedAt: new Date(now).toISOString(),
     inputs: {
-      fluxUsd,
+      fluxUsd: fluxUsd.usd,
+      fluxUsdSource: fluxUsd.source,
       priceSchedule: scheduleText,
       priceFlux: schedule[schedule.length - 1].price,
       cardMonthlyUsd,
@@ -556,7 +577,7 @@ async function computeRevenue(env) {
       txsScanned: chain.txs.length,
       truncated: chain.truncated,
     },
-    ...summarize(payments, { now, fluxUsd, cardMonthlyUsd, cardAnnualUsd }),
+    ...summarize(payments, { now, fluxUsd: fluxUsd.usd, cardMonthlyUsd, cardAnnualUsd }),
   };
 }
 
