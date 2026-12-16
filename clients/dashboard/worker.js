@@ -18,6 +18,7 @@
  */
 
 import { connect } from 'cloudflare:sockets';
+import { normalizePayments, parseSchedule, summarize } from './revenue.js';
 
 // Planned fleet (keep in sync with deploy/countries.yaml). Undeployed specs just
 // return zero instances — which is itself useful (shows roadmap vs live).
@@ -486,6 +487,79 @@ async function readFlags(env) {
   }
 }
 
+// ---- revenue (admin page /revenue.html) ----
+// Paying users, churn and recurring revenue, computed from the chain (see
+// revenue.js). Recomputed at most once per REVENUE_TTL_MS and kept in KV, so
+// the explorer, bridge and CoinGecko are hit about once a day.
+const REVENUE_KEY = 'revenue:snapshot';
+const REVENUE_TTL_MS = 24 * 3600 * 1000;
+// A manual refresh is ignored while the snapshot is younger than this.
+const REVENUE_MIN_REFRESH_MS = 5 * 60 * 1000;
+const EXPLORER_PAGE = 50; // insight's maximum page size
+const EXPLORER_MAX_PAGES = 40; // 2,000 txs; raise before the payment address outgrows it
+
+async function getJson(url, init) {
+  const res = await fetch(url, init);
+  if (!res.ok) throw new Error(`${new URL(url).host} HTTP ${res.status}`);
+  return res.json();
+}
+
+async function addressTxs(explorer, address) {
+  const txs = [];
+  for (let page = 0; page < EXPLORER_MAX_PAGES; page++) {
+    const from = page * EXPLORER_PAGE;
+    const body = await getJson(
+      `${explorer}/addrs/${address}/txs?from=${from}&to=${from + EXPLORER_PAGE}`,
+    );
+    txs.push(...(body.items || []));
+    if (from + EXPLORER_PAGE >= (body.totalItems ?? 0)) return { txs, truncated: false };
+  }
+  return { txs, truncated: true };
+}
+
+async function computeRevenue(env) {
+  if (!env.PAYMENT_ADDRESS || !env.BRIDGE_URL || !env.BRIDGE_ADMIN_TOKEN) {
+    throw new Error('revenue not configured (PAYMENT_ADDRESS, BRIDGE_URL, BRIDGE_ADMIN_TOKEN)');
+  }
+  const explorer = env.EXPLORER_URL || 'https://explorer.runonflux.io/api';
+  const [health, treasury, chain, fluxUsd] = await Promise.all([
+    getJson(new URL('/v1/health', env.BRIDGE_URL)),
+    getJson(new URL('/internal/treasury', env.BRIDGE_URL), {
+      headers: { authorization: `Bearer ${env.BRIDGE_ADMIN_TOKEN}` },
+    }),
+    addressTxs(explorer, env.PAYMENT_ADDRESS),
+    getJson('https://api.coingecko.com/api/v3/simple/price?ids=zelcash&vs_currencies=usd')
+      .then((b) => (typeof b?.zelcash?.usd === 'number' ? b.zelcash.usd : null))
+      .catch(() => null),
+  ]);
+  const scheduleText = health?.data?.price_schedule;
+  const schedule = parseSchedule(scheduleText);
+  const treasuryAddress = treasury?.data?.treasury_address;
+  if (!schedule.length || !treasuryAddress)
+    throw new Error('bridge did not return a price schedule and treasury');
+  const cardMonthlyUsd = Number(env.CARD_MONTHLY_USD || 1.99);
+  const cardAnnualUsd = Number(env.CARD_ANNUAL_USD || 14.99);
+  const payments = normalizePayments(chain.txs, {
+    paymentAddress: env.PAYMENT_ADDRESS,
+    treasuryAddress,
+    schedule,
+  });
+  const now = Date.now();
+  return {
+    computedAt: new Date(now).toISOString(),
+    inputs: {
+      fluxUsd,
+      priceSchedule: scheduleText,
+      priceFlux: schedule[schedule.length - 1].price,
+      cardMonthlyUsd,
+      cardAnnualUsd,
+      txsScanned: chain.txs.length,
+      truncated: chain.truncated,
+    },
+    ...summarize(payments, { now, fluxUsd, cardMonthlyUsd, cardAnnualUsd }),
+  };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -573,6 +647,40 @@ export default {
         init.body = await request.text();
       }
       return fetch(upstream, init);
+    }
+
+    // ---- revenue: admin-only, recomputed at most once a day ----
+    if (url.pathname === '/api/revenue' && request.method === 'GET') {
+      if (!(await tokenMatches(bearerToken(request), env.ADMIN_TOKEN))) {
+        return jsonResponse({ error: 'unauthorized' }, {}, 401);
+      }
+      const cached = await env.FLAGS_KV.get(REVENUE_KEY, 'json').catch(() => null);
+      const age = cached ? Date.now() - Date.parse(cached.computedAt) : Infinity;
+      const wantRefresh = url.searchParams.get('refresh') === '1' && age > REVENUE_MIN_REFRESH_MS;
+      const headers = { 'cache-control': 'no-store' };
+      if (cached && age < REVENUE_TTL_MS && !wantRefresh) {
+        return jsonResponse({ status: 'success', cached: true, data: cached }, headers);
+      }
+      try {
+        const data = await computeRevenue(env);
+        await env.FLAGS_KV.put(REVENUE_KEY, JSON.stringify(data));
+        return jsonResponse({ status: 'success', cached: false, data }, headers);
+      } catch (e) {
+        console.error('revenue: compute failed', e);
+        if (cached) {
+          return jsonResponse(
+            {
+              status: 'success',
+              cached: true,
+              stale: true,
+              error: String(e.message || e),
+              data: cached,
+            },
+            headers,
+          );
+        }
+        return jsonResponse({ error: String(e.message || e) }, headers, 502);
+      }
     }
 
     if (url.pathname === '/api/admin/verify' && request.method === 'POST') {

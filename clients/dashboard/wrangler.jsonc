@@ -30,6 +30,12 @@
   "vars": {
     // Payments-bridge origin the /api/vouchers admin proxy forwards to.
     "BRIDGE_URL": "https://pay.cumulusvpn.com",
+    // Revenue page (/revenue.html): the gateways' payment address (public, on chain;
+    // same value as CVPN_PAYMENT_ADDRESS in deploy/specs) and the web card prices
+    // (clients/web/src/config.ts) used to value card and store subscriptions.
+    "PAYMENT_ADDRESS": "t3disq3aZz8K3RLZL9zfkpP2UWNVV3hq4vZ",
+    "CARD_MONTHLY_USD": "1.99",
+    "CARD_ANNUAL_USD": "14.99",
   },
   "kv_namespaces": [{ "binding": "FLAGS_KV", "id": "7ac10be1d3724e69b7d58bd3939ba5d6" }],
   // Custom domain — provisioned on deploy (Cloudflare manages the DNS record + cert).

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Revenue · CumulusVPN</title>
+<meta name="theme-color" content="#070B11" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<style>
+  @font-face { font-family:"Inter"; font-weight:400; font-display:swap; src:url("/fonts/inter-400.woff2") format("woff2"); }
+  @font-face { font-family:"Inter"; font-weight:500; font-display:swap; src:url("/fonts/inter-500.woff2") format("woff2"); }
+  @font-face { font-family:"Inter"; font-weight:600; font-display:swap; src:url("/fonts/inter-600.woff2") format("woff2"); }
+  @font-face { font-family:"Inter"; font-weight:700; font-display:swap; src:url("/fonts/inter-700.woff2") format("woff2"); }
+  :root {
+    --bg:#070B11; --surface:#10171F; --surface-2:#161F2A; --ink:#EAF1F8; --ink-2:#A6B6C6;
+    --ink-3:#6C7E90; --line:#1E2A37; --cyan:#34E4DA; --amber:#F5B23D; --red:#F26D6D;
+    /* chart series (validated categorical slots 1-2, dark steps) */
+    --series-1:#338ced; --series-2:#e76624; --grid:#17212c;
+    --mono: ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#F5F8FB; --surface:#FFFFFF; --surface-2:#F0F4F8; --ink:#0C1420; --ink-2:#46586B;
+      --ink-3:#7B8D9E; --line:#DCE5EE; --cyan:#0FB9AE; --amber:#C77F17; --red:#C4443A;
+      --series-1:#257de0; --series-2:#f47230; --grid:#edf2f7; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; line-height:1.5; min-height:100vh; }
+  .wrap { max-width:1120px; margin:0 auto; padding:40px 32px 80px; }
+  @media (max-width:600px) { .wrap { padding:28px 16px 60px; } }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:700; letter-spacing:-.02em; font-size:18px; margin-bottom:6px; }
+  .sub { color:var(--ink-3); font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:28px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:16px;
+    box-shadow:0 30px 64px -40px rgba(3,8,16,.55); }
+  h2 { font-size:16px; letter-spacing:-.01em; margin:0 0 4px; }
+  .hint { color:var(--ink-3); font-size:13px; margin:0 0 14px; }
+  .btn { font:inherit; font-weight:600; font-size:15px; border:1px solid transparent; border-radius:11px; padding:12px 18px; cursor:pointer; }
+  .btn.primary { background:var(--cyan); color:#04201d; }
+  .btn.ghost { background:transparent; border-color:var(--line); color:var(--ink-2); }
+  .btn.ghost:hover { border-color:var(--ink-3); color:var(--ink); }
+  .btn.sm { padding:8px 14px; font-size:13px; }
+  .btn[disabled] { opacity:.5; cursor:default; }
+  input[type=password] { width:100%; font:inherit; font-size:15px; background:var(--surface-2); color:var(--ink);
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+  .err { color:var(--red); font-size:13px; margin-top:10px; min-height:1em; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .top .meta { color:var(--ink-3); font-size:13px; }
+  .top .actions { display:flex; gap:8px; }
+  a { color:var(--cyan); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { margin:0; }
+  .kpi .label { color:var(--ink-3); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .kpi .value { font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.15; margin:6px 0 2px; font-variant-numeric:tabular-nums; }
+  .kpi .note { color:var(--ink-3); font-size:12.5px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:16px; }
+  @media (max-width:520px) { .grid2 { grid-template-columns:1fr; } }
+  .grid2 > .card { margin-bottom:0; }
+  .grid2 { margin-bottom:16px; }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--ink-2); margin:4px 0; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  svg text { font-family:var(--sans); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--ink-3); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  td.n, th.n { text-align:right; }
+  tr.total td { font-weight:700; border-bottom:none; }
+  details { margin-top:8px; font-size:13px; }
+  summary { cursor:pointer; color:var(--ink-3); }
+  .note-warn { border-color:color-mix(in srgb,var(--amber) 45%,var(--line)); }
+  .note-warn h2 { color:var(--amber); }
+  ul { margin:6px 0 0; padding-left:20px; color:var(--ink-2); font-size:13.5px; }
+  li { margin:4px 0; }
+  code { font-family:var(--mono); font-size:12.5px; }
+  #tip { position:fixed; pointer-events:none; background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    padding:8px 10px; font-size:12.5px; opacity:0; transition:opacity .08s; z-index:10; white-space:nowrap; }
+  #tip b { display:block; margin-bottom:2px; }
+  #tip .r { display:flex; justify-content:space-between; gap:14px; }
+  #tip .sw { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:6px; }
+  .banner { border-radius:12px; padding:10px 14px; font-size:13px; margin-bottom:16px; background:color-mix(in srgb,var(--amber) 14%,transparent); color:var(--amber); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">CumulusVPN</div>
+  <div class="sub">Admin · revenue · <a href="/admin">back to admin</a></div>
+
+  <div class="card" id="login" hidden style="max-width:480px">
+    <h2>Sign in</h2>
+    <p class="hint">Enter the admin password to see revenue.</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="••••••••••" />
+    <button class="btn primary" id="signin">Sign in</button>
+    <div class="err" id="login-err"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="top">
+      <div class="meta" id="meta">Loading…</div>
+      <div class="actions">
+        <button class="btn ghost sm" id="refresh" title="Recompute now (otherwise once a day)">Refresh data</button>
+        <button class="btn ghost sm" id="signout">Sign out</button>
+      </div>
+    </div>
+    <div class="banner" id="banner" hidden></div>
+    <div id="content"></div>
+  </div>
+</div>
+<div id="tip" role="status"></div>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var TOKEN_KEY = 'cvpn-admin-token';
+  var token = '';
+  try { token = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+
+  var usd = function (v, d) { return v === null || v === undefined ? '—' : '$' + v.toLocaleString('en-US', { minimumFractionDigits: d === undefined ? 2 : d, maximumFractionDigits: d === undefined ? 2 : d }); };
+  var pct = function (a, b) { return a + b ? Math.round((100 * a) / (a + b)) + '%' : '—'; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var monthLabel = function (key, long) { return new Date(key + '-01T00:00:00Z').toLocaleString('en', { month: long ? 'long' : 'short', year: long ? 'numeric' : undefined, timeZone: 'UTC' }); };
+
+  function showLogin() { $('app').hidden = true; $('login').hidden = false; $('pw').focus(); }
+  function signOut() { token = ''; try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} showLogin(); }
+
+  function load(refresh) {
+    $('refresh').disabled = true;
+    $('meta').textContent = refresh ? 'Recomputing from the chain…' : 'Loading…';
+    return fetch('/api/revenue' + (refresh ? '?refresh=1' : ''), { headers: { authorization: 'Bearer ' + token } })
+      .then(function (r) {
+        if (r.status === 401) { signOut(); throw new Error('unauthorized'); }
+        return r.json().then(function (b) { if (!r.ok) throw new Error(b.error || 'HTTP ' + r.status); return b; });
+      })
+      .then(function (b) {
+        $('login').hidden = true; $('app').hidden = false;
+        var d = b.data;
+        var when = new Date(d.computedAt);
+        $('meta').textContent = 'Data from ' + when.toLocaleString() + ' · refreshes once a day · FLUX at ' + (d.inputs.fluxUsd === null ? 'unknown' : '$' + d.inputs.fluxUsd.toFixed(4));
+        var notes = [];
+        if (b.stale) notes.push('Showing the last good data. Recompute failed: ' + b.error);
+        if (d.inputs.truncated) notes.push('Only the first ' + d.inputs.txsScanned + ' transactions were scanned; raise EXPLORER_MAX_PAGES in worker.js.');
+        if (d.inputs.fluxUsd === null) notes.push('No FLUX price from CoinGecko, so FLUX revenue is left out of the totals.');
+        $('banner').hidden = !notes.length; $('banner').textContent = notes.join(' ');
+        render(d);
+      })
+      .catch(function (e) { if (e.message !== 'unauthorized') { $('login').hidden = true; $('app').hidden = false; $('meta').textContent = 'Could not load revenue: ' + e.message; } })
+      .then(function () { $('refresh').disabled = false; });
+  }
+
+  function render(d) {
+    var u = d.users, m = d.mrr, r = d.renewal, t = d.toDate, inp = d.inputs;
+    var monthlyRenewed = r.fiatMonthly.renewed + r.fluxMonthly.renewed, monthlyLapsed = r.fiatMonthly.lapsed + r.fluxMonthly.lapsed;
+    var fluxMonthUsd = inp.fluxUsd === null ? null : inp.fluxUsd * inp.priceFlux;
+    var html = '';
+    html += '<div class="kpis">' +
+      kpi('Monthly recurring revenue', usd(m.total, 0), usd(m.fiatMonthly + m.fiatAnnual, 0) + ' card &amp; store · ' + usd(m.flux, 0) + ' FLUX') +
+      kpi('Annual run rate', usd(d.arr, 0), usd((m.fiatMonthly + m.fiatAnnual) * 12, 0) + ' card &amp; store · ' + usd(m.flux === null ? null : m.flux * 12, 0) + ' FLUX') +
+      kpi('Paid up today', u.active, (u.activeFiatMonthly + u.activeFiatAnnual) + ' card &amp; store · ' + u.activeFlux + ' FLUX') +
+      kpi('Ever paid', u.everPaid, u.lapsed + ' have lapsed') +
+      kpi('Monthly renewal rate', pct(monthlyRenewed, monthlyLapsed), monthlyRenewed + ' of ' + (monthlyRenewed + monthlyLapsed) + ' ended monthly periods renewed') +
+      '</div>';
+
+    var legend = '<div class="legend"><span><i style="background:var(--series-1)"></i>Card &amp; app store</span><span><i style="background:var(--series-2)"></i>FLUX</span></div>';
+    html += '<div class="grid2">' +
+      '<div class="card"><h2>Paid-up users at month end</h2><p class="hint">By how they last paid. The current month is to date.</p>' + legend + '<div id="c-active"></div><details><summary>Show as table</summary><table id="t-active"></table></details></div>' +
+      '<div class="card"><h2>New paying users per month</h2><p class="hint">By first payment month.</p>' + legend + '<div id="c-new"></div><details><summary>Show as table</summary><table id="t-new"></table></details></div>' +
+      '</div>';
+
+    html += '<div class="card"><h2>Recurring revenue</h2><p class="hint">Card &amp; store at web list price, before the ~15% store cut and Stripe fees. FLUX is topped up by hand, so it is a run rate rather than auto-renewal.</p>' +
+      '<div id="c-mrr"></div>' +
+      '<table style="margin-top:8px"><tr><th>Source</th><th class="n">Active</th><th class="n">Price</th><th class="n">Monthly</th><th class="n">Yearly</th></tr>' +
+      row('Card &amp; store — monthly plan', u.activeFiatMonthly, usd(inp.cardMonthlyUsd) + ' / month', m.fiatMonthly) +
+      row('Card &amp; store — annual plan', u.activeFiatAnnual, usd(inp.cardAnnualUsd) + ' / year', m.fiatAnnual) +
+      row('FLUX (' + u.activeFluxByPlan.monthly + ' monthly, ' + u.activeFluxByPlan.annual + ' annual, ' + u.activeFluxByPlan.multi + ' prepaid)', u.activeFlux, inp.priceFlux + ' FLUX / month', m.flux) +
+      '<tr class="total"><td>Total</td><td class="n">' + u.active + '</td><td></td><td class="n">' + usd(m.total) + '</td><td class="n">' + usd(d.arr, 0) + '</td></tr></table></div>';
+
+    html += '<div class="grid2"><div class="card"><h2>Renewal and churn</h2><p class="hint">Paid periods that have already ended. Renewed = the same user paid again within 3 days of the end.</p><table>' +
+      '<tr><th>Plan</th><th class="n">Renewed</th><th class="n">Lapsed</th><th class="n">Rate</th></tr>' +
+      rrow('Card &amp; store — monthly', r.fiatMonthly) + rrow('FLUX — monthly', r.fluxMonthly) + rrow('FLUX — prepaid months', r.fluxMulti) + rrow('Annual (all)', r.annual) +
+      '</table></div>' +
+      '<div class="card"><h2>Still paid up, by first-payment month</h2><p class="hint">Share of each starting group that is paid up today.</p><table>' +
+      '<tr><th>First paid</th><th class="n">Users</th><th class="n">Paid up</th><th class="n">Share</th></tr>' +
+      d.cohorts.map(function (c) { return '<tr><td>' + monthLabel(c.month, true) + '</td><td class="n">' + c.users + '</td><td class="n">' + c.active + '</td><td class="n">' + Math.round((100 * c.active) / c.users) + '%</td></tr>'; }).join('') +
+      '</table></div></div>';
+
+    html += '<div class="card"><h2>Revenue so far</h2><table><tr><th>Source</th><th class="n">Payments</th><th class="n">Amount</th></tr>' +
+      '<tr><td>Card &amp; store (' + t.fiatMonthlySales + ' monthly, ' + t.fiatAnnualSales + ' annual)</td><td class="n">' + (t.fiatMonthlySales + t.fiatAnnualSales) + '</td><td class="n">' + usd(t.fiatUsd, 0) + ' at list price</td></tr>' +
+      '<tr><td>Direct FLUX</td><td class="n">' + t.fluxDirectPayments + '</td><td class="n">' + Math.round(t.fluxDirect).toLocaleString('en-US') + ' FLUX ≈ ' + usd(t.fluxDirectUsd, 0) + ' today</td></tr>' +
+      '<tr class="total"><td>Total</td><td class="n">' + (t.fiatMonthlySales + t.fiatAnnualSales + t.fluxDirectPayments) + '</td><td class="n">≈ ' + usd(t.fiatUsd + (t.fluxDirectUsd || 0), 0) + '</td></tr></table>' +
+      (t.fiatPartial ? '<p class="hint" style="margin-top:8px">' + t.fiatPartial + ' partial bridge grant(s) left out.</p>' : '') + '</div>';
+
+    if (fluxMonthUsd !== null) {
+      html += '<div class="card note-warn"><h2>FLUX price check</h2><p class="hint" style="margin:0;color:var(--ink-2)">At $' + inp.fluxUsd.toFixed(4) + ' per FLUX, the ' + inp.priceFlux + ' FLUX monthly price is worth <b>' + usd(fluxMonthUsd) + '</b>. The site advertises $0.99 a month.</p></div>';
+    }
+
+    html += '<div class="card"><h2>How this is measured</h2><ul>' +
+      '<li>Every paid month, including card, Apple and Google through the bridge, is a FLUX transaction to the payment address with a <code>CVPN1:&lt;code&gt;</code> memo. A user is one payment code (one device key).</li>' +
+      '<li>Bridge payments are recognized by the treasury wallet as sender; everything else is direct FLUX.</li>' +
+      '<li>Days paid = FLUX ÷ the price at that block × 30 (schedule <code>' + esc(inp.priceSchedule) + '</code>). Payments stack; a gap of more than 3 days starts a new period.</li>' +
+      '<li>Not visible on chain: Stripe vs Apple vs Google, fees, refunds, auto-renew state, vouchers or test purchases.</li>' +
+      '<li>' + inp.txsScanned + ' transactions scanned.</li></ul></div>';
+
+    $('content').innerHTML = html;
+    stacked('c-active', 't-active', d.months, 'active');
+    stacked('c-new', 't-new', d.months, 'new');
+    bars('c-mrr', [
+      { name: 'Card & store — monthly plan', v: m.fiatMonthly, c: 'var(--series-1)' },
+      { name: 'Card & store — annual plan', v: m.fiatAnnual, c: 'var(--series-1)' },
+      { name: 'FLUX', v: m.flux || 0, c: 'var(--series-2)' },
+    ]);
+  }
+
+  function kpi(label, value, note) { return '<div class="card kpi"><div class="label">' + label + '</div><div class="value">' + value + '</div><div class="note">' + note + '</div></div>'; }
+  function row(name, n, price, monthly) { return '<tr><td>' + name + '</td><td class="n">' + n + '</td><td class="n">' + price + '</td><td class="n">' + usd(monthly) + '</td><td class="n">' + usd(monthly === null ? null : monthly * 12, 0) + '</td></tr>'; }
+  function rrow(name, x) { return '<tr><td>' + name + '</td><td class="n">' + x.renewed + '</td><td class="n">' + x.lapsed + '</td><td class="n">' + (x.renewed + x.lapsed ? pct(x.renewed, x.lapsed) : 'none due yet') + '</td></tr>'; }
+
+  // ---- charts (inline SVG) ----
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function tipOn(node, html) {
+    node.addEventListener('mousemove', function (e) {
+      var tip = $('tip'); tip.innerHTML = html; tip.style.opacity = 1;
+      var x = e.clientX + 14; if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+      tip.style.left = x + 'px'; tip.style.top = e.clientY + 14 + 'px';
+    });
+    node.addEventListener('mouseleave', function () { $('tip').style.opacity = 0; });
+  }
+  var SERIES = [{ key: 'fiat', name: 'Card & app store', color: 'var(--series-1)' }, { key: 'flux', name: 'FLUX', color: 'var(--series-2)' }];
+
+  function segPath(x, y, w, h, round) {
+    var r = round ? Math.min(4, h, w / 2) : 0;
+    return 'M' + x + ',' + (y + h) + 'V' + (y + r) + (r ? 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y : '') + 'H' + (x + w - r) + (r ? 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) : '') + 'V' + (y + h) + 'Z';
+  }
+  function niceTick(top) { var steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000]; for (var i = 0; i < steps.length; i++) if (top / steps[i] <= 5) return steps[i]; return Math.ceil(top / 5); }
+
+  function stacked(hostId, tableId, months, field) {
+    var host = $(hostId);
+    var W = 460, H = 240, m = { t: 22, r: 8, b: 28, l: 34 };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': hostId === 'c-active' ? 'Paid-up users at month end' : 'New paying users per month' }, host);
+    var totals = months.map(function (r) { return r[field].fiat + r[field].flux; });
+    var top = Math.max.apply(null, totals.concat([1])), tick = niceTick(top), max = Math.ceil(top / tick) * tick;
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, step = iw / months.length, bw = Math.max(6, Math.min(34, step * 0.5));
+    var y = function (v) { return m.t + ih - (v / max) * ih; };
+    for (var v = 0; v <= max; v += tick) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'var(--line)', 'stroke-width': 1 }, svg);
+      el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--ink-3)' }, svg).textContent = v;
+    }
+    var everyN = Math.ceil(months.length / 12);
+    months.forEach(function (r, i) {
+      var cx = m.l + step * i + step / 2, x = cx - bw / 2, base = 0;
+      SERIES.forEach(function (s, si) {
+        var val = r[field][s.key]; if (!val) return;
+        var isTop = si === SERIES.length - 1 || !r[field][SERIES[si + 1].key];
+        var y0 = y(base + val), h = y(base) - y0 - (base ? 2 : 0);
+        el('path', { d: segPath(x, y0, bw, Math.max(h, 1), isTop), fill: s.color }, svg);
+        base += val;
+      });
+      if (totals[i]) el('text', { x: cx, y: y(totals[i]) - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: 'var(--ink)' }, svg).textContent = totals[i];
+      if (i % everyN === 0) el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--ink-3)' }, svg).textContent = monthLabel(r.month) + (r.partial ? '*' : '');
+      var hit = el('rect', { x: m.l + step * i, y: m.t, width: step, height: ih, fill: 'transparent' }, svg);
+      tipOn(hit, '<b>' + monthLabel(r.month, true) + (r.partial ? ' (to date)' : '') + '</b>' + SERIES.map(function (s) {
+        return '<div class="r"><span><span class="sw" style="background:' + s.color + '"></span>' + s.name + '</span><span>' + r[field][s.key] + '</span></div>';
+      }).join('') + '<div class="r"><span>Total</span><span>' + totals[i] + '</span></div>');
+    });
+    $(tableId).innerHTML = '<tr><th>Month</th><th class="n">Card &amp; store</th><th class="n">FLUX</th><th class="n">Total</th></tr>' +
+      months.map(function (r, i) { return '<tr><td>' + monthLabel(r.month, true) + (r.partial ? ' (to date)' : '') + '</td><td class="n">' + r[field].fiat + '</td><td class="n">' + r[field].flux + '</td><td class="n">' + totals[i] + '</td></tr>'; }).join('');
+  }
+
+  function bars(hostId, rows) {
+    var host = $(hostId);
+    var W = 1000, rowH = 30, m = { l: 220, r: 80, t: 4 }, H = m.t + rows.length * rowH + 4;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': 'Monthly recurring revenue by source' }, host);
+    var max = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1])) * 1.1, iw = W - m.l - m.r;
+    rows.forEach(function (r, i) {
+      var yy = m.t + i * rowH, bh = 16, by = yy + (rowH - bh) / 2, w = Math.max(1, (r.v / max) * iw), rr = Math.min(4, bh / 2, w);
+      el('text', { x: m.l - 10, y: by + 12, 'text-anchor': 'end', 'font-size': 13, fill: 'var(--ink)' }, svg).textContent = r.name;
+      el('path', { d: 'M' + m.l + ',' + by + 'H' + (m.l + w - rr) + 'Q' + (m.l + w) + ',' + by + ' ' + (m.l + w) + ',' + (by + rr) + 'V' + (by + bh - rr) + 'Q' + (m.l + w) + ',' + (by + bh) + ' ' + (m.l + w - rr) + ',' + (by + bh) + 'H' + m.l + 'Z', fill: r.c }, svg);
+      el('text', { x: m.l + w + 8, y: by + 12, 'font-size': 13, 'font-weight': 600, fill: 'var(--ink)' }, svg).textContent = usd(r.v);
+      var hit = el('rect', { x: 0, y: yy, width: W, height: rowH, fill: 'transparent' }, svg);
+      tipOn(hit, '<b>' + esc(r.name) + '</b><div class="r"><span>Monthly</span><span>' + usd(r.v) + '</span></div><div class="r"><span>Yearly</span><span>' + usd(r.v * 12, 0) + '</span></div>');
+    });
+    el('line', { x1: m.l, x2: m.l, y1: m.t, y2: H - 4, stroke: 'var(--line)', 'stroke-width': 1 }, svg);
+  }
+
+  // ---- auth ----
+  $('signin').addEventListener('click', doLogin);
+  $('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+  $('signout').addEventListener('click', signOut);
+  $('refresh').addEventListener('click', function () { load(true); });
+  function doLogin() {
+    var pw = $('pw').value; $('login-err').textContent = '';
+    if (!pw) return;
+    fetch('/api/admin/verify', { method: 'POST', headers: { authorization: 'Bearer ' + pw } }).then(function (r) {
+      if (!r.ok) { $('login-err').textContent = 'Wrong password.'; return; }
+      token = pw; try { sessionStorage.setItem(TOKEN_KEY, pw); } catch (e) {}
+      $('pw').value = ''; load(false);
+    });
+  }
+  if (token) load(false); else showLogin();
+</script>
+</body>
+</html>
