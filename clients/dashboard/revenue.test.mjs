@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  fluxUsdFromRates,
   normalizePayments,
   opReturnText,
   parseSchedule,
@@ -153,4 +154,19 @@ test('no FLUX price: FLUX MRR is unknown rather than zero', () => {
   const s = summarize(payments, { now: T0 + DAY, ...prices, fluxUsd: null });
   assert.equal(s.mrr.flux, null);
   assert.equal(s.toDate.fluxDirectUsd, null);
+});
+
+test('fluxUsdFromRates reads the Flux rates API shape', () => {
+  const body = [
+    [
+      { code: 'BTC', rate: 1 },
+      { code: 'USD', rate: 40000 },
+    ],
+    { FLUX: 1e-6, BTC: 1 },
+    {},
+  ];
+  assert.ok(Math.abs(fluxUsdFromRates(body) - 0.04) < 1e-12);
+  assert.equal(fluxUsdFromRates([[{ code: 'USD', rate: 40000 }], {}]), null);
+  assert.equal(fluxUsdFromRates({ error: 'x' }), null);
+  assert.equal(fluxUsdFromRates(null), null);
 });
