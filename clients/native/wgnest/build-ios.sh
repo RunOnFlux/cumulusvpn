@@ -30,10 +30,24 @@ rm -rf "$out"
 echo "building $out …"
 # iossimulator included so the extension can be run in the Simulator; drop it for
 # a slimmer device-only build.
-gomobile bind \
-  -target=ios,iossimulator \
-  -o "$out" \
-  ./wgmobile
+# gomobile runs `go mod tidy`, which downloads the whole module graph. A dropped
+# connection to proxy.golang.org (seen on Xcode Cloud for mobile-v1.4.1) fails
+# the whole archive, so retry a few times before giving up.
+for attempt in 1 2 3; do
+  if gomobile bind \
+    -target=ios,iossimulator \
+    -o "$out" \
+    ./wgmobile; then
+    break
+  fi
+  if [ "$attempt" = 3 ]; then
+    echo "gomobile bind failed 3 times" >&2
+    exit 1
+  fi
+  echo "gomobile bind failed (attempt $attempt); retrying in 20s…" >&2
+  rm -rf "$out"
+  sleep 20
+done
 
 echo "done: $out"
 du -sh "$out"
