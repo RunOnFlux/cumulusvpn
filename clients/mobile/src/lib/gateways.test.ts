@@ -6,11 +6,13 @@
  */
 import type { GatewayInfo } from '@cumulusvpn/core';
 import {
+  bestOf,
   flagEmoji,
   fleetPriceFlux,
   latencyBand,
   groupByCountry,
   groupByLocation,
+  measureEach,
 } from './gateways';
 
 /** Build a minimal GatewayInfo for grouping tests. */
@@ -178,5 +180,58 @@ describe('fleetPriceFlux', () => {
     expect(fleetPriceFlux([priced('1'), priced('2', 12)])).toBe(12);
     expect(fleetPriceFlux([priced('1'), priced('2')])).toBeUndefined();
     expect(fleetPriceFlux([])).toBeUndefined();
+  });
+});
+
+describe('bestOf (dial ranking)', () => {
+  it('dials the measured fast node over an equally loaded slow one', () => {
+    const list = [
+      gw({ ip: '10.0.0.1', country: 'SG', load: 0.022 }),
+      gw({ ip: '10.0.0.2', country: 'SG', load: 0.024 }),
+    ];
+    expect(bestOf(list, { '10.0.0.1': 900, '10.0.0.2': 45 })?.ip).toBe('10.0.0.2');
+  });
+
+  it('falls back to the least loaded when nothing is measured', () => {
+    const list = [
+      gw({ ip: '10.0.0.1', country: 'SG', load: 0.2 }),
+      gw({ ip: '10.0.0.2', country: 'SG', load: 0.1 }),
+    ];
+    expect(bestOf(list, {})?.ip).toBe('10.0.0.2');
+  });
+});
+
+describe('measureEach', () => {
+  it('measures every gateway, keeps readings, drops failures', async () => {
+    const list = ['a', 'b', 'c', 'd', 'e'].map((ip) => gw({ ip, country: 'SG' }));
+    const ms: Record<string, number | null> = { a: 40, b: null, c: 55, d: 60, e: 70 };
+    const out = await measureEach(list, async (g) => ms[g.ip] ?? null, 2);
+    expect(out).toEqual({ a: 40, c: 55, d: 60, e: 70 });
+  });
+
+  it('never runs more than `concurrency` at once and survives a throw', async () => {
+    let inFlight = 0;
+    let peak = 0;
+    const list = Array.from({ length: 12 }, (_, i) => gw({ ip: `ip${i}`, country: 'SG' }));
+    const out = await measureEach(
+      list,
+      async (g) => {
+        inFlight += 1;
+        peak = Math.max(peak, inFlight);
+        await new Promise<void>((r) => setTimeout(() => r(), 1));
+        inFlight -= 1;
+        if (g.ip === 'ip3') {
+          throw new Error('boom');
+        }
+        return 10;
+      },
+      3,
+    );
+    expect(peak).toBeLessThanOrEqual(3);
+    expect(Object.keys(out)).toHaveLength(11);
+  });
+
+  it('handles an empty list', async () => {
+    expect(await measureEach([], async () => 1)).toEqual({});
   });
 });

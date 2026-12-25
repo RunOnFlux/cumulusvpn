@@ -61,16 +61,19 @@ import {
   type BackupStatus,
 } from './identity';
 import {
+  bestOf,
   discoverFleet,
   fleetPriceFlux,
   groupByCountry,
   groupByLocation,
   localityOf,
+  measureEach,
   measureLatency,
   routeEndpoint,
   type Country,
   type RouteEndpoint,
 } from '../lib/gateways';
+import { PATH_CHECK_TICKS, judgePath } from '../lib/pathHealth';
 import { solvePowFast } from '../lib/pow';
 import { countryName } from '../i18n/countries';
 import { UserFacingError, toUiError } from '../i18n/errors';
@@ -605,6 +608,17 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
   // re-dialling the dead one. Entries expire; a manual disconnect clears them.
   const avoidRef = useRef<Map<string, number>>(new Map());
   const AVOID_MS = 90_000;
+  // A node whose tunnel path failed the early check (lib/pathHealth) stays
+  // avoided much longer than a plain drop: its control API still answers, so a
+  // short avoid would just send the next connect straight back to it.
+  const AVOID_POOR_PATH_MS = 30 * 60_000;
+  // At most one automatic poor-path move per this window, so a bad local
+  // network (which makes every node look poor) can't bounce between nodes.
+  const POOR_PATH_SWAP_GAP_MS = 10 * 60_000;
+  const poorPathSwapAtRef = useRef(0);
+  // Pre-connect RTT per gateway IP, from the background latency passes. Read by
+  // pickGateway (dial the best-measured node) and the early path check.
+  const latencyRef = useRef<Readonly<Record<string, number>>>({});
   // Entitlement tier for TRANSPORT SELECTION (premium-gated transports). Held in
   // a ref, not read from the `tier` state: putting tier in connect's dep array
   // would give `connect` a new identity on every 30s poll, and the
@@ -622,16 +636,17 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
   const connectGenRef = useRef(0);
 
   /** Mark a gateway IP as recently-failed so failover skips it for a while. */
-  const avoidGateway = useCallback((ip: string | null): void => {
+  const avoidGateway = useCallback((ip: string | null, forMs: number = AVOID_MS): void => {
     if (ip) {
-      avoidRef.current.set(ip, Date.now() + AVOID_MS);
+      avoidRef.current.set(ip, Date.now() + forMs);
     }
   }, []);
 
   /**
-   * Pick the gateway to dial for a single-hop location, preferring the least-
-   * loaded node that isn't currently avoided: same city first, then anywhere in
-   * the country, then the location's default as a last resort.
+   * Pick the gateway to dial for a single-hop location, preferring the best-
+   * scoring node (measured latency and load, see `bestOf`) that isn't currently
+   * avoided: same city first, then anywhere in the country, then the
+   * location's default as a last resort.
    */
   const pickGateway = useCallback((location: Country): GatewayInfo => {
     const now = Date.now();
@@ -649,8 +664,12 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
         );
     const inCountry = all.filter((g) => g.country === location.code);
     for (const pool of [free(inCity), free(inCountry)]) {
-      if (pool.length > 0) {
-        return [...pool].sort((a, b) => a.load - b.load)[0]!;
+      const best = bestOf(
+        [...pool].sort((a, b) => a.load - b.load),
+        latencyRef.current,
+      );
+      if (best) {
+        return best;
       }
     }
     return location.best;
@@ -740,10 +759,23 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
           latencyByIp[ip] = ms;
         }
       }
+      // Merged, not replaced: a pass run while connected loses most readings
+      // (control-API pings hairpin in the tunnel), and the dial ranking should
+      // keep the last good ones.
+      latencyRef.current = { ...latencyRef.current, ...latencyByIp };
       setCountries(groupByCountry(gateways, latencyByIp));
       setLocations(groupByLocation(gateways, latencyByIp));
+      // Second pass: every other instance, a few at a time. Loads all read ~2%,
+      // so without a reading for each sibling the node we dial in a country was
+      // close to random (2026-12-21: one of four Singapore nodes was broken).
+      const rest = gateways.filter((gw) => !bests.has(gw.ip));
+      const restMs = await measureEach(rest, measureLatency);
+      const all = { ...latencyByIp, ...restMs };
+      latencyRef.current = { ...latencyRef.current, ...all };
+      setCountries(groupByCountry(gateways, all));
+      setLocations(groupByLocation(gateways, all));
       // Persist this good snapshot as the launch cache (best-effort).
-      void saveFleet(gateways, latencyByIp, Date.now()).catch(() => undefined);
+      void saveFleet(gateways, all, Date.now()).catch(() => undefined);
     },
     [],
   );
@@ -830,6 +862,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
         const cached = await loadFleet();
         if (alive && cached) {
           gatewaysRef.current = cached.gateways;
+          latencyRef.current = cached.latencyByIp;
           setFleetPrice(fleetPriceFlux(cached.gateways));
           setCountries(groupByCountry(cached.gateways, cached.latencyByIp));
           setLocations(groupByLocation(cached.gateways, cached.latencyByIp));
@@ -1034,6 +1067,50 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
     }
     let alive = true;
     const PING_URL = 'https://www.gstatic.com/generate_204';
+    // Early path check (lib/pathHealth): the first few ticks on a node decide
+    // whether its tunnel path works. Restarted when the node changes under a
+    // live session (an in-place swap keeps state 'connected').
+    let checkIp = gatewayIpRef.current;
+    let ticks: (number | null)[] = [];
+    const checkPath = (best: number | null): void => {
+      // Single-hop Premium only. Multi-hop has two nodes to blame, and a free
+      // peer's shared 100 KB/s bucket queues a new request behind any download,
+      // which would read as a broken path.
+      if (multihop || tierRef.current !== 'premium') {
+        return;
+      }
+      const ip = gatewayIpRef.current;
+      if (ip !== checkIp) {
+        checkIp = ip;
+        ticks = [];
+      }
+      if (!ip || ticks.length >= PATH_CHECK_TICKS) {
+        return;
+      }
+      ticks.push(best);
+      if (judgePath(ticks, latencyRef.current[ip] ?? null) !== 'poor') {
+        return;
+      }
+      const now = Date.now();
+      if (now - poorPathSwapAtRef.current < POOR_PATH_SWAP_GAP_MS) {
+        return;
+      }
+      const here = gatewaysRef.current.find((g) => g.ip === ip);
+      const hasSibling =
+        here !== undefined &&
+        gatewaysRef.current.some(
+          (g) =>
+            g.country === here.country && g.ip !== ip && (avoidRef.current.get(g.ip) ?? 0) <= now,
+        );
+      if (!hasSibling) {
+        return;
+      }
+      // Move in place: connect over a live session replaces the route without
+      // taking the VPN (or the kill switch) down, and pickGateway now skips ip.
+      poorPathSwapAtRef.current = now;
+      avoidGateway(ip, AVOID_POOR_PATH_MS);
+      void connectRef.current();
+    };
     const sample = async (): Promise<number | null> => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 4000);
@@ -1055,6 +1132,7 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
       const best = [a, b].filter((x): x is number => x !== null).sort((x, y) => x - y)[0] ?? null;
       if (alive) {
         setPingMs(best);
+        checkPath(best);
       }
     };
     void tick();
@@ -1063,7 +1141,8 @@ export function useVpn(locale: Locale = 'en'): VpnModel & VpnActions {
       alive = false;
       clearInterval(id);
     };
-  }, [state]);
+    // The refs and constants it reads are stable; multihop restarts the check.
+  }, [state, multihop]);
 
   // ---- connect watchdog: never hang on "connecting" forever --------------
   // The enroll network step is bounded by core's fetch timeout, and each

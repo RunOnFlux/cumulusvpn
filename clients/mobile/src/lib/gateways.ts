@@ -152,13 +152,16 @@ export function latencyBand(ms: number | null): LatencyBand {
  *
  * Ties fall back to list order (load-sorted), keeping selection deterministic.
  *
- * A node with a reading always beats one without. Only each row's best is
- * pinged, and an unmeasured latency scores neutral (as if ~230 ms), so on a
- * far-away phone the measured best of a distant country scored below its
- * never-pinged siblings, one of them took the row, and the row said
- * "Untested" — every multi-server country far from the user did.
+ * A node with a reading always beats one without. Each row's best is pinged
+ * first and its siblings after, and an unmeasured latency scores neutral (as if
+ * ~230 ms), so on a far-away phone the measured best of a distant country
+ * scored below its never-pinged siblings, one of them took the row, and the row
+ * said "Untested" — every multi-server country far from the user did.
+ *
+ * `pickGateway` in useVpn uses this too, so the node we dial is the best one
+ * the phone measured, not merely the least loaded (every load reads ~2%).
  */
-function bestOf(
+export function bestOf(
   list: readonly GatewayInfo[],
   latencyByIp: Readonly<Record<string, number>>,
 ): GatewayInfo | undefined {
@@ -305,6 +308,32 @@ export async function measureLatency(gw: GatewayInfo): Promise<number | null> {
   // answer — rate it poor, don't hide it.
   const { rttMs } = await pingGateway(gw.controlUrl, { samples: 2, timeoutMs: PING_TIMEOUT_MS });
   return rttMs;
+}
+
+/**
+ * Measure many gateways with at most `concurrency` pings in flight, so a phone
+ * that just opened ~100 discovery connections isn't asked for 100 more at once.
+ * Unreachable gateways are left out of the result.
+ */
+export async function measureEach(
+  gateways: readonly GatewayInfo[],
+  measure: (gw: GatewayInfo) => Promise<number | null>,
+  concurrency = 8,
+): Promise<Record<string, number>> {
+  const out: Record<string, number> = {};
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    while (next < gateways.length) {
+      const gw = gateways[next]!;
+      next += 1;
+      const ms = await measure(gw).catch(() => null);
+      if (ms !== null) {
+        out[gw.ip] = ms;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, gateways.length) }, worker));
+  return out;
 }
 
 /**
