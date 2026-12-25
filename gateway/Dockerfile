@@ -12,7 +12,7 @@
 # Matches the `toolchain` line in go.mod (go1.27.2). The image runs with
 # GOTOOLCHAIN=local, so it must also be >= the go directive (go 1.26.0), else the
 # build fails with "go.mod requires go >= …". Bump this and go.mod together.
-FROM golang:1.27.2-alpine@sha256:f92b6ef800e499660581efdabdf25d9d817a9d124eaf900924f0504e7e27e12d AS build
+FROM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 
 # Reproducibility: fixed module cache + trimmed paths + no VCS stamping.
 ENV CGO_ENABLED=0 \
@@ -44,7 +44,7 @@ RUN GOARCH=${TARGETARCH} go build \
 # distroless/static gives us CA certs (for HTTPS to the explorer fallback) and
 # a nonroot user, staying ~2 MB over scratch. Swap for `FROM scratch` if you
 # vendor CA certs yourself and never hit the public explorer.
-FROM gcr.io/distroless/static:nonroot@sha256:e2e927ec666bae08560abb3c55d0659eceabb657f56b6782ab500a9fc7f555e3
+FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 COPY --from=build /out/gateway /gateway
 
